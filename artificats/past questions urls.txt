@@ -1,0 +1,11 @@
+advance database: 
+<div class="list">
+                                                        <ul>
+                                                            <li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/2082">ADB Question Bank 2082</a></li><li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/model-set">ADB Model Set</a></li><li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/2081">ADB Question Bank 2081</a></li><li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/2080">ADB Question Bank 2080</a></li><li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/2079">ADB Question Bank 2079</a></li>                                                        </ul>
+                                                    </div>
+
+cloud computing: 
+<div class="list">
+                                                        <ul>
+                                                            <li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/2082">Cloud Computing Question Bank 2082</a></li><li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/model-set">Cloud Computing Model Set</a></li><li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/2081">Cloud Computing Question Bank 2081</a></li><li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/2080">Cloud Computing Question Bank 2080</a></li><li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/2079">Cloud Computing Question Bank 2079</a></li>                                                        </ul>
+                                                    </div>
