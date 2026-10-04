@@ -1,0 +1,632 @@
+{
+ "2079": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO questions.",
+    [
+     "37393",
+     "37397",
+     "37398"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT question.",
+    [
+     "37400",
+     "37403",
+     "37408",
+     "37411",
+     "37416",
+     "37434",
+     "37435",
+     "37436",
+     "37441"
+    ]
+   ]
+  ],
+  "data": {
+   "37393": {
+    "rawtitle": "Design and EER model for library management system having generalization and specialization hierarchies. The EER model should have disjoint and overlapping constraints with at least one of the entities having total participation. Use your own assumption for other concepts. Now convert the EER diagram into its equivalent relational model.",
+    "title": "<p>Design and EER model for library management system having generalization and specialization hierarchies. The EER model should have disjoint and overlapping constraints with at least one of the entities having total participation. Use your own assumption for other concepts. Now convert the EER diagram into its equivalent relational model.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37393/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37397": {
+    "rawtitle": "What are different concepts and features of object oriented databases? What is object relational model?",
+    "title": "<p>What are different concepts and features of object oriented databases? What is object<br />\nrelational model?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37397/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37398": {
+    "rawtitle": "Define distributed database. What are the benefits of using distributed databases over centralized database? Explain availability, reliability, and scalability features of distributed databases.",
+    "title": "<p>Define distributed database. What are the benefits of using distributed databases over<br />\ncentralized database? Explain availability, reliability, and scalability features of distributed<br />\ndatabases.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37398/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37400": {
+    "rawtitle": "Why indexing is important to store data in database?What’s multilevel index?",
+    "title": "<p>Why indexing is important to store data in database?What’s multilevel index?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37400/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37403": {
+    "rawtitle": "What is aggregation? Explain with example.",
+    "title": "<p>What is aggregation? Explain with example.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37403/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37408": {
+    "rawtitle": "Define ODMG Object model? What is Object Query Language(OQL)?",
+    "title": "<p>Define ODMG Object model? What is Object Query Language(OQL)?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37408/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37411": {
+    "rawtitle": "What is query processing? Differentiate query processing with query optimization.",
+    "title": "<p>What is query processing? Differentiate query processing with query optimization.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37411/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37416": {
+    "rawtitle": "Why query optimization is necessary? Illustrate on the choices of query execution plans.",
+    "title": "<p>Why query optimization is necessary? Illustrate on the choices of query execution<br />\nplans.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/?post_type=question&p=37416",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37434": {
+    "rawtitle": "Why fragmentation is carried out? Difference between horizontal and vertical fragmentation.",
+    "title": "<p>Why fragmentation is carried out? Difference between horizontal and vertical<br />\nfragmentation.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37434/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37435": {
+    "rawtitle": "Why NOSQL system is essential? What are the different characteristics of this system?",
+    "title": "<p>Why NOSQL system is essential? What are the different characteristics of this<br />\nsystem?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37435/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37436": {
+    "rawtitle": "What is spatial database? Explain the concept of trigger with an example.",
+    "title": "<p>What is spatial database? Explain the concept of trigger with an example.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37436/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37441": {
+    "rawtitle": "Write short notes on a. CAP Theorem b. Deductive database",
+    "title": "<p>Write short notes on a. CAP Theorem b. Deductive database</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37441/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ },
+ "2080": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO question.",
+    [
+     "37452",
+     "37458",
+     "37459"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT question.",
+    [
+     "37460",
+     "37461",
+     "37462",
+     "37481",
+     "37482",
+     "37483",
+     "37463",
+     "37484",
+     "37464"
+    ]
+   ]
+  ],
+  "data": {
+   "37452": {
+    "rawtitle": "Explain different features of enhanced ER(EER) model. Compare specialization with generalization.",
+    "title": "<p>Explain different features of enhanced ER(EER) model. Compare specialization with generalization.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37452/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37458": {
+    "rawtitle": "Compare object oriented database with object relational database. What are different object database features that have been included in SQL ?",
+    "title": "<p>Compare object oriented database with object relational database. What are different object database features that have been included in SQL ?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37458/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37459": {
+    "rawtitle": "Why distributed database is important? What is transparency? Explain different types of transparencies in distributed databases.",
+    "title": "<p>Why distributed database is important? What is transparency? Explain different types of transparencies in distributed databases.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37459/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37460": {
+    "rawtitle": "Why hashing is important to store data in databases? What is primary file organization?",
+    "title": "<p>Why hashing is important to store data in databases? What is primary file organization?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37460/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37461": {
+    "rawtitle": "Explain aggregation with suitable example.",
+    "title": "<p>Explain aggregation with suitable example.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37461/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37462": {
+    "rawtitle": "What is ODMG object model? What is object definition language?",
+    "title": "<p>What is ODMG object model? What is object definition language?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37462/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37481": {
+    "rawtitle": "Explain different steps in query processing",
+    "title": "<p>Explain different steps in query processing</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37481/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37482": {
+    "rawtitle": "Why query optimization is essential in databases? What is heuristic optimization?",
+    "title": "<p>Why query optimization is essential in databases? What is heuristic optimization?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37482/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37483": {
+    "rawtitle": "Define fragmentation. Explain horizontal fragmentation with an example.",
+    "title": "<p>Define fragmentation. Explain horizontal fragmentation with an example.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37483/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37463": {
+    "rawtitle": "What are the characteristics of NOSQL Systems?",
+    "title": "<p>What are the characteristics of NOSQL Systems?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37463/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37484": {
+    "rawtitle": "What is the concept of active database? What are triggers?",
+    "title": "<p>What is the concept of active database? What are triggers?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37484/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37464": {
+    "rawtitle": "Write short notes on: a) Big data b) Information retrieval ",
+    "title": "<p>Write short notes on: a) Big data b) Information retrieval</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37464/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ },
+ "2081": {
+  "groups": [
+   [
+    "Group A",
+    "Attempt any TWO questions.",
+    [
+     "61137",
+     "61136",
+     "61138"
+    ]
+   ],
+   [
+    "Group B",
+    "Attempt any EIGHT questions.",
+    [
+     "61142",
+     "61145",
+     "61147",
+     "61148",
+     "61150",
+     "61152",
+     "61153",
+     "61154",
+     "61157"
+    ]
+   ]
+  ],
+  "data": {
+   "61137": {
+    "rawtitle": "Explain different object database concepts in brief. What are type constructors?",
+    "title": "<p><span style=\"font-weight: 400;\">Explain different object database concepts in brief. What are type constructors?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61137/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61136": {
+    "rawtitle": "Why do we need query optimization in databases? Explain heuristic query optimization with examples.",
+    "title": "<p>Why do we need query optimization in databases? Explain heuristic query optimization with examples.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61136/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61138": {
+    "rawtitle": "Explain different distributed database architectures. What is data fragmentation?",
+    "title": "<p><span style=\"font-weight: 400;\">Explain different distributed database architectures. What is data fragmentation?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61138/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61142": {
+    "rawtitle": "Explain different constraints of specialization and generalization.",
+    "title": "<p><span style=\"font-weight: 400;\">Explain different constraints of specialization and generalization.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61142/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61145": {
+    "rawtitle": "What is hashing? How does hashing improve database efficiency?",
+    "title": "<p>What is hashing? How does hashing improve database efficiency?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61145/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61147": {
+    "rawtitle": "Explain ODMG object model.",
+    "title": "<p>Explain ODMG object model.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61147/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61148": {
+    "rawtitle": "What are the uses of query trees in query processing? Explain.",
+    "title": "<p>What are the uses of query trees in query processing? Explain.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61148/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61150": {
+    "rawtitle": "What is the CAP theorem? Explain.",
+    "title": "<p>What is the CAP theorem? Explain.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61150/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61152": {
+    "rawtitle": "What is Big Data? What are its 3 V's?",
+    "title": "<p>What is Big Data? What are its 3 V&#8217;s?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61152/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61153": {
+    "rawtitle": "What are triggers? What are the uses of triggers?",
+    "title": "<p>What are triggers? What are the uses of triggers?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61153/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61154": {
+    "rawtitle": "Why do we need spatial databases? What are common types of analysis for spatial data?",
+    "title": "<p>Why do we need spatial databases? What are common types of analysis for spatial data?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61154/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61157": {
+    "rawtitle": "Write short notes on: a) Map Reduce b) Multimedia database",
+    "title": "<p>Write short notes on:<br />\na) Map Reduce<br />\nb) Multimedia database</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61157/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ },
+ "2082": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO questions.",
+    [
+     "73467",
+     "73469",
+     "73474"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT questions",
+    [
+     "73479",
+     "73475",
+     "73480",
+     "73482",
+     "73487",
+     "73485",
+     "73494",
+     "73500",
+     "73503"
+    ]
+   ]
+  ],
+  "data": {
+   "73467": {
+    "rawtitle": "Discuss the reasons for converting SQL queries into relational algebra. What is meant by the term heuristic optimization? Discuss the main heuristics that are applied during query optimization with an example.",
+    "title": "<p><span style=\"font-weight: 400;\">Discuss the reasons for converting SQL queries into relational algebra. What is meant by the term heuristic optimization? Discuss the main heuristics that are applied during query optimization with an example.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73467/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73469": {
+    "rawtitle": "List the types of transparency in distributed database. Explain the distributed database architecture.",
+    "title": "<p>List the types of transparency in distributed database. Explain the distributed database architecture.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73469/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73474": {
+    "rawtitle": "How do spatial databases differ from regular databases? What are deductive databases? How do you apply trigger in active database? Illustrate with an example.",
+    "title": "<p><span style=\"font-weight: 400;\">How do spatial databases differ from regular databases? What are deductive databases? How do you apply trigger in active database? Illustrate with an example.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73474/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73479": {
+    "rawtitle": "Discuss the replication and allocation techniques for distributed database design.",
+    "title": "<p><span style=\"font-weight: 400;\">Discuss the replication and allocation techniques for distributed database design.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73479/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73475": {
+    "rawtitle": "State CAP theorem. What is meant by cost based query optimization?",
+    "title": "<p><span style=\"font-weight: 400;\">State CAP theorem. What is meant by cost based query optimization?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73475/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73480": {
+    "rawtitle": "Explain the features of NOSQL system.",
+    "title": "<p><span style=\"font-weight: 400;\">Explain the features of NOSQL system.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73480/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73482": {
+    "rawtitle": "Discuss the two main types of constraints on specializations and generalizations.",
+    "title": "<p><span style=\"font-weight: 400;\">Discuss the two main types of constraints on specializations and generalizations.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73482/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73487": {
+    "rawtitle": "Discuss about super type and sub type with an example.",
+    "title": "<p><span style=\"font-weight: 400;\">Discuss about super type and sub type with an example.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73487/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73485": {
+    "rawtitle": "Distinguish between dis-jointness and overlap constraints.",
+    "title": "<p><span style=\"font-weight: 400;\">Distinguish between dis-jointness and overlap constraints.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73485/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73494": {
+    "rawtitle": "Describe about the different graphical notations for representing ODL schemas.",
+    "title": "<p><span style=\"font-weight: 400;\">Describe about the different graphical notations for representing ODL schemas.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73494/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73500": {
+    "rawtitle": "How do you map EER to relation? Illustrate with an example.",
+    "title": "<p><span style=\"font-weight: 400;\">How do you map EER to relation? Illustrate with an example.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73500/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73503": {
+    "rawtitle": "How do you specify object persistence via naming and reachability?",
+    "title": "<p><span style=\"font-weight: 400;\">How do you specify object persistence via naming and reachability?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73503/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ },
+ "model-set": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO questions.",
+    [
+     "61438",
+     "61441",
+     "61442"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT questions.",
+    [
+     "61443",
+     "61445",
+     "61446",
+     "61447",
+     "61449",
+     "61450",
+     "61451",
+     "61452",
+     "61453"
+    ]
+   ]
+  ],
+  "data": {
+   "61438": {
+    "rawtitle": "Explain enhanced entity relationship model in detail. What is aggregation?",
+    "title": "<p><span style=\"font-weight: 400;\">Explain enhanced entity relationship model in detail. What is aggregation?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61438/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61441": {
+    "rawtitle": "What is distributed database? Explain data fragmentation techniques in detail with suitable example.",
+    "title": "<p>What is distributed database? Explain data fragmentation techniques in detail with suitable example.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61441/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61442": {
+    "rawtitle": "Why do we need query optimization in databases? Compare heuristic query optimization with cost-based query optimization.",
+    "title": "<p>Why do we need query optimization in databases? Compare heuristic query optimization with cost-based query optimization.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61442/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61443": {
+    "rawtitle": "Explain specialization and generalization with example.",
+    "title": "<p>Explain specialization and generalization with example.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61443/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61445": {
+    "rawtitle": "What are the benefits of object-oriented database? What is object identity?",
+    "title": "<p>What are the benefits of object-oriented database? What is object identity?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61445/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61446": {
+    "rawtitle": "Explain object query language (OQL) with suitable example.",
+    "title": "<p>Explain object query language (OQL) with suitable example.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61446/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61447": {
+    "rawtitle": "What is query tree? Why do we need this tree in query processing?",
+    "title": "<p>What is query tree? Why do we need this tree in query processing?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61447/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61449": {
+    "rawtitle": "Explain different techniques for distributed database design.",
+    "title": "<p>Explain different techniques for distributed database design.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61449/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61450": {
+    "rawtitle": "Explain document-based NOSQL system with example.",
+    "title": "<p>Explain document-based NOSQL system with example.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61450/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61451": {
+    "rawtitle": "Explain multimedia database in brief. What are the different applications of multimedia database?",
+    "title": "<p>Explain multimedia database in brief. What are the different applications of multimedia database?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61451/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61452": {
+    "rawtitle": "Why do we need temporal database? Explain different time dimensions in this database.",
+    "title": "<p>Why do we need temporal database? Explain different time dimensions in this database.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61452/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61453": {
+    "rawtitle": "Write short notes on: a) Indexing b) MapReduce",
+    "title": "<p>Write short notes on:<br />\na) Indexing<br />\nb) MapReduce</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61453/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ }
+}

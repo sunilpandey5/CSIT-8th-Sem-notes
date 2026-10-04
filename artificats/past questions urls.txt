@@ -3,9 +3,18 @@ advance database:
                                                         <ul>
                                                             <li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/2082">ADB Question Bank 2082</a></li><li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/model-set">ADB Model Set</a></li><li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/2081">ADB Question Bank 2081</a></li><li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/2080">ADB Question Bank 2080</a></li><li><a href="https://hamrocsit.com/semester/eight/advanced-database//question-bank/2079">ADB Question Bank 2079</a></li>                                                        </ul>
                                                     </div>
+https://samriddhicollege.edu.np/publication/b-sc-csit-eight-semester-old-questions/#264-272-csc461-advance-database
 
 cloud computing: 
 <div class="list">
                                                         <ul>
                                                             <li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/2082">Cloud Computing Question Bank 2082</a></li><li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/model-set">Cloud Computing Model Set</a></li><li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/2081">Cloud Computing Question Bank 2081</a></li><li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/2080">Cloud Computing Question Bank 2080</a></li><li><a href="https://hamrocsit.com/semester/eight/introduction-to-cloud-computing//question-bank/2079">Cloud Computing Question Bank 2079</a></li>                                                        </ul>
                                                     </div>
+
+https://samriddhicollege.edu.np/publication/b-sc-csit-eight-semester-old-questions/#264-274-csc467-introduction-to-cloud-computing-elective
+
+
+Gis: 
+
+https://samriddhicollege.edu.np/publication/b-sc-csit-eight-semester-old-questions/#264-275-csc468-geographical-information-system-elective
+https://ictbyte.com/b-sc-csit/b-sc-csit-old-question-collection-geographical-information-system-8th-semester/

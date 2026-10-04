@@ -1,0 +1,317 @@
+<title>8th Sem Notes Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~760px) styled like an annotated exam-prep worksheet; wide tables scroll in their own boxes. */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --ink:#1b2430; --muted:#5b6676; --line:#dfe3e9;
+  --accent:#1f5f8b; --accent-soft:#e6eff6; --star:#b7791f; --star-soft:#fbf1e1;
+  --gate:#a23b3b; --gate-soft:#f8e9e9; --ok:#2f7a4f; --ok-soft:#e5f2ea;
+  --code:#eef1f5;
+  --f-display:"Spectral",Georgia,"Times New Roman",serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --paper:#1a2029; --ink:#e4e8ee; --muted:#9aa5b4; --line:#2c3440;
+  --accent:#7db4dc; --accent-soft:#1d2f3e; --star:#e3b25f; --star-soft:#33291a;
+  --gate:#e48a8a; --gate-soft:#3a2224; --ok:#79c79a; --ok-soft:#1d3327; --code:#222a35; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --paper:#1a2029; --ink:#e4e8ee; --muted:#9aa5b4; --line:#2c3440;
+  --accent:#7db4dc; --accent-soft:#1d2f3e; --star:#e3b25f; --star-soft:#33291a;
+  --gate:#e48a8a; --gate-soft:#3a2224; --ok:#79c79a; --ok-soft:#1d3327; --code:#222a35; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.3rem;font-weight:700}
+h2{font-size:1.55rem;font-weight:600;display:flex;gap:.6rem;align-items:baseline}
+h2 .n{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);font-weight:500}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);max-width:62ch}
+code,.mono{font-family:var(--f-mono);font-size:.86em;background:var(--code);padding:.1em .35em;border-radius:4px}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{display:flex;flex-direction:column;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-mono);font-size:.75rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted)}
+.chip.plan{border-color:var(--star);color:var(--star);background:var(--star-soft)}
+
+/* order strip */
+.order{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.subj{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.subj .pos{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.subj b{font-family:var(--f-display);font-size:1.1rem}
+.subj small{color:var(--muted);font-size:.8rem}
+.subj .st{font-size:.75rem;font-family:var(--f-mono);color:var(--muted)}
+.subj.first{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.subj.first .st{color:var(--accent)}
+@media (max-width:560px){.order{grid-template-columns:1fr}}
+
+.rules{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px}
+.callout{border-left:3px solid var(--gate);background:var(--gate-soft);padding:12px 14px;border-radius:0 8px 8px 0}
+.callout.info{border-color:var(--accent);background:var(--accent-soft)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.y{color:var(--ok);font-weight:600}.x{color:var(--muted)}
+
+pre{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font-family:var(--f-mono);font-size:.8rem;line-height:1.55}
+pre .c{color:var(--muted)}
+
+/* workflow */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-left:2px solid var(--line);margin-left:14px}
+.steps li{position:relative;padding:0 0 16px 22px;display:flex;flex-direction:column;gap:3px}
+.steps li::before{content:attr(data-s);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--paper);border:2px solid var(--line);font-family:var(--f-mono);font-size:.7rem;display:grid;place-items:center;color:var(--muted)}
+.steps li b{font-weight:600}
+.steps li span{color:var(--muted);font-size:.9rem}
+.steps li.gate::before{border-color:var(--gate);color:var(--gate);background:var(--gate-soft)}
+.steps li.gate b{color:var(--gate)}
+.steps li[data-skip]::after{content:attr(data-skip);font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+
+.stars{color:var(--star);letter-spacing:1px;white-space:nowrap}
+
+/* anatomy mock */
+.mock{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:.88rem}
+.mock .blk{border:1px dashed var(--line);border-radius:6px;padding:8px 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mock .blk span:last-child{color:var(--muted);font-size:.8rem}
+.mock .blk.hl{border-style:solid;border-color:var(--star);background:var(--star-soft)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;font-family:var(--f-display);font-size:1.05rem}
+details>div{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+
+.check{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.check li::before{content:"☐ ";color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card ul{margin:0;padding-left:1.1rem;font-size:.9rem}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">BSc CSIT · Tribhuvan University · Semester VIII</span>
+  <h1>8th Semester Study Notes: Build Plan</h1>
+  <p class="lead">How we turn handwritten PDF notes, the TU syllabus and past questions from three websites into Markdown notes, shareable chapter artifacts, READMEs and a study-assistant CLAUDE.md. Built one subject at a time.</p>
+  <div class="meta">
+    <span class="chip plan">Plan only, nothing built yet</span>
+    <span class="chip">Created 2026-10-04</span>
+    <span class="chip">Source: artificats/plans/PLAN.md</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">01</span>Order of work</h2>
+  <div class="order">
+    <div class="subj first"><span class="pos">FIRST</span><b>Advanced Database</b><small>CSC475 · 5 units · 53 scanned pages</small><span class="st">Starts when you say "do ADB"</span></div>
+    <div class="subj"><span class="pos">SECOND</span><b>Cloud Computing</b><small>CSC481 · 6 units · 46 scanned pages</small><span class="st">Waits for your go</span></div>
+    <div class="subj"><span class="pos">THIRD</span><b>GIS</b><small>CSC482 · 7 units · no PDF notes</small><span class="st">Waits for your go</span></div>
+  </div>
+  <div class="callout">
+    <strong>Never all at once.</strong> Each subject is built only when you name it. Inside a subject, I stop after the Unit 1 artifact so you can review the style and depth before I do the remaining units.
+  </div>
+  <ol class="rules">
+    <li>Stay inside the TU syllabus. Explaining in my own words is fine; adding off-syllabus topics is not.</li>
+    <li>Never invent past-question years, groups or marks.</li>
+    <li>One commit per finished subject phase.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">02</span>What we have</h2>
+  <p>The 7th-sem Java folder is the model: Markdown clones of the handwritten scans, per-paper past-question files scraped from hamrocsit with a unit tag on every question, an auto-generated "Past Exam Questions" block at the bottom of each unit, and a CLAUDE.md that says "read the md, not the PDF; always say where a topic was asked".</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Subject</th><th>Notes</th><th class="num">Pages</th><th>Syllabus PDF pages</th></tr></thead>
+    <tbody>
+      <tr><td>Advanced Database</td><td>ADBMS-Unit-1…5.pdf (handwritten, has [Imp] marks)</td><td class="num">53</td><td>128–129</td></tr>
+      <tr><td>Cloud Computing</td><td>CC-Unit-1…6.pdf (handwritten, has [Imp] marks)</td><td class="num">46</td><td>144–145</td></tr>
+      <tr><td>GIS</td><td>none; written from syllabus, textbooks and past questions</td><td class="num">0</td><td>146–147</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">03</span>Past-question sources</h2>
+  <p>All three sources were checked on 2026-10-04 and return data.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>ADB</th><th>Cloud</th><th>GIS</th><th>Method</th></tr></thead>
+    <tbody>
+      <tr><td><b>hamrocsit.com</b></td><td>2079–2082, Model Set</td><td>2079–2082, Model Set</td><td class="x">empty</td><td>curl with browser UA, parse <code>qnbankdata</code> JSON (same as Java)</td></tr>
+      <tr><td><b>samriddhicollege.edu.np</b> <span class="chip">new</span></td><td>2069–2077, 2079, Old 2081, New 2080, New 2082</td><td>2069, 2071–76, 2078, 2079, 2081, New 2082</td><td>2069, 2071, 2081, New 2082</td><td>File-download plugin AJAX lists files → download PDF/DOCX → OCR text, docx, or read the scan visually</td></tr>
+      <tr><td><b>ictbyte.com</b> <span class="chip">new</span></td><td class="x">—</td><td class="x">—</td><td>2069, 2071–2076</td><td>Plain text in the article body</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout info">
+    <strong>Old course vs new course.</strong> Samriddhi has many old-syllabus papers. Every paper is labelled OLD or NEW. Old-course questions are used only when the topic is in today's syllabus, and they carry an <code>old</code> tag. Off-syllabus ones go to a separate list. When the same paper appears on two sites, it is kept once with both sources listed.<br>
+    Also to fix: the GIS Samriddhi link in the URL file points to the Cloud folder (#264-274). The GIS folder is 275.
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>Folder layout</h2>
+<pre>eighth sem/
+├── CLAUDE.md            <span class="c">study-assistant guide (replaces empty claude.md)</span>
+├── README.md            <span class="c">every artifact URL, per subject, per chapter</span>
+├── _tools/              <span class="c">shared fetch / parse / build scripts + HOW-IT-WAS-BUILT.md</span>
+├── artificats/plans/    <span class="c">PLAN.md + this page</span>
+├── advanced database/
+│   ├── syllabus.md · README.md · CLAUDE.md · importance.md
+│   ├── ADB-Unit-1..5.md         <span class="c">PDF clones + auto past-question block</span>
+│   ├── artifacts/ADB-Unit-1..5.html  <span class="c">source of the shareable notes</span>
+│   ├── past-questions/          <span class="c">2079.md … old-2076.md, _out-of-syllabus.md</span>
+│   └── pdf notes/               <span class="c">originals, never edited</span>
+├── cloud computing/     <span class="c">same shape, CC-Unit-1..6</span>
+└── gis/                 <span class="c">same shape, no md clones, GIS-Unit-1..7 artifacts</span></pre>
+</section>
+
+<section>
+  <h2><span class="n">05</span>Deliverables per subject</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Deliverable</th><th>ADB</th><th>Cloud</th><th>GIS</th></tr></thead>
+    <tbody>
+      <tr><td>syllabus.md</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+      <tr><td>Unit .md clones of the PDF</td><td class="y">✔ 5</td><td class="y">✔ 6</td><td class="x">no PDF</td></tr>
+      <tr><td>Past questions from all sources, unit-tagged</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+      <tr><td>importance.md (stars + evidence)</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+      <tr><td><b>Chapter artifact notes</b> (my own version)</td><td class="y">✔ 5</td><td class="y">✔ 6</td><td class="y">✔ 7</td></tr>
+      <tr><td>Subject hub artifact</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+      <tr><td>README + CLAUDE.md (subject and root)</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+      <tr><td>Last-minute revision sheet</td><td class="x">on request</td><td class="x">on request</td><td class="x">on request</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">06</span>Workflow inside one subject</h2>
+  <ol class="steps">
+    <li data-s="S1"><b>Syllabus → syllabus.md</b><span>Extract from csit-corrected167.pdf, tidy it, keep hours per unit.</span></li>
+    <li data-s="S2" data-skip="skipped for GIS"><b>PDF → unit Markdown clones</b><span>Render each page, transcribe faithfully, keep [Imp] marks, tables, examples. Unclear words marked [?]. Diagrams as Mermaid or "see PDF p.X".</span></li>
+    <li data-s="S3"><b>Past questions from every source</b><span>Fetch, merge, dedupe, label OLD/NEW, tag each question with its unit, group repeated questions.</span></li>
+    <li data-s="S4"><b>importance.md</b><span>Star every topic using repeats, [Imp] marks and syllabus hours.</span></li>
+    <li data-s="S5"><b>Artifact template</b><span>Built once during ADB, reused for Cloud and GIS.</span></li>
+    <li data-s="S6" class="gate"><b>Unit 1 artifact → review gate</b><span>Publish, send you the link, adjust from your feedback.</span></li>
+    <li data-s="S7"><b>Remaining chapter artifacts</b><span>One artifact per chapter, each with a stable URL.</span></li>
+    <li data-s="S8"><b>Hub, READMEs, CLAUDE.md</b><span>Write every URL into the subject README, root README and hub.</span></li>
+    <li data-s="S9"><b>Verify and commit</b><span>Every question appears in one paper and at least one unit; every link opens.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">07</span>Importance stars</h2>
+  <p>Stars show how important a topic is and set how deeply the artifact covers it.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Stars</th><th>Rule</th><th>Depth in the artifact</th></tr></thead>
+    <tbody>
+      <tr><td class="stars">★★★</td><td>Asked 3+ times, or a 10-mark question asked twice</td><td>Full explanation, diagram, example, comparison table, exam answer skeleton, memory hook</td></tr>
+      <tr><td class="stars">★★</td><td>Asked twice, or once and marked [Imp] in notes</td><td>Clear explanation, diagram or table where useful, memory hook</td></tr>
+      <tr><td class="stars">★</td><td>Asked once, or [Imp] only</td><td>Short paragraph or bullets with a one-line definition</td></tr>
+      <tr><td class="x">none</td><td>Never asked, not marked</td><td>One or two lines, or merged into a parent topic</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead">Evidence order: new-course repeats, then old-course repeats (on-syllabus only), then [Imp] marks, then syllabus hours. GIS uses only questions and hours.</p>
+</section>
+
+<section>
+  <h2><span class="n">08</span>Anatomy of a chapter artifact</h2>
+  <div class="mock" aria-label="Chapter artifact layout">
+    <div class="blk"><span><b>Header</b>: Unit 4 · Distributed DB, NoSQL &amp; Big Data · 12 hrs</span><span>star legend</span></div>
+    <div class="blk"><span><b>Topic map</b> with a star badge on each topic</span><span>study-first view</span></div>
+    <div class="blk hl"><span><b>Topic</b> <span class="stars">★★★</span> CAP theorem · Asked 3× (2080, 2081, 2082)</span><span>explain · figure · memory hook · exam skeleton</span></div>
+    <div class="blk"><span><b>Topic</b> <span class="stars">★</span> Graph-based systems</span><span>short + one-liner</span></div>
+    <div class="blk"><span><b>Comparison tables</b> for "differentiate" questions</span><span>exam favourite</span></div>
+    <div class="blk"><span><b>1-minute recap</b> + click-to-reveal self-check</span><span>memorization</span></div>
+    <div class="blk"><span><b>Past questions</b>: each unique question once</span><span>repeats get ★ + years</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Figures</h3><ul>
+      <li>Drawn as inline SVG or Mermaid where I can reproduce them correctly.</li>
+      <li>Otherwise a pointer: "📄 See figure: ADBMS-Unit-1.pdf p.7".</li>
+      <li>GIS: pointer to the textbook chapter only as a last resort.</li>
+    </ul></div>
+    <div class="card"><h3>Writing style</h3><ul>
+      <li>Plain language first, then the exam-ready version.</li>
+      <li>Analogies, mnemonics and one-liners to aid recall.</li>
+      <li>Within the syllabus, but not a copy of the PDF wording.</li>
+    </ul></div>
+  </div>
+  <p>Past-question format at the end of each artifact: <span class="mono"><span class="stars">★★</span> Explain CAP theorem. (2080, 2081, 2082)</span>, grouped into Group A (10 marks) and Group B (5 marks), with old-course questions tagged and "also related" questions listed separately.</p>
+  <div class="callout info"><strong>GIS banner</strong> on every chapter: "No class notes available. Prepared from the TU syllabus, standard GIS textbooks and past questions."</div>
+</section>
+
+<section>
+  <h2><span class="n">09</span>CLAUDE.md and README</h2>
+  <div class="grid2">
+    <div class="card"><h3>CLAUDE.md (study assistant)</h3><ul>
+      <li>Where each subject's files live; never read the scanned PDFs except listed figure pages.</li>
+      <li>When explaining: stay in syllabus, give the star rating, always say "Asked in: …" or "not asked in papers on file".</li>
+      <li>Simple explanation first, then exam version, plus a memory hook.</li>
+      <li>Point to the chapter artifact link when it helps.</li>
+    </ul></div>
+    <div class="card"><h3>README</h3><ul>
+      <li>Root: one table per subject with Unit, Topic, Hours, Artifact link, MD notes.</li>
+      <li>Hub link per subject and a link to this plan.</li>
+      <li>Links read "(pending)" until published.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Units</h2>
+  <details open><summary>Advanced Database · CSC475</summary><div><div class="tbl"><table>
+    <thead><tr><th>Unit</th><th>Title</th><th class="num">Hrs</th></tr></thead><tbody>
+    <tr><td>1</td><td>Enhanced ER and Relational Model: EER, specialization/generalization, union, aggregation, mapping to relations, advanced SQL, files, hashing, indexing</td><td class="num">8</td></tr>
+    <tr><td>2</td><td>Object and Object-Relational DB: ODMG, ODL, OQL, language binding</td><td class="num">10</td></tr>
+    <tr><td>3</td><td>Query Processing and Optimization: query trees, heuristics, plans, cost-based</td><td class="num">7</td></tr>
+    <tr><td>4</td><td>Distributed DB, NoSQL, Big Data: fragmentation, replication, CAP, NoSQL types, MapReduce, Hadoop</td><td class="num">12</td></tr>
+    <tr><td>5</td><td>Advanced Models: active/triggers, temporal, spatial, multimedia, deductive, IR and web search</td><td class="num">8</td></tr>
+  </tbody></table></div></div></details>
+  <details><summary>Introduction to Cloud Computing · CSC481</summary><div><div class="tbl"><table>
+    <thead><tr><th>Unit</th><th>Title</th><th class="num">Hrs</th></tr></thead><tbody>
+    <tr><td>1</td><td>Introduction: evolution, characteristics, types, benefits, storage, adoption</td><td class="num">6</td></tr>
+    <tr><td>2</td><td>Architecture: IaaS/PaaS/SaaS, deployment models, SOA, security and trust</td><td class="num">6</td></tr>
+    <tr><td>3</td><td>Virtualization: types, levels, hypervisors, load balancing</td><td class="num">10</td></tr>
+    <tr><td>4</td><td>Programming Models: thread, task, MapReduce, parallel efficiency</td><td class="num">12</td></tr>
+    <tr><td>5</td><td>Security: risks, SaaS security, VM security, legal, multi-tenancy</td><td class="num">6</td></tr>
+    <tr><td>6</td><td>Platforms and Applications: web services, AppEngine, Azure, Aneka</td><td class="num">12</td></tr>
+  </tbody></table></div></div></details>
+  <details><summary>Geographical Information System · CSC482</summary><div><div class="tbl"><table>
+    <thead><tr><th>Unit</th><th>Title</th><th class="num">Hrs</th></tr></thead><tbody>
+    <tr><td>1</td><td>Introduction: components, history, functions, applications, spatial vs attribute data</td><td class="num">5</td></tr>
+    <tr><td>2</td><td>Digital Mapping: thematic maps, layers, scale, map elements, projections</td><td class="num">5</td></tr>
+    <tr><td>3</td><td>Spatial Data Structure: vector/raster, topology, formats, geodatabase</td><td class="num">6</td></tr>
+    <tr><td>4</td><td>Data Acquisition and Quality: capture, georeferencing, GNSS, remote sensing</td><td class="num">9</td></tr>
+    <tr><td>5</td><td>Spatial Analysis: overlay, buffer, network, local/focal/zonal, interpolation, PyQGIS</td><td class="num">10</td></tr>
+    <tr><td>6</td><td>Spatial Data Infrastructure: components, metadata, clearinghouse, legal</td><td class="num">3</td></tr>
+    <tr><td>7</td><td>Open GIS: open-source tools, web GIS, open data, case studies</td><td class="num">7</td></tr>
+  </tbody></table></div></div></details>
+</section>
+
+<section>
+  <h2><span class="n">11</span>Progress</h2>
+  <div class="grid2">
+    <div class="card"><h3>Phase 0 · shared setup (with ADB)</h3><ul class="check">
+      <li>CLAUDE.md rename, .gitignore</li><li>Fix GIS Samriddhi URL</li><li>_tools scripts + build notes</li><li>Artifact template</li><li>Root README skeleton</li></ul></div>
+    <div class="card"><h3>Phase 1 · Advanced Database</h3><ul class="check">
+      <li>S1–S4 syllabus, clones, questions, stars</li><li>Unit 1 artifact, review gate</li><li>Units 2–5 artifacts</li><li>Hub, READMEs, CLAUDE.md, commit</li></ul></div>
+    <div class="card"><h3>Phase 2 · Cloud Computing</h3><ul class="check">
+      <li>S1–S4</li><li>Unit 1 artifact, review gate</li><li>Units 2–6 artifacts</li><li>Hub, READMEs, commit</li></ul></div>
+    <div class="card"><h3>Phase 3 · GIS</h3><ul class="check">
+      <li>S1, S3, S4 (no clones)</li><li>Unit 1 artifact, review gate</li><li>Units 2–7 artifacts</li><li>Hub, READMEs, commit</li></ul></div>
+  </div>
+</section>
+
+<footer>Plan for Sunil's 8th semester notes. Markdown copy lives at <code>artificats/plans/PLAN.md</code> in the notes repo.</footer>
+</div>

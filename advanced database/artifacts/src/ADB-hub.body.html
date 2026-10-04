@@ -1,0 +1,82 @@
+<!-- title: Advanced Database Notes -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">BSc CSIT · 8th semester · CSC475</span></div>
+  <h1>Advanced Database: chapter notes</h1>
+  <p class="lead">Five chapter pages written for exam preparation. Each one has the topics starred by how often they are asked, drawn diagrams, memory hooks, exam answer outlines, a recap, a self-check, and every past question for that unit with repeats marked.</p>
+  <div class="meta">
+    <span class="chip">3 credits · 45 lecture hours</span>
+    <span class="chip">Final exam: 60 marks · 3 hrs</span>
+    <span class="chip hot">Papers covered: 2079–2082 + Model Set, and old-course 2069–2077</span>
+  </div>
+</header>
+
+<section class="topic" id="pattern">
+  <header><span class="eyebrow">Exam pattern</span><h2>How the paper is set</h2></header>
+  <div class="cols">
+    <div class="card"><h4>Section/Group A: long questions</h4><p>Attempt <b>any 2 of 3</b> × 10 marks = <b>20 marks</b>. Usually two or three parts (e.g. 3 + 7, 2 + 8).</p></div>
+    <div class="card"><h4>Section/Group B: short questions</h4><p>Attempt <b>any 8 of 9</b> × 5 marks = <b>40 marks</b>. Often split into 2 + 3 or 2.5 + 2.5, or "write short notes on any two".</p></div>
+  </div>
+  <div class="tbl"><table>
+    <caption>Marks offered per unit in each new-course paper (before the attempt choice)</caption>
+    <thead><tr><th>Paper</th><th>Unit 1</th><th>Unit 2</th><th>Unit 3</th><th>Unit 4</th><th>Unit 5</th></tr></thead>
+    <tbody>
+      <tr><th>2079</th><td>20</td><td>15</td><td>10</td><td>25</td><td>5</td></tr>
+      <tr><th>2080</th><td>20</td><td>15</td><td>10</td><td>25</td><td>5</td></tr>
+      <tr><th>2081</th><td>10</td><td>15</td><td>15</td><td>25</td><td>10</td></tr>
+      <tr><th>2082</th><td>20</td><td>10</td><td>10</td><td>25</td><td>10</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Short-note questions that mix two units are counted under the first unit. Unit 4 has carried 25 marks in every paper so far, and Unit 1 usually carries 20.</p>
+</section>
+
+<section class="topic" id="units">
+  <header><span class="eyebrow">Chapters</span><h2>The five units</h2></header>
+  <div class="cols">
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/TRxHy9wCT3Q4uGv1woRSDh" target="_blank" rel="noopener">Unit 1 · Enhanced ER &amp; Relational Model →</a></h4>
+      <p class="muted">8 hrs · 15 new-course + 11 old-course questions</p>
+      <p><span class="st">★★★</span> EER features · specialization vs generalization · constraints (d/o, total/partial) · aggregation · EER → relational mapping</p>
+      <p><span class="st">★★</span> super/subclass · hashing · indexing (multilevel) · file organization</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/9NJqL2GsMLUgLChASxQygD" target="_blank" rel="noopener">Unit 2 · Object &amp; Object-Relational DB →</a></h4>
+      <p class="muted">10 hrs · 10 new-course + 28 old-course questions</p>
+      <p><span class="st">★★★</span> OODB concepts and features · ODMG object model · object extensions to SQL</p>
+      <p><span class="st">★★</span> type constructors / complex objects · persistence (naming, reachability) · OODB vs ORDB · ODL · OQL</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/NpiP8KBpkE1qbsubxvyKKX" target="_blank" rel="noopener">Unit 3 · Query Processing &amp; Optimization →</a></h4>
+      <p class="muted">7 hrs · 9 new-course + 4 old-course questions</p>
+      <p><span class="st">★★★</span> steps of query processing · why optimize · heuristic optimization with the query-tree example · strategies</p>
+      <p><span class="st">★★</span> query trees · cost-based optimization · heuristic vs cost-based · execution plans</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/9WhZQLiLr6USp1uU9tMT5M" target="_blank" rel="noopener">Unit 4 · Distributed DB, NoSQL &amp; Big Data →</a></h4>
+      <p class="muted">12 hrs · 19 new-course + 8 old-course questions</p>
+      <p><span class="st">★★★</span> DDB benefits · transparency · fragmentation · architectures · NoSQL characteristics · CAP theorem</p>
+      <p><span class="st">★★</span> replication &amp; allocation · NoSQL types · Big Data 3 V's · MapReduce</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/4VWFSoEPWPS61HNbKvcQwo" target="_blank" rel="noopener">Unit 5 · Advanced Models &amp; Applications →</a></h4>
+      <p class="muted">8 hrs · 7 new-course + 24 old-course questions</p>
+      <p><span class="st">★★★</span> active DB &amp; triggers (asked 10×) · temporal · spatial · multimedia · deductive</p>
+      <p><span class="st">★★</span> information retrieval vs data retrieval</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="order">
+  <header><span class="eyebrow">Study order</span><h2>Highest-yield list: study these first</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Active database and triggers</b> (Unit 5): asked in every new-course paper, and 10 times overall.</li>
+      <li><b>Heuristic query optimization</b> with the four query trees (Unit 3): 10 marks in both 2081 and 2082.</li>
+      <li><b>Distributed DB</b>: benefits, <b>transparency</b>, <b>architectures</b>, <b>fragmentation</b> (Unit 4): one of them is a 10-mark question every year.</li>
+      <li><b>EER</b>: features, constraints, specialization vs generalization, aggregation, <b>EER → relational mapping</b> (Unit 1).</li>
+      <li><b>OODB concepts</b>, the <b>ODMG object model</b>, SQL's object features (Unit 2).</li>
+      <li><b>NoSQL characteristics + CAP theorem</b> (Unit 4): a 5-mark question every year.</li>
+      <li><b>Temporal, spatial, multimedia, deductive</b> databases (Unit 5): short-note material.</li>
+    </ol>
+  </div>
+  <p class="muted">Star key: ★★★ must know (asked again and again) · ★★ important · ★ short-note level. Inside each chapter's past-question list, each ★ means "asked one more time".</p>
+</section>

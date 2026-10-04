@@ -1,0 +1,5 @@
+# Raw downloads and intermediate renders (re-fetchable / regenerable)
+**/past-questions/_sources/
+**/_render/
+artificats/tmp/
+__pycache__/

@@ -1,0 +1,562 @@
+<title>ADB Unit 5 · Advanced Database Models</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~74ch) like a revision notebook; topic map up top, past-question bank at the end.
+   Shared by every 8th-sem chapter artifact (_tools/artifact_template.html). */
+:root{
+  --bg:#f5f6f8; --paper:#ffffff; --ink:#1c2230; --muted:#5d6676; --line:#dde1e8; --soft:#eef1f5;
+  --accent:#0f6e6a; --accent-soft:#e2f1ef;
+  --star:#b8650a; --star-soft:#fbefdf;
+  --hook:#6d4bb3; --hook-soft:#efe9fa;
+  --exam:#1d5fa8; --exam-soft:#e5eefa;
+  --warn:#a33a3a; --warn-soft:#f9e8e8;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --paper:#1a1f28; --ink:#e3e7ee; --muted:#9aa4b3; --line:#2c3340; --soft:#222834;
+  --accent:#5cc4bb; --accent-soft:#15302e; --star:#f0a64a; --star-soft:#33270f;
+  --hook:#b49cf0; --hook-soft:#272038; --exam:#7fb2ef; --exam-soft:#172638;
+  --warn:#ee8f8f; --warn-soft:#3a2023; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --paper:#1a1f28; --ink:#e3e7ee; --muted:#9aa4b3; --line:#2c3340; --soft:#222834;
+  --accent:#5cc4bb; --accent-soft:#15302e; --star:#f0a64a; --star-soft:#33270f;
+  --hook:#b49cf0; --hook-soft:#272038; --exam:#7fb2ef; --exam-soft:#172638;
+  --warn:#ee8f8f; --warn-soft:#3a2023; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;padding-inline:16px;padding-block:24px 80px}
+.wrap{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:600;margin-top:6px}
+h4{font-size:1rem;font-weight:600}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+code,.mono{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:.08em .35em;border-radius:4px}
+pre{margin:0;background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.55}
+pre code{background:none;padding:0}
+b,strong{font-weight:700}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+.top{display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.crumbs a{font-size:.85rem;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-mono);font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);white-space:nowrap}
+.chip.hot{border-color:var(--star);color:var(--star);background:var(--star-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted)}
+.banner{border:1px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:10px 14px;font-size:.92rem}
+
+/* stars + asked */
+.st{font-family:var(--f-body);color:var(--star);letter-spacing:1px;white-space:nowrap;font-weight:700}
+.st.s0{color:var(--muted);font-weight:400;letter-spacing:0;font-size:.8rem}
+.asked{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);background:var(--soft);border-radius:4px;padding:2px 7px}
+.asked.never{opacity:.75}
+
+/* topic map */
+.map{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.map ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+.map li a{display:flex;justify-content:space-between;gap:10px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.93rem}
+.map li a:hover{background:var(--soft)}
+.map li a .st{font-size:.85rem}
+@media (max-width:620px){.map ol{grid-template-columns:1fr}}
+
+/* topic section */
+.topic{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.topic>header{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:22px}
+.topic>header .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topic.t3>header h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--star);margin-right:10px;vertical-align:middle}
+.lead{font-size:1.05rem}
+.def{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+.def b:first-child{color:var(--accent)}
+
+/* callouts */
+.hook,.exam,.pdf,.gap{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.hook{background:var(--hook-soft);border:1px solid color-mix(in srgb,var(--hook) 35%,transparent)}
+.hook>.lbl{color:var(--hook)}
+.exam{background:var(--exam-soft);border:1px solid color-mix(in srgb,var(--exam) 35%,transparent)}
+.exam>.lbl{color:var(--exam)}
+.pdf{background:var(--soft);border:1px dashed var(--line);font-size:.9rem}
+.gap{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);font-size:.9rem}
+.gap>.lbl{color:var(--warn)}
+.lbl{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.exam ol{gap:2px}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--f-display);font-weight:600;font-size:.88rem;background:var(--soft)}
+tbody th{font-weight:700;background:color-mix(in srgb,var(--soft) 50%,transparent);white-space:nowrap}
+tr:last-child td,tr:last-child th{border-bottom:0}
+
+/* figures */
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;max-width:100%;color:var(--ink)}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.86rem;color:var(--muted)}
+svg text{font-family:var(--f-body);fill:currentColor}
+svg .acc{stroke:var(--accent);fill:none}
+svg .accf{fill:var(--accent)}
+svg .tacc{fill:var(--accent)}
+svg .box{fill:var(--paper);stroke:currentColor;stroke-width:1.4}
+svg .boxs{fill:var(--soft);stroke:currentColor;stroke-width:1.4}
+svg .ln{stroke:currentColor;stroke-width:1.4;fill:none}
+svg .dash{stroke-dasharray:5 4}
+svg .muted{fill:var(--muted)}
+svg .star{fill:var(--star)}
+svg .sstar{stroke:var(--star);fill:none;stroke-width:1.6}
+svg .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cols>*{min-width:0}
+@media (max-width:620px){.cols{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+
+/* recap + self check */
+.recap{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.recap ol{gap:6px}
+.quiz{display:flex;flex-direction:column;gap:8px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";font-family:var(--f-mono);color:var(--accent);width:1ch}
+details[open]>summary::before{content:"−"}
+details>.ans{padding:0 14px 12px 38px;display:flex;flex-direction:column;gap:6px}
+
+/* past questions */
+.pq{display:flex;flex-direction:column;gap:16px}
+.pq h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pq h3 small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.85rem}
+.pqlist{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.pqi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.pqi.rep{border-color:color-mix(in srgb,var(--star) 55%,var(--line))}
+.pqi .q{display:flex;gap:10px;align-items:baseline}
+.pqi .q .st{min-width:3.2em}
+.pqi .yrs{display:flex;flex-wrap:wrap;gap:5px;padding-left:calc(3.2em + 10px)}
+.yr{font-family:var(--f-mono);font-size:.7rem;padding:1px 7px;border-radius:4px;background:var(--soft);color:var(--ink)}
+.yr.old{color:var(--muted);background:transparent;border:1px dashed var(--line)}
+.pqi details{border:0;background:transparent;margin-left:calc(3.2em + 10px)}
+.pqi details>summary{padding:2px 0;font-weight:400;font-size:.82rem;color:var(--muted)}
+.pqi details>.ans{padding:4px 0 2px 18px;font-size:.88rem}
+.pqi details li{color:var(--ink)}
+@media (max-width:520px){.pqi .yrs,.pqi details{padding-left:0;margin-left:0}}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:4px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Advanced Database · CSC475 · Unit 5 of 5</span></div>
+  <h1>Advanced Database Models, Systems and Applications</h1>
+  <p class="lead">Six specialized kinds of database. Each adds one ability to an ordinary DBMS: reacting to events (active), remembering time (temporal), understanding space (spatial), handling images and video (multimedia), reasoning with rules (deductive), and searching text (information retrieval).</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 8 hrs</span>
+    <span class="chip hot">Triggers are the most-asked topic in the subject (10 papers)</span>
+    <span class="chip">Notes: ADBMS-Unit-5.pdf (6 pages)</span>
+  </div>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: every topic here is short-note material</span>
+  <ol>
+    <li><a href="#active"><span>1. Active databases and triggers</span><span class="st">★★★</span></a></li>
+    <li><a href="#rowstmt"><span>2. Row-level vs statement-level triggers</span><span class="st">★</span></a></li>
+    <li><a href="#temporal"><span>3. Temporal databases</span><span class="st">★★★</span></a></li>
+    <li><a href="#spatial"><span>4. Spatial databases (+ types of spatial analysis)</span><span class="st">★★★</span></a></li>
+    <li><a href="#multimedia"><span>5. Multimedia databases</span><span class="st">★★★</span></a></li>
+    <li><a href="#deductive"><span>6. Deductive databases</span><span class="st">★★★</span></a></li>
+    <li><a href="#ir"><span>7. Information retrieval and web search</span><span class="st">★★</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic t3" id="active">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>Active databases and triggers</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 10×: 2079 B · 2080 B · 2081 B · 2082 A (5 marks) · 2077, 2076, 2073, 2072, 2070, 2069 (old)</span></div>
+  </header>
+  <div class="def">An <b>active database</b> is a database that can <b>react automatically to events</b> by running predefined rules, instead of only responding to user queries (a <i>passive</i> database). Those rules are called <b>active rules</b> or <b>triggers</b>.<br><b>Database + triggers (active rules) = active database.</b></div>
+  <p>A <b>trigger</b> is a stored procedure that the DBMS <b>automatically invokes</b> when a specified change happens to the database. It is defined once (usually by the DBA) and fires every time its event occurs; nobody calls it explicitly.</p>
+  <h3>The ECA model (Event–Condition–Action)</h3>
+  <figure>
+    <svg viewBox="0 0 560 150" role="img" aria-label="ECA model: an Event such as INSERT, UPDATE or DELETE fires the rule; the Condition is checked; if true the Action runs, and if false nothing happens.">
+      <defs><marker id="u5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g text-anchor="middle" font-size="12">
+        <rect class="box" x="10" y="35" width="150" height="66" rx="8"/><text x="85" y="58" font-weight="700">EVENT</text><text x="85" y="76" font-size="11">INSERT / UPDATE / DELETE</text><text x="85" y="92" font-size="11" class="muted">"when?"</text>
+        <polygon class="hl" points="280,25 360,68 280,111 200,68"/><text x="280" y="66" font-weight="700">CONDITION</text><text x="280" y="82" font-size="11">"if?"</text>
+        <rect class="box" x="400" y="35" width="150" height="66" rx="8"/><text x="475" y="58" font-weight="700">ACTION</text><text x="475" y="76" font-size="11">SQL statements / procedure</text><text x="475" y="92" font-size="11" class="muted">"then do"</text>
+        <text x="380" y="60" font-size="11" class="tacc">true</text>
+        <text x="280" y="140" font-size="11" class="muted">false → do nothing</text>
+      </g>
+      <line class="ln" x1="160" y1="68" x2="198" y2="68" marker-end="url(#u5a)"/>
+      <line class="ln" x1="360" y1="68" x2="398" y2="68" marker-end="url(#u5a)"/>
+      <line class="ln dash" x1="280" y1="111" x2="280" y2="126" marker-end="url(#u5a)"/>
+    </svg>
+    <figcaption>Every trigger has these three parts. The condition is optional: without it, the action always runs when the event happens.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Event:</b> the database operation that activates the rule, such as an INSERT, UPDATE or DELETE on a table (also temporal events or external events).</li>
+    <li><b>Condition:</b> a test that decides whether the action should run (e.g. <code>NEW.salary &gt; supervisor's salary</code>).</li>
+    <li><b>Action:</b> what is done: SQL statements, a procedure call, rolling back the transaction, or sending an alert.</li>
+  </ul>
+  <h3>Example: keep a department's total salary up to date</h3>
+  <pre><code>CREATE TRIGGER Total_sal
+AFTER INSERT ON EMPLOYEE                    -- Event
+FOR EACH ROW
+WHEN (NEW.Dno IS NOT NULL)                  -- Condition
+    UPDATE DEPARTMENT                       -- Action
+    SET    Total_sal = Total_sal + NEW.Salary
+    WHERE  Dno = NEW.Dno;</code></pre>
+  <p>When a new employee row is inserted with a department, the DBMS automatically adds the salary to that department's total. <code>NEW</code> refers to the inserted row; <code>OLD</code> refers to the row before an UPDATE/DELETE. The <b>timing</b> can be <code>BEFORE</code> or <code>AFTER</code> the event (or <code>INSTEAD OF</code>, on views).</p>
+  <pre><code>CREATE TRIGGER Salary_check                 -- enforce a business rule
+BEFORE UPDATE OF Salary ON EMPLOYEE
+FOR EACH ROW
+WHEN (NEW.Salary &gt; 1.5 * OLD.Salary)
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Raise above 50% not allowed';</code></pre>
+  <p><b>Real-world example from your notes (fraud detection):</b> (1) <i>Event</i>: a high-value transaction is inserted; (2) <i>Condition</i>: the amount exceeds a threshold, or several unusual transactions happen from different locations in a short time; (3) <i>Action</i>: an alert is sent to the bank's fraud team; (4) the team responds in real time by blocking the account or calling the customer.</p>
+  <h3>Design and implementation issues</h3>
+  <ul>
+    <li><b>Activation / deactivation:</b> rules can be activated, deactivated and dropped; rules can be grouped into sets.</li>
+    <li><b>When the action runs relative to the event (rule consideration):</b> <i>immediate</i> (as soon as the event happens), <i>deferred</i> (at the end of the transaction) or <i>detached</i> (as a separate transaction).</li>
+    <li><b>Row-level vs statement-level</b> (Topic 2).</li>
+    <li><b>Termination and conflicts:</b> one trigger's action can fire another (cascading triggers); the system must avoid infinite loops and decide the order when several rules fire.</li>
+  </ul>
+  <div class="cols">
+    <div class="card"><h4>Uses / applications</h4><ul>
+      <li><b>Enforcing integrity constraints</b> and business rules that CHECK can't express.</li>
+      <li><b>Maintaining derived data</b> automatically (totals, counts, materialized views).</li>
+      <li><b>Auditing / logging</b>: record who changed what and when.</li>
+      <li><b>Notifications and alerts</b> (low stock, fraud).</li>
+      <li><b>Replication</b>: propagate changes to copies.</li>
+      <li>Domains: production control (power plants), inventory, stock trading, telecom and network management, air traffic control, medical decision support.</li></ul></div>
+    <div class="card"><h4>Weaknesses</h4><ul>
+      <li>Hard to design, analyze and debug: little methodological support.</li>
+      <li>Cascading triggers can cause unexpected behaviour or loops.</li>
+      <li>Lack of standardization across DBMSs.</li>
+      <li>Few development and administration tools for triggers.</li>
+      <li>Performance overhead on every affected operation.</li></ul></div>
+  </div>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>ECA = "Every Cause → Act"</b>. A trigger is a <b>mousetrap</b>: set it once, and it snaps by itself when the event (the mouse) arrives and the condition (the weight on the pedal) is met.</p></div>
+  <div class="exam"><span class="lbl">Exam outline (5 marks: "concept of active database? triggers? apply with example / uses")</span>
+    <ol><li>Active vs passive database + definition of a trigger. [1]</li><li>The ECA model with the diagram. [1.5]</li><li>One CREATE TRIGGER example, with the E, C and A parts labelled. [1.5]</li><li>3–4 uses (integrity, derived data, auditing, alerts). [1]</li></ol>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="rowstmt">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Row-level vs statement-level triggers (active rules)</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Part of trigger answers. Your notes say: write the same table for "active rules" or "triggers"</span></div>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Row-level trigger</th><th>Statement-level trigger</th></tr></thead>
+    <tbody>
+      <tr><th>Fires</th><td><b>Once for each row</b> affected</td><td><b>Once per SQL statement</b>, however many rows it touches</td></tr>
+      <tr><th>SQL clause</th><td><code>FOR EACH ROW</code></td><td><code>FOR EACH STATEMENT</code> (the default)</td></tr>
+      <tr><th>Access to data</th><td>Can use <code>NEW</code> / <code>OLD</code> values of that row</td><td>Uses the whole set of changed rows (<code>NEW TABLE</code> / <code>OLD TABLE</code>), not individual rows</td></tr>
+      <tr><th>Scope of action</th><td>Acts on the individual affected row</td><td>Acts on the result of the whole statement</td></tr>
+      <tr><th>Performance</th><td>Slower if many rows change</td><td>Faster: evaluated only once</td></tr>
+      <tr><th>Example</th><td>An UPDATE raising 100 salaries fires <b>100 times</b>: update each department total</td><td>Fires <b>once</b>: write one audit-log line "salary update run at 10:05"</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section class="topic t3" id="temporal">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Temporal databases</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 8×: Model Set B ("why needed? time dimensions") · 2077, 2076, 2074, 2073, 2072, 2071, 2070 (old)</span></div>
+  </header>
+  <div class="def">A <b>temporal database</b> has <b>built-in support for time</b>: it stores how data <b>changes over time</b>, covering the past, present and future, not just the current state.</div>
+  <p><b>Why we need it:</b> an ordinary database keeps only the <b>current</b> value. When Dinesh's salary changes from 15,000 to 20,000, the UPDATE overwrites 15,000 and the history is lost. Many applications need that history:</p>
+  <ul>
+    <li><b>Finance:</b> stock price histories, account balances on any past date.</li>
+    <li><b>Personnel/HR:</b> salary and position history, for audits and back-pay.</li>
+    <li><b>Banking:</b> credit, debit and loan histories.</li>
+    <li><b>Reservation systems:</b> booking dates and times for hotels, flights, trains.</li>
+    <li><b>Healthcare:</b> patient history; <b>insurance:</b> policy periods; <b>legal/audit:</b> "what did the database say on 1st Baisakh?"</li>
+  </ul>
+  <h3>Three time dimensions</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Valid time</th><th>Transaction time</th><th>Bi-temporal</th></tr></thead>
+    <tbody>
+      <tr><th>Meaning</th><td>When the fact is <b>true in the real world</b></td><td>When the fact was <b>stored (known) in the database</b></td><td><b>Both</b> valid and transaction time</td></tr>
+      <tr><th>Set by</th><td>The user/application (can be past or future)</td><td>The <b>system</b>, automatically (current clock); cannot be changed</td><td>Both</td></tr>
+      <tr><th>Answers</th><td>"What was Dinesh's salary in 2079?"</td><td>"What did the database <i>say</i> on 2080-01-01?" (rollback)</td><td>"On 2080-01-01, what did we believe his 2079 salary was?"</td></tr>
+      <tr><th>Database type</th><td>Valid-time database</td><td>Transaction-time (rollback) database</td><td>Bi-temporal database</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Valid-time table</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Emp_no</th><th>Name</th><th>Salary</th><th>Valid start</th><th>Valid end</th></tr></thead>
+    <tbody>
+      <tr><td>E1</td><td>Rajesh</td><td>12000</td><td>2079-03-28</td><td>2080-06-28</td></tr>
+      <tr><td>E2</td><td>Dinesh</td><td>15000</td><td>2079-02-20</td><td>2080-03-20</td></tr>
+      <tr><td>E2</td><td>Dinesh</td><td>20000</td><td>2080-03-21</td><td>2080-06-21</td></tr>
+    </tbody>
+  </table></div>
+  <p>Dinesh's raise <b>adds a new row</b>; the old row is kept with its end date. Both salaries remain in the history.</p>
+  <h3>Transaction-time table</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Emp_no</th><th>Name</th><th>Salary</th><th>Transaction start</th><th>Transaction end</th></tr></thead>
+    <tbody>
+      <tr><td>E1</td><td>Rajesh</td><td>12000</td><td>2079-03-28, 10:02:33</td><td>2080-06-28, 10:02:33</td></tr>
+      <tr><td>E2</td><td>Dinesh</td><td>15000</td><td>2079-02-20, 11:13:30</td><td>2080-03-20, 11:13:30</td></tr>
+    </tbody>
+  </table></div>
+  <p>The timestamps are the moments the rows were <b>entered</b> and <b>replaced</b> in the database, so the database can be <b>rolled back</b> to any past state.</p>
+  <h3>Bi-temporal table</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Emp_no</th><th>Name</th><th>Salary</th><th>Transaction time</th><th>Valid start</th><th>Valid end</th></tr></thead>
+    <tbody>
+      <tr><td>E1</td><td>Rajesh</td><td>20,000</td><td>2078-10-20, 10:02:13</td><td>2075-10-10</td><td>2078-10-10</td></tr>
+      <tr><td>E2</td><td>Dinesh</td><td>25,000</td><td>2079-12-13, 11:00:05</td><td>2078-12-15</td><td>Now</td></tr>
+      <tr><td>E3</td><td>Shyam</td><td>18,000</td><td>2080-11-11, 08:25:10</td><td>2076-01-01</td><td>2078-12-05</td></tr>
+    </tbody>
+  </table></div>
+  <p>Shyam's row was <b>recorded</b> in 2080 for a period that was <b>true</b> from 2076 to 2078, a late entry. Only a bi-temporal table can show both facts.</p>
+  <p><b>Representing time:</b> time is measured in a smallest unit called a <b>chronon</b> (granularity: day, second…). Facts are stamped with either a <b>time point</b> (an event, e.g. a deposit at 10:05) or a <b>time interval/period</b> [start, end] (a state, e.g. a salary valid for a period). "Now" or "until changed" marks a period that is still current.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Valid = real-world truth. Transaction = database's diary.</b> Bi-temporal = "when it was true" + "when we wrote it down".</p></div>
+  <div class="exam"><span class="lbl">Exam outline (5 marks: "why temporal DB? explain time dimensions")</span>
+    <ol><li>Definition + the overwritten-salary problem. [1]</li><li>3 applications. [1]</li><li>Valid, transaction, bi-temporal: definition + a small table each. [3]</li></ol>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="topic t3" id="spatial">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Spatial databases (+ types of spatial analysis)</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 6×: 2079 B (2) · 2081 B ("why needed? types of analysis", 5) · 2082 A ("how do they differ from regular DBs", 2) · 2075, 2074, 2069 (old)</span></div>
+  </header>
+  <div class="def">A <b>spatial database</b> is a database optimized to <b>store and query data about objects in space</b>: their <b>location, shape and geometry</b>, stored as points, lines, polygons and their topology. It is the backbone of <b>GIS</b>, maps, navigation and location-based services.</div>
+  <figure>
+    <svg viewBox="0 0 560 170" role="img" aria-label="The three basic spatial data types: a point (a hospital), a line (a river or road), and a polygon (a district boundary).">
+      <g text-anchor="middle" font-size="12">
+        <circle class="hl" cx="90" cy="70" r="8"/><text x="90" y="125" font-weight="700">Point</text><text x="90" y="142" font-size="11" class="muted">hospital, ATM, well</text>
+        <polyline class="acc" fill="none" stroke-width="3" points="210,100 240,60 280,85 320,40 350,70"/><text x="280" y="125" font-weight="700">Line</text><text x="280" y="142" font-size="11" class="muted">river, road, pipeline</text>
+        <polygon class="hl" points="420,45 500,35 530,90 470,110 410,95"/><text x="470" y="125" font-weight="700">Polygon (region)</text><text x="470" y="142" font-size="11" class="muted">district, lake, land parcel</text>
+      </g>
+    </svg>
+    <figcaption>Every spatial object is one of these geometry types, stored as coordinates (x, y, and sometimes z).</figcaption>
+  </figure>
+  <p><b>Why we need spatial databases:</b> ordinary databases store only numbers and text, so they cannot efficiently answer questions like "which hospitals lie within 5 km of this accident?" or "which parcels does this river cross?". Spatial databases provide geometry types, spatial operators and <b>spatial indexes</b> (R-tree, quadtree, grid) to answer such queries quickly over huge datasets. They also enforce data integrity, link many related tables, and keep redundant copies, which plain map files cannot do.</p>
+  <h3>Spatial vs regular (non-spatial) databases</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Regular database</th><th>Spatial database</th></tr></thead>
+    <tbody>
+      <tr><th>Data</th><td>Numbers, text, dates (name, phone, email)</td><td>Also geometry: points, lines, polygons, 3-D objects (rivers, farms, weather, medical images)</td></tr>
+      <tr><th>Data types</th><td>INT, VARCHAR, DATE</td><td>+ POINT, LINESTRING, POLYGON, GEOMETRY</td></tr>
+      <tr><th>Queries</th><td>Exact match, ranges on values</td><td>Spatial relationships: within, intersects, contains, nearest, distance</td></tr>
+      <tr><th>Operators</th><td>=, &lt;, &gt;, LIKE</td><td>Distance, area, length, overlaps, touches, buffer</td></tr>
+      <tr><th>Indexing</th><td>B+-tree, hashing (1-D order)</td><td>R-tree, quadtree, grid file (2-D/3-D space has no natural order)</td></tr>
+      <tr><th>Examples</th><td>MySQL (plain), SQL Server tables</td><td>PostGIS (PostgreSQL), Oracle Spatial, SpatiaLite</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Types of spatial queries / analysis</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>Question it answers</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><th>Range query (window)</th><td>Which objects lie inside a given area?</td><td>All restaurants within Kathmandu metropolitan area</td></tr>
+      <tr><th>Nearest-neighbour query</th><td>Which object is closest to a given location?</td><td>Nearest hospital to an accident</td></tr>
+      <tr><th>Spatial join / overlay</th><td>Which pairs of objects from two sets satisfy a spatial relation?</td><td>Which roads cross which rivers (find bridge sites); which houses lie in flood zones</td></tr>
+      <tr><th>Measurement</th><td>Distance, length, area, perimeter</td><td>Area of a land parcel; length of a highway</td></tr>
+      <tr><th>Buffer analysis</th><td>What lies within distance d of an object?</td><td>Houses within 100 m of a river</td></tr>
+      <tr><th>Network analysis</th><td>Shortest path, routing, service areas on a road network</td><td>Fastest ambulance route</td></tr>
+      <tr><th>Pattern / cluster analysis</th><td>Are objects clustered or spread out?</td><td>Disease hotspots</td></tr>
+      <tr><th>Terrain / surface analysis</th><td>Slope, elevation, visibility from elevation data</td><td>Landslide-risk slopes</td></tr>
+    </tbody>
+  </table></div>
+  <pre><code>SELECT h.name                                        -- nearest-neighbour + range in PostGIS
+FROM   hospital h
+WHERE  ST_DWithin(h.geom, ST_Point(85.32, 27.70), 5000)
+ORDER  BY ST_Distance(h.geom, ST_Point(85.32, 27.70))
+LIMIT  1;</code></pre>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Spatial = <b>"where + what shape"</b>. Its three main queries: <b>"inside?" (range), "closest?" (nearest neighbour), "touching?" (spatial join)</b>.</p></div>
+</section>
+
+<!-- 5 -->
+<section class="topic t3" id="multimedia">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>Multimedia databases</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 6×: 2081 B (short note) · Model Set B ("applications") · 2075, 2074, 2072, 2070 (old)</span></div>
+  </header>
+  <div class="def">A <b>multimedia database (MMDB)</b> is a collection of <b>interrelated multimedia data</b> (text, images, graphics, audio, video, animation) with facilities to <b>store, manage and query</b> it. You can search it by <i>content</i>: for example, locate all video clips that include a certain person, say Roshan.</div>
+  <h3>Types of multimedia data</h3>
+  <p><b>Text</b> (documents, articles) · <b>images</b> (photos, scans, X-rays) · <b>graphics</b> (drawings, maps) · <b>audio</b> (speech, music) · <b>video</b> (sequences of frames + audio) · <b>animation</b>. Video and audio are <b>continuous (time-dependent) media</b>; text and images are <b>static</b>.</p>
+  <h3>Contents of a multimedia database</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Content</th><th>Meaning</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><th>1 · Media data</th><td>The actual data representing the object</td><td>The pixels of a photo; the audio samples</td></tr>
+      <tr><th>2 · Media format data</th><td>Information about the format, needed to play or display it</td><td>Resolution, sampling rate, encoding (JPEG, MP4), frame rate</td></tr>
+      <tr><th>3 · Media keyword data</th><td>Keyword descriptions about how the data was generated</td><td>Place, date, time of recording, photographer, title</td></tr>
+      <tr><th>4 · Media feature data</th><td><b>Content-dependent</b> features extracted from the data itself</td><td>Colours, textures, shapes present; faces; speech pitch</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Querying:</b> (1) <b>metadata/keyword-based</b>: search by title, date, tags; (2) <b>content-based retrieval</b>: search by features ("images similar to this one", "videos containing a red car"), using feature data and similarity measures. Content-based retrieval gives approximate, ranked results.</p>
+  <div class="cols">
+    <div class="card"><h4>Challenges</h4><ul>
+      <li><b>Design:</b> physical, conceptual and logical design of MMDBs is not fully standardized.</li>
+      <li><b>Storage:</b> very large objects; needs compression, special representation and huge capacity.</li>
+      <li><b>Performance:</b> continuous media need guaranteed playback rates, a lot of processing power and bandwidth.</li>
+      <li><b>Queries and retrieval:</b> forming content-based queries, similarity matching and indexing features are hard.</li>
+      <li>Synchronizing audio and video; many formats and devices.</li></ul></div>
+    <div class="card"><h4>Applications</h4><ul>
+      <li>Document and records management (scanned files, medical images).</li>
+      <li>Knowledge dissemination: digital libraries, e-encyclopedias.</li>
+      <li>Education and training: e-learning videos.</li>
+      <li>Marketing, advertising, retail catalogues.</li>
+      <li>Entertainment: video/music streaming, games.</li>
+      <li>Real-time control and monitoring: surveillance video, face recognition.</li></ul></div>
+  </div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Contents = <b>"Data, Format, Keywords, Features" (DFKF)</b>: <i>the thing, how to play it, what's written about it, what's inside it.</i></p></div>
+</section>
+
+<!-- 6 -->
+<section class="topic t3" id="deductive">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Deductive databases</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 4×: 2079 B (short note) · 2082 A ("what are deductive databases?", 3) · 2076, 2071 (old)</span></div>
+  </header>
+  <div class="def">A <b>deductive database</b> can <b>derive (deduce) new facts</b> from the facts stored in it, using <b>rules</b> and an <b>inference engine</b>.<br><b>Database + inference = deductive database.</b> It is typically specified in <b>Datalog</b>, a Prolog-like declarative logic language.</div>
+  <p>It uses two kinds of specification:</p>
+  <ul>
+    <li><b>Facts</b>: like rows in a relation, but written as predicates without attribute names: <code>Supervise(James, Franklin).</code></li>
+    <li><b>Rules</b>: like <b>views</b> in a relational DB. They define <b>virtual relations</b> that are not stored but deduced. They take the form <code>head ← body</code>, read as "head is true if body is true". Rules can be <b>recursive</b>, which ordinary SQL views (without recursion) cannot express.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 400 170" role="img" aria-label="Supervision tree: James supervises Franklin and Jenny; Franklin supervises Rajesh and Roshan; Jenny supervises Dinesh.">
+      <g text-anchor="middle" font-size="12">
+        <rect class="hl" x="160" y="10" width="80" height="28" rx="14"/><text x="200" y="29" font-weight="700">James</text>
+        <rect class="box" x="70" y="70" width="90" height="28" rx="14"/><text x="115" y="89">Franklin</text>
+        <rect class="box" x="250" y="70" width="80" height="28" rx="14"/><text x="290" y="89">Jenny</text>
+        <rect class="box" x="10" y="130" width="80" height="28" rx="14"/><text x="50" y="149">Rajesh</text>
+        <rect class="box" x="110" y="130" width="80" height="28" rx="14"/><text x="150" y="149">Roshan</text>
+        <rect class="box" x="250" y="130" width="80" height="28" rx="14"/><text x="290" y="149">Dinesh</text>
+      </g>
+      <line class="ln" x1="185" y1="38" x2="125" y2="70"/><line class="ln" x1="215" y1="38" x2="280" y2="70"/>
+      <line class="ln" x1="100" y1="98" x2="60" y2="130"/><line class="ln" x1="130" y1="98" x2="145" y2="130"/><line class="ln" x1="290" y1="98" x2="290" y2="130"/>
+    </svg>
+    <figcaption>The supervision hierarchy stored as facts. A line means "supervises".</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Facts (stored)</th><th>Rules (deduced)</th></tr></thead>
+    <tbody>
+      <tr><td><code>Supervise(Franklin, Rajesh).</code></td><td><code>Superior(X, Y) ← Supervise(X, Y).</code></td></tr>
+      <tr><td><code>Supervise(Franklin, Roshan).</code></td><td><code>Superior(X, Y) ← Supervise(X, Z), Superior(Z, Y).</code></td></tr>
+      <tr><td><code>Supervise(James, Franklin).</code></td><td><code>Subordinate(X, Y) ← Superior(Y, X).</code></td></tr>
+      <tr><td><code>Supervise(James, Jenny).</code></td><td></td></tr>
+      <tr><td><code>Supervise(Jenny, Dinesh).</code></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Rule 1: a direct supervisor is a superior.</li>
+    <li>Rule 2 (<b>recursive</b>): X is a superior of Y if X supervises some Z who is a superior of Y. So the system deduces <code>Superior(James, Rajesh)</code>, which was never stored.</li>
+    <li>Rule 3: Y is a subordinate of X if X is Y's superior.</li>
+    <li>Query: <code>?- Superior(James, Y).</code> returns Franklin, Jenny, Rajesh, Roshan, Dinesh.</li>
+  </ul>
+  <p class="muted">Your handwritten notes write "Subordinary"; the standard name is <b>Subordinate</b>.</p>
+  <p><b>Terminology:</b> a <i>predicate</i> (Supervise) has <i>arguments</i> that are constants (James) or variables (X, Y). A fact is simply a rule with an <b>empty body</b> (always true). The relations defined by facts form the <b>extensional database (EDB)</b>; those defined by rules form the <b>intensional database (IDB)</b>. The inference engine evaluates rules by <b>bottom-up</b> (forward chaining: generate all derivable facts) or <b>top-down</b> (backward chaining: start from the query goal, as in Prolog) evaluation.</p>
+  <p><b>Uses:</b> expert systems and knowledge bases, decision support, recursive queries (bill of materials, family trees, organizational hierarchies, network reachability).</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Facts = what we know. Rules = how we reason. Deductive DB = Sherlock Holmes.</b> It concludes things nobody told it.</p></div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="ir">
+  <header>
+    <span class="eyebrow">Topic 7</span>
+    <h2>Information retrieval (IR) and web search</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2080 B (short note on information retrieval)</span></div>
+  </header>
+  <div class="def"><b>Information retrieval (IR)</b> is the process of finding <b>documents</b> (mostly unstructured text) in a large collection that are <b>relevant</b> to a user's information need, usually expressed as <b>keywords</b>, and returning them <b>ranked by relevance</b>. Web search engines are the largest IR systems.</div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Information retrieval</th><th>Data retrieval (DBMS)</th></tr></thead>
+    <tbody>
+      <tr><th>Deals with</th><td>Organization, storage, retrieval and evaluation of information from <b>document repositories</b>, mainly text</td><td>Obtaining <b>data</b> from a DBMS based on a precise query</td></tr>
+      <tr><th>Data</th><td>Unstructured / semi-structured; semantically ambiguous</td><td>Well-defined structure and semantics (tables)</td></tr>
+      <tr><th>Query</th><td>Keywords / natural language; vague</td><td>Formal (SQL); exact conditions</td></tr>
+      <tr><th>Matching</th><td><b>Approximate</b> (partial, best match)</td><td><b>Exact</b> match</td></tr>
+      <tr><th>Results</th><td><b>Ranked by relevance</b></td><td>Unordered by relevance (all rows that satisfy the query)</td></tr>
+      <tr><th>Model</th><td><b>Probabilistic</b></td><td><b>Deterministic</b></td></tr>
+      <tr><th>Error tolerance</th><td>Small errors tolerated (irrelevant results)</td><td>A single wrong row is an error</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How an IR system / web search engine works</h3>
+  <ol>
+    <li><b>Crawling</b> (web): a crawler (spider) follows links and downloads pages.</li>
+    <li><b>Preprocessing:</b> tokenize the text, remove <i>stop words</i> (the, is, of), and apply <i>stemming</i> (running → run).</li>
+    <li><b>Indexing:</b> build an <b>inverted index</b>, mapping each term to the list of documents (and positions) containing it.</li>
+    <li><b>Query processing and ranking:</b> match the query terms in the index and score documents. Scoring uses the <b>vector space model</b> with <b>TF-IDF</b> weights (a term frequent in this document but rare overall scores high), probabilistic models, and on the web, <b>link analysis</b> such as <b>PageRank</b> (pages linked by many important pages rank higher).</li>
+    <li><b>Return ranked results</b>, often with relevance feedback from the user.</li>
+  </ol>
+  <p><b>Retrieval models:</b> Boolean (AND/OR/NOT, exact, no ranking), vector space (cosine similarity, ranked), probabilistic (probability of relevance). <b>Evaluation:</b> <b>precision</b> = relevant retrieved ÷ all retrieved ("how much of what I got is useful?"); <b>recall</b> = relevant retrieved ÷ all relevant ("how much of the useful stuff did I get?").</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Data retrieval = <b>"find exactly this"</b> (a librarian with a catalogue number). IR = <b>"find what's relevant"</b> (Google with a few words).</p></div>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Active DB</b> = DB + triggers. Triggers follow <b>ECA</b>: Event (INSERT/UPDATE/DELETE) → Condition → Action. Used for integrity, derived data, auditing, alerts.</li>
+      <li><b>Row-level</b> (FOR EACH ROW, fires per row, has NEW/OLD) vs <b>statement-level</b> (fires once per statement).</li>
+      <li><b>Temporal DB</b> keeps history: <b>valid time</b> (true in the real world), <b>transaction time</b> (stored in the DB), <b>bi-temporal</b> (both).</li>
+      <li><b>Spatial DB</b>: points, lines, polygons; spatial indexes (R-tree); queries: range, nearest neighbour, spatial join, buffer, measurement, network.</li>
+      <li><b>Multimedia DB</b> contents: media data, format data, keyword data, feature data; content-based retrieval; challenges: design, storage, performance, querying.</li>
+      <li><b>Deductive DB</b> = DB + inference; Datalog <b>facts</b> (stored) + <b>rules</b> (virtual, can be recursive).</li>
+      <li><b>IR</b>: unstructured text, approximate matches, ranked, probabilistic. <b>Data retrieval</b>: structured, exact, unranked, deterministic. Inverted index, TF-IDF, PageRank, precision/recall.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>What are the three parts of an active rule?</summary><div class="ans"><p><b>Event</b>, <b>Condition</b>, <b>Action</b> (ECA).</p></div></details>
+    <details><summary>An UPDATE changes 50 rows. How many times does a row-level trigger fire? A statement-level one?</summary><div class="ans"><p>Row-level: <b>50</b> times. Statement-level: <b>once</b>.</p></div></details>
+    <details><summary>Which time can the user set to a future date: valid time or transaction time?</summary><div class="ans"><p><b>Valid time</b>. Transaction time is set by the system at the moment of storage and can't be in the future.</p></div></details>
+    <details><summary>"Find the nearest petrol pump": which type of spatial query is this?</summary><div class="ans"><p><b>Nearest-neighbour query</b>.</p></div></details>
+    <details><summary>What is "media feature data"?</summary><div class="ans"><p>Content-dependent features extracted from the media itself: colours, textures, shapes, faces.</p></div></details>
+    <details><summary>In a deductive DB, what plays the role of a relational view?</summary><div class="ans"><p>A <b>rule</b>: it defines a virtual relation that is deduced, not stored.</p></div></details>
+    <details><summary>Is information retrieval deterministic or probabilistic?</summary><div class="ans"><p><b>Probabilistic</b>: approximate matching, with results ranked by estimated relevance.</p></div></details>
+  </div>
+</section>
+
+
+<section class="topic pq" id="past-questions">
+  <header>
+    <span class="eyebrow">Past exam questions</span>
+    <h2>Questions asked from this unit</h2>
+    <p class="muted">7 questions from 5 new-course papers (2079–2082 + Model Set) and 24 on-syllabus questions from old-course papers. Repeated questions appear once; each ★ means it was asked one more time. Dashed year chips are old-course papers.</p>
+  </header>
+<h3>Long questions <small>asked in Group/Section A (10 marks) of a new-course paper</small></h3><ul class="pqlist"><li class="pqi rep"><div class="q"><span class="st" title="asked 10 times">★×9</span><span>What is an active database? What are triggers? Explain with an example / uses.</span></div><div class="yrs"><span class="yr">2080 B · 2.5+2.5</span><span class="yr">2081 B · 2+3</span><span class="yr">2079 B · 2+3</span><span class="yr">2082 A · 2+3+5</span><span class="yr old">2077 (old) · 2+4</span><span class="yr old">2076 (old) · 2+4</span><span class="yr old">2073 (old)</span><span class="yr old">2072 (old)</span><span class="yr old">2070 (old)</span><span class="yr old">2069 (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2080 B</span> What is the concept of active database? What are triggers?</li><li><span class="mono">2081 B</span> What are triggers? What are the uses of triggers?</li><li><span class="mono">2079 B</span> What is spatial database? Explain the concept of trigger with an example.</li><li><span class="mono">2082 A</span> How do spatial databases differ from regular databases? What are deductive databases? How do you apply trigger in active database? Illustrate with an example.</li><li><span class="mono">2077 (old)</span> What is active database? Discuss generalized model for active databases.</li><li><span class="mono">2076 (old)</span> What are the uses of active database? Discuss active database with example.</li><li><span class="mono">2073 (old)</span> Define active database. Discuss some applications of active databases.</li><li><span class="mono">2072 (old)</span> Explain the following terms: Active database</li><li><span class="mono">2070 (old)</span> Discuss some applications of active database. How do spatial databases differ from regular database?</li><li><span class="mono">2069 (old)</span> Explain the following terms: ECA model</li></ul></div></details></li></ul>
+<h3>Short questions <small>asked in Group/Section B (5 marks) of a new-course paper</small></h3><ul class="pqlist"><li class="pqi rep"><div class="q"><span class="st" title="asked 8 times">★×7</span><span>Why do we need temporal databases? Explain valid time, transaction time and bi-temporal.</span></div><div class="yrs"><span class="yr">Model Set B</span><span class="yr old">2077 (old) · 3+3</span><span class="yr old">2076 (old) · 2+4</span><span class="yr old">2074 (old)</span><span class="yr old">2073 (old)</span><span class="yr old">2072 (old)</span><span class="yr old">2071 (old)</span><span class="yr old">2070 (old)</span><span class="yr old">2072 (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">Model Set B</span> Why do we need temporal database? Explain different time dimensions in this database.</li><li><span class="mono">2077 (old)</span> Discuss how time is represented in temporal databases and compare the different time dimensions.</li><li><span class="mono">2076 (old)</span> Why do we need temporal database? Discuss valid time, transaction time, and bi-temporal relations.</li><li><span class="mono">2074 (old)</span> What is temporal database? Explain the terms date, time, timestamp, interval and period.</li><li><span class="mono">2073 (old)</span> What are the differences between valid time, transaction time, and bi-temporal relations?</li><li><span class="mono">2072 (old)</span> Discuss how time is represented in temporal database and compare different time dimensions.</li><li><span class="mono">2071 (old)</span> Discuss how time is represented in temporal databases and compare the different time dimensions.</li><li><span class="mono">2070 (old)</span> Explain the following terms: Temporal database</li><li><span class="mono">2072 (old)</span> Explain the following terms: Calendars</li></ul></div></details></li><li class="pqi rep"><div class="q"><span class="st" title="asked 5 times">★★★★</span><span>What is a multimedia database? Its contents, challenges and applications.</span></div><div class="yrs"><span class="yr">Model Set B</span><span class="yr old">2075 (old) · 1+2+3</span><span class="yr old">2074 (old)</span><span class="yr old">2072 (old)</span><span class="yr old">2070 (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">Model Set B</span> Explain multimedia database in brief. What are the different applications of multimedia database?</li><li><span class="mono">2075 (old)</span> Define multimedia database. Discuss benefits of multimedia databases. How do you query image database?</li><li><span class="mono">2074 (old)</span> What is multimedia database? What are the nature of multimedia database and applications?</li><li><span class="mono">2072 (old)</span> Describe multimedia database. What are the different types of multimedia data that are available in current systems?</li><li><span class="mono">2070 (old)</span> Enumerate the limitations of conventional database compared to multimedia database.</li></ul></div></details></li><li class="pqi rep"><div class="q"><span class="st" title="asked 4 times">★★★</span><span>What is a spatial database? Why do we need it / how does it differ from regular databases?</span></div><div class="yrs"><span class="yr">2081 B · 2+3</span><span class="yr old">2069 (old)</span><span class="yr old">2075 (old) · 1+5</span><span class="yr old">2074 (old)</span><span class="yr old">2069 (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2081 B</span> Why do we need spatial databases? What are common types of analysis for spatial data?</li><li><span class="mono">2069 (old)</span> Explain the following terms: Spatial database</li><li><span class="mono">2075 (old)</span> Define GIS. Discuss different data modeling and representation for GIS data.</li><li><span class="mono">2074 (old)</span> What is GIS? What are GIS data operations?</li><li><span class="mono">2069 (old)</span> Explain the following terms: GIS</li></ul></div></details></li></ul>
+<h3>Old-course only <small>asked only in the old 7th-sem ADBMS papers (2069–2077); topic still in your syllabus</small></h3><ul class="pqlist"><li class="pqi rep"><div class="q"><span class="st" title="asked 2 times">★</span><span>What is a deductive database? (short note)</span></div><div class="yrs"><span class="yr old">2076 (old)</span><span class="yr old">2071 (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2076 (old)</span> Write short notes on: Deductive database</li><li><span class="mono">2071 (old)</span> Explain the following terms: Knowledge base</li></ul></div></details></li></ul>
+<h3>Also related <small>main topic is in another unit, but part of it comes from here</small></h3><ul class="pqlist"><li class="pqi"><div class="q"><span class="st s0">once</span><span>Write short notes on a. CAP Theorem b. Deductive database</span></div><div class="yrs"><span class="yr">2079 B · 2×2.5</span></div></li><li class="pqi"><div class="q"><span class="st s0">once</span><span>Write short notes on: a) Big data b) Information retrieval</span></div><div class="yrs"><span class="yr">2080 B · 2×2.5</span></div></li><li class="pqi"><div class="q"><span class="st s0">once</span><span>Write short notes on: a) Map Reduce b) Multimedia database</span></div><div class="yrs"><span class="yr">2081 B · 2×2.5</span></div></li></ul>
+</section>
+
+<footer>
+  <span>Advanced Database · Unit 5: Advanced Database Models, Systems, and Applications · BSc CSIT 8th semester (TU). Written in plain language from the class notes and the TU syllabus.</span>
+  <span>Stars on topics = importance (see legend at the top). Stars on past questions = one ★ per extra time it was asked.</span>
+</footer>
+</div>

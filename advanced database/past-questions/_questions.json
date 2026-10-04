@@ -1,0 +1,5401 @@
+{
+ "questions": [
+  {
+   "qid": "37393",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "1",
+   "text": "Design and EER model for library management system having generalization and specialization hierarchies. The EER model should have disjoint and overlapping constraints with at least one of the entities having total participation. Use your own assumption for other concepts. Now convert the EER diagram into its equivalent relational model.",
+   "marks": "5+5",
+   "link": "https://hamrocsit.com/question/37393/",
+   "units": [
+    1
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "37397",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "2",
+   "text": "What are different concepts and features of object oriented databases? What is object relational model?",
+   "marks": "8+2",
+   "link": "https://hamrocsit.com/question/37397/",
+   "units": [
+    2
+   ],
+   "cluster": "oodb-concepts"
+  },
+  {
+   "qid": "37398",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "3",
+   "text": "Define distributed database. What are the benefits of using distributed databases over centralized database? Explain availability, reliability, and scalability features of distributed databases.",
+   "marks": "1+3+6",
+   "link": "https://hamrocsit.com/question/37398/",
+   "units": [
+    4
+   ],
+   "cluster": "ddb-benefits"
+  },
+  {
+   "qid": "37400",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "4",
+   "text": "Why indexing is important to store data in database?What’s multilevel index?",
+   "marks": "3.5+1.5",
+   "link": "https://hamrocsit.com/question/37400/",
+   "units": [
+    1
+   ],
+   "cluster": "indexing"
+  },
+  {
+   "qid": "37403",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "5",
+   "text": "What is aggregation? Explain with example.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37403/",
+   "units": [
+    1
+   ],
+   "cluster": "aggregation"
+  },
+  {
+   "qid": "37408",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "6",
+   "text": "Define ODMG Object model? What is Object Query Language(OQL)?",
+   "marks": "1.5+3.5",
+   "link": "https://hamrocsit.com/question/37408/",
+   "units": [
+    2
+   ],
+   "cluster": "odmg"
+  },
+  {
+   "qid": "37411",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "7",
+   "text": "What is query processing? Differentiate query processing with query optimization.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37411/",
+   "units": [
+    3
+   ],
+   "cluster": "qp-vs-qo"
+  },
+  {
+   "qid": "37416",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "8",
+   "text": "Why query optimization is necessary? Illustrate on the choices of query execution plans.",
+   "marks": "2+3",
+   "link": "https://hamrocsit.com/?post_type=question&p=37416",
+   "units": [
+    3
+   ],
+   "cluster": "qo-need"
+  },
+  {
+   "qid": "37434",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "9",
+   "text": "Why fragmentation is carried out? Difference between horizontal and vertical fragmentation.",
+   "marks": "1+4",
+   "link": "https://hamrocsit.com/question/37434/",
+   "units": [
+    4
+   ],
+   "cluster": "fragmentation"
+  },
+  {
+   "qid": "37435",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "10",
+   "text": "Why NOSQL system is essential? What are the different characteristics of this system?",
+   "marks": "2+3",
+   "link": "https://hamrocsit.com/question/37435/",
+   "units": [
+    4
+   ],
+   "cluster": "nosql"
+  },
+  {
+   "qid": "37436",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "11",
+   "text": "What is spatial database? Explain the concept of trigger with an example.",
+   "marks": "2+3",
+   "link": "https://hamrocsit.com/question/37436/",
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "37441",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "12",
+   "text": "Write short notes on a. CAP Theorem b. Deductive database",
+   "marks": "2×2.5",
+   "link": "https://hamrocsit.com/question/37441/",
+   "units": [
+    4,
+    5
+   ],
+   "cluster": "cap"
+  },
+  {
+   "qid": "37452",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "1",
+   "text": "Explain different features of enhanced ER(EER) model. Compare specialization with generalization.",
+   "marks": "7+3",
+   "link": "https://hamrocsit.com/question/37452/",
+   "units": [
+    1
+   ],
+   "cluster": "eer-model"
+  },
+  {
+   "qid": "37458",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "2",
+   "text": "Compare object oriented database with object relational database. What are different object database features that have been included in SQL ?",
+   "marks": "3+7",
+   "link": "https://hamrocsit.com/question/37458/",
+   "units": [
+    2
+   ],
+   "cluster": "oodb-vs-ordb"
+  },
+  {
+   "qid": "37459",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "3",
+   "text": "Why distributed database is important? What is transparency? Explain different types of transparencies in distributed databases.",
+   "marks": "3+2+5",
+   "link": "https://hamrocsit.com/question/37459/",
+   "units": [
+    4
+   ],
+   "cluster": "ddb-benefits"
+  },
+  {
+   "qid": "37460",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "4",
+   "text": "Why hashing is important to store data in databases? What is primary file organization?",
+   "marks": "3+2",
+   "link": "https://hamrocsit.com/question/37460/",
+   "units": [
+    1
+   ],
+   "cluster": "hashing"
+  },
+  {
+   "qid": "37461",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "5",
+   "text": "Explain aggregation with suitable example.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37461/",
+   "units": [
+    1
+   ],
+   "cluster": "aggregation"
+  },
+  {
+   "qid": "37462",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "6",
+   "text": "What is ODMG object model? What is object definition language?",
+   "marks": "2.5+2.5",
+   "link": "https://hamrocsit.com/question/37462/",
+   "units": [
+    2
+   ],
+   "cluster": "odmg"
+  },
+  {
+   "qid": "37481",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "7",
+   "text": "Explain different steps in query processing",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37481/",
+   "units": [
+    3
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "37482",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "8",
+   "text": "Why query optimization is essential in databases? What is heuristic optimization?",
+   "marks": "2+3",
+   "link": "https://hamrocsit.com/question/37482/",
+   "units": [
+    3
+   ],
+   "cluster": "heuristic"
+  },
+  {
+   "qid": "37483",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "9",
+   "text": "Define fragmentation. Explain horizontal fragmentation with an example.",
+   "marks": "1+4",
+   "link": "https://hamrocsit.com/question/37483/",
+   "units": [
+    4
+   ],
+   "cluster": "fragmentation"
+  },
+  {
+   "qid": "37463",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "10",
+   "text": "What are the characteristics of NOSQL Systems?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37463/",
+   "units": [
+    4
+   ],
+   "cluster": "nosql"
+  },
+  {
+   "qid": "37484",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "11",
+   "text": "What is the concept of active database? What are triggers?",
+   "marks": "2.5+2.5",
+   "link": "https://hamrocsit.com/question/37484/",
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "37464",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "12",
+   "text": "Write short notes on: a) Big data b) Information retrieval",
+   "marks": "2×2.5",
+   "link": "https://hamrocsit.com/question/37464/",
+   "units": [
+    4,
+    5
+   ],
+   "cluster": "bigdata"
+  },
+  {
+   "qid": "61137",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "1",
+   "text": "Explain different object database concepts in brief. What are type constructors?",
+   "marks": "5+5",
+   "link": "https://hamrocsit.com/question/61137/",
+   "units": [
+    2
+   ],
+   "cluster": "oodb-concepts"
+  },
+  {
+   "qid": "61136",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "2",
+   "text": "Why do we need query optimization in databases? Explain heuristic query optimization with examples.",
+   "marks": "3+7",
+   "link": "https://hamrocsit.com/question/61136/",
+   "units": [
+    3
+   ],
+   "cluster": "heuristic"
+  },
+  {
+   "qid": "61138",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "3",
+   "text": "Explain different distributed database architectures. What is data fragmentation?",
+   "marks": "7+3",
+   "link": "https://hamrocsit.com/question/61138/",
+   "units": [
+    4
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "61142",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "4",
+   "text": "Explain different constraints of specialization and generalization.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/61142/",
+   "units": [
+    1
+   ],
+   "cluster": "spec-constr"
+  },
+  {
+   "qid": "61145",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "5",
+   "text": "What is hashing? How does hashing improve database efficiency?",
+   "marks": "1.5+3.5",
+   "link": "https://hamrocsit.com/question/61145/",
+   "units": [
+    1
+   ],
+   "cluster": "hashing"
+  },
+  {
+   "qid": "61147",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "6",
+   "text": "Explain ODMG object model.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/61147/",
+   "units": [
+    2
+   ],
+   "cluster": "odmg"
+  },
+  {
+   "qid": "61148",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "7",
+   "text": "What are the uses of query trees in query processing? Explain.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/61148/",
+   "units": [
+    3
+   ],
+   "cluster": "query-tree"
+  },
+  {
+   "qid": "61150",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "8",
+   "text": "What is the CAP theorem? Explain.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/61150/",
+   "units": [
+    4
+   ],
+   "cluster": "cap"
+  },
+  {
+   "qid": "61152",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "9",
+   "text": "What is Big Data? What are its 3 V's?",
+   "marks": "1.5+3.5",
+   "link": "https://hamrocsit.com/question/61152/",
+   "units": [
+    4
+   ],
+   "cluster": "bigdata"
+  },
+  {
+   "qid": "61153",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "10",
+   "text": "What are triggers? What are the uses of triggers?",
+   "marks": "2+3",
+   "link": "https://hamrocsit.com/question/61153/",
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "61154",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "11",
+   "text": "Why do we need spatial databases? What are common types of analysis for spatial data?",
+   "marks": "2+3",
+   "link": "https://hamrocsit.com/question/61154/",
+   "units": [
+    5
+   ],
+   "cluster": "spatial"
+  },
+  {
+   "qid": "61157",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Group B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "12",
+   "text": "Write short notes on: a) Map Reduce b) Multimedia database",
+   "marks": "2×2.5",
+   "link": "https://hamrocsit.com/question/61157/",
+   "units": [
+    4,
+    5
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "73467",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "1",
+   "text": "Discuss the reasons for converting SQL queries into relational algebra. What is meant by the term heuristic optimization? Discuss the main heuristics that are applied during query optimization with an example.",
+   "marks": "2+8",
+   "link": "https://hamrocsit.com/question/73467/",
+   "units": [
+    3
+   ],
+   "cluster": "heuristic"
+  },
+  {
+   "qid": "73469",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "2",
+   "text": "List the types of transparency in distributed database. Explain the distributed database architecture.",
+   "marks": "3+7",
+   "link": "https://hamrocsit.com/question/73469/",
+   "units": [
+    4
+   ],
+   "cluster": "transparency"
+  },
+  {
+   "qid": "73474",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "3",
+   "text": "How do spatial databases differ from regular databases? What are deductive databases? How do you apply trigger in active database? Illustrate with an example.",
+   "marks": "2+3+5",
+   "link": "https://hamrocsit.com/question/73474/",
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "73479",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "4",
+   "text": "Discuss the replication and allocation techniques for distributed database design.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73479/",
+   "units": [
+    4
+   ],
+   "cluster": "rep-alloc"
+  },
+  {
+   "qid": "73475",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "5",
+   "text": "State CAP theorem. What is meant by cost based query optimization?",
+   "marks": "2.5+2.5",
+   "link": "https://hamrocsit.com/question/73475/",
+   "units": [
+    4,
+    3
+   ],
+   "cluster": "cap"
+  },
+  {
+   "qid": "73480",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "6",
+   "text": "Explain the features of NOSQL system.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73480/",
+   "units": [
+    4
+   ],
+   "cluster": "nosql"
+  },
+  {
+   "qid": "73482",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "7",
+   "text": "Discuss the two main types of constraints on specializations and generalizations.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73482/",
+   "units": [
+    1
+   ],
+   "cluster": "spec-constr"
+  },
+  {
+   "qid": "73487",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "8",
+   "text": "Discuss about super type and sub type with an example.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73487/",
+   "units": [
+    1
+   ],
+   "cluster": "super-sub"
+  },
+  {
+   "qid": "73485",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "9",
+   "text": "Distinguish between dis-jointness and overlap constraints.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73485/",
+   "units": [
+    1
+   ],
+   "cluster": "spec-constr"
+  },
+  {
+   "qid": "73494",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "10",
+   "text": "Describe about the different graphical notations for representing ODL schemas.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73494/",
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "73500",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "11",
+   "text": "How do you map EER to relation? Illustrate with an example.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73500/",
+   "units": [
+    1
+   ],
+   "cluster": "eer-to-rel"
+  },
+  {
+   "qid": "73503",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "12",
+   "text": "How do you specify object persistence via naming and reachability?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73503/",
+   "units": [
+    2
+   ],
+   "cluster": "persistence"
+  },
+  {
+   "qid": "61438",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "1",
+   "text": "Explain enhanced entity relationship model in detail. What is aggregation?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61438/",
+   "units": [
+    1
+   ],
+   "cluster": "eer-model"
+  },
+  {
+   "qid": "61441",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "2",
+   "text": "What is distributed database? Explain data fragmentation techniques in detail with suitable example.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61441/",
+   "units": [
+    4
+   ],
+   "cluster": "fragmentation"
+  },
+  {
+   "qid": "61442",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "3",
+   "text": "Why do we need query optimization in databases? Compare heuristic query optimization with cost-based query optimization.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61442/",
+   "units": [
+    3
+   ],
+   "cluster": "qo-need"
+  },
+  {
+   "qid": "61443",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "4",
+   "text": "Explain specialization and generalization with example.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61443/",
+   "units": [
+    1
+   ],
+   "cluster": "spec-vs-gen"
+  },
+  {
+   "qid": "61445",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "5",
+   "text": "What are the benefits of object-oriented database? What is object identity?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61445/",
+   "units": [
+    2
+   ],
+   "cluster": "oodb-concepts"
+  },
+  {
+   "qid": "61446",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "6",
+   "text": "Explain object query language (OQL) with suitable example.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61446/",
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "61447",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "7",
+   "text": "What is query tree? Why do we need this tree in query processing?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61447/",
+   "units": [
+    3
+   ],
+   "cluster": "query-tree"
+  },
+  {
+   "qid": "61449",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "8",
+   "text": "Explain different techniques for distributed database design.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61449/",
+   "units": [
+    4
+   ],
+   "cluster": "rep-alloc"
+  },
+  {
+   "qid": "61450",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "9",
+   "text": "Explain document-based NOSQL system with example.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61450/",
+   "units": [
+    4
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "61451",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "10",
+   "text": "Explain multimedia database in brief. What are the different applications of multimedia database?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61451/",
+   "units": [
+    5
+   ],
+   "cluster": "multimedia"
+  },
+  {
+   "qid": "61452",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "11",
+   "text": "Why do we need temporal database? Explain different time dimensions in this database.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61452/",
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "61453",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "12",
+   "text": "Write short notes on: a) Indexing b) MapReduce",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61453/",
+   "units": [
+    1,
+    4
+   ],
+   "cluster": "indexing"
+  },
+  {
+   "qid": "o2077-1",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "1",
+   "text": "Discuss query optimization with suitable example. What is the importance of query optimization in database?",
+   "marks": "4+2",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "qo-need"
+  },
+  {
+   "qid": "o2077-2",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "2",
+   "text": "How can you convert an EER design to a relational design? Discuss with suitable example.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "eer-to-rel"
+  },
+  {
+   "qid": "o2077-3",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "3",
+   "text": "Discuss various type constructors used in object-oriented database. How are they used to create complex objects?",
+   "marks": "4+2",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "type-constr"
+  },
+  {
+   "qid": "o2077-4",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "4",
+   "text": "What is complex object? What is the difference between structured and unstructured complex objects?",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "complex-obj"
+  },
+  {
+   "qid": "o2077-5",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "5",
+   "text": "Define object relational database. Discuss object relational features of SQL.",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "ordb-sql"
+  },
+  {
+   "qid": "o2077-6",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "6",
+   "text": "What is active database? Discuss generalized model for active databases.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "o2077-7",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "7",
+   "text": "Discuss how time is represented in temporal databases and compare the different time dimensions.",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "o2077-8",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "8",
+   "text": "What is data mining? Discuss different types of knowledge discovered during data mining.",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2077-9",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "9",
+   "text": "What is data warehouse? How does it differ from a database?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2077-10",
+   "paper": "old-2077",
+   "paper_title": "2077 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "10",
+   "text": "What is mobile database? Discuss mobile computing architecture in detail.",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2076-1",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "1",
+   "text": "What is query processing? How is it different from query optimization? Discuss cost estimation for relational algebra expressions.",
+   "marks": "1+2+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "qp-vs-qo"
+  },
+  {
+   "qid": "o2076-2",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "2",
+   "text": "What is data fragmentation? Discuss horizontal and vertical fragmentation in detail.",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "fragmentation"
+  },
+  {
+   "qid": "o2076-3",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "3",
+   "text": "Why do we need extended ER modeling? Discuss class/subclass relationship with example.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "eer-model"
+  },
+  {
+   "qid": "o2076-4",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "4",
+   "text": "How do object relational database support multi-valued and composite attributes? Discuss with example.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2076-5",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "5",
+   "text": "What are the uses of active database? Discuss active database with example.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "o2076-6",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "6",
+   "text": "Discuss mobile computing architecture. Discuss mobile data management in detail.",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2076-7",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "7",
+   "text": "Why do we need temporal database? Discuss valid time, transaction time, and bi-temporal relations.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "o2076-8",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "8",
+   "text": "Discuss benefits and applications of data mining. How is classification different from clustering?",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2076-9",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "9",
+   "text": "What is web service? Discuss SOAP in detail.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2076-10a",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "10a",
+   "text": "Deductive database",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    5
+   ],
+   "cluster": "deductive"
+  },
+  {
+   "qid": "o2076-10b",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "10b",
+   "text": "ODMG",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    2
+   ],
+   "cluster": "odmg"
+  },
+  {
+   "qid": "o2075-1",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "1",
+   "text": "How do you increase performance of the database? Explain any one database-performance tuning technique with example.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2075-2",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "2",
+   "text": "What is query processing? How is it different from query optimization? Discuss heuristic query optimization.",
+   "marks": "1+2+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "heuristic"
+  },
+  {
+   "qid": "o2075-3",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "3",
+   "text": "What are the benefits of using distributed databases? Discuss different types of distributed database systems.",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "ddb-benefits"
+  },
+  {
+   "qid": "o2075-4",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "4",
+   "text": "What are the benefits of using object oriented databases over relational databases? Discuss different type of constructors used in object oriented databases.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "type-constr"
+  },
+  {
+   "qid": "o2075-5",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "5",
+   "text": "Define GIS. Discuss different data modeling and representation for GIS data.",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "spatial"
+  },
+  {
+   "qid": "o2075-6",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "6",
+   "text": "Define multimedia database. Discuss benefits of multimedia databases. How do you query image database?",
+   "marks": "1+2+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "multimedia"
+  },
+  {
+   "qid": "o2075-7",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "7",
+   "text": "Discuss data warehouse and its functionality. Discuss association rule mining with example.",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2075-8",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "8",
+   "text": "What is web service? Discuss SOAP in detail.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2075-9a",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "9a",
+   "text": "Integrity constraint",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    1
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2075-9b",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "9b",
+   "text": "Mobile database",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-1a",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1a",
+   "text": "Data replication",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    4
+   ],
+   "cluster": "rep-alloc"
+  },
+  {
+   "qid": "o2074-1b",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1b",
+   "text": "UML",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-1c",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1c",
+   "text": "SQL:2003",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-1d",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1d",
+   "text": "XPath",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-1e",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1e",
+   "text": "SOAP",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-1f",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1f",
+   "text": "Clustering",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-2",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "2",
+   "text": "What is mobile computing? Explain its architecture.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-3",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "3",
+   "text": "Explain the process of EER to relational mapping with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "eer-to-rel"
+  },
+  {
+   "qid": "o2074-4",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "4",
+   "text": "Discuss the concept of encapsulation, and tell how it is used to create abstract data types.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "encapsulation"
+  },
+  {
+   "qid": "o2074-5",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "5",
+   "text": "What are the differences between structured and unstructured complex objects? Explain.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "complex-obj"
+  },
+  {
+   "qid": "o2074-6",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "6",
+   "text": "What is temporal database? Explain the terms date, time, timestamp, interval and period.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "o2074-7",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "7",
+   "text": "What is data warehouse? Explain the architecture for the functionality of data warehouse.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-8",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "8",
+   "text": "What is multimedia database? What are the nature of multimedia database and applications?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "multimedia"
+  },
+  {
+   "qid": "o2074-9",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "9",
+   "text": "What is data mining? Discuss association rule mining with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-10",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10",
+   "text": "What is GIS? What are GIS data operations?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "spatial"
+  },
+  {
+   "qid": "o2073-1",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1",
+   "text": "Discuss different constraints of specialization and generalization.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "spec-constr"
+  },
+  {
+   "qid": "o2073-2",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "2",
+   "text": "Draw an ER diagram for a hospital with a set of patients and a set of doctors. Associate with each patient a log of various tests and examinations conducted.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "er-hospital"
+  },
+  {
+   "qid": "o2073-3",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "3",
+   "text": "Define encapsulation. How is it used to create abstract data types?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "encapsulation"
+  },
+  {
+   "qid": "o2073-4",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "4",
+   "text": "What is versioning? Why is it important? What is the difference between versions and configurations?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2073-5",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "5",
+   "text": "What is object relational database? Discuss object relational features of SQL.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "ordb-sql"
+  },
+  {
+   "qid": "o2073-6",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "6",
+   "text": "Define active database. Discuss some applications of active databases.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "o2073-7",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "7",
+   "text": "What are the differences between valid time, transaction time, and bi-temporal relations?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "o2073-8",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "8",
+   "text": "What is data mining? Discuss data mining as a part of knowledge discovery process.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2073-9",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "9",
+   "text": "What is data warehouse? Discuss the typical functionality of a data warehouse.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2073-10",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "10",
+   "text": "What is mobile database? Discuss the characteristics of mobile environments.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2072-1a",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1a",
+   "text": "Database performance tuning",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2072-1b",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1b",
+   "text": "UML",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2072-1c",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1c",
+   "text": "Subclass vs superclass",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    1
+   ],
+   "cluster": "super-sub"
+  },
+  {
+   "qid": "o2072-1d",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1d",
+   "text": "XQuery",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2072-1e",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1e",
+   "text": "Calendars",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "o2072-1f",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1f",
+   "text": "Active database",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "o2072-2",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "2",
+   "text": "What are query optimization techniques? Explain.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "qo-need"
+  },
+  {
+   "qid": "o2072-3",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "3",
+   "text": "Differentiate between specialization and generalization with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "spec-vs-gen"
+  },
+  {
+   "qid": "o2072-4",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "4",
+   "text": "How do single inheritance, multiple inheritance and selective inheritance differ?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "inheritance"
+  },
+  {
+   "qid": "o2072-5",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "5",
+   "text": "What are the differences between structured and unstructured complex objects? Explain.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "complex-obj"
+  },
+  {
+   "qid": "o2072-6",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "6",
+   "text": "What are the object relational features that have been included in SQL-99?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "ordb-sql"
+  },
+  {
+   "qid": "o2072-7",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "7",
+   "text": "Discuss how time is represented in temporal database and compare different time dimensions.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "o2072-8",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "8",
+   "text": "What are the differences and similarities between objects and literals in the ODMG Object Model?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "obj-literal"
+  },
+  {
+   "qid": "o2072-9",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "9",
+   "text": "Describe multimedia database. What are the different types of multimedia data that are available in current systems?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "multimedia"
+  },
+  {
+   "qid": "o2072-10",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "10",
+   "text": "Explain XML schema and XML DTD.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-1a",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1a",
+   "text": "Data Warehouse",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-1b",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1b",
+   "text": "Distribution Transparency",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    4
+   ],
+   "cluster": "transparency"
+  },
+  {
+   "qid": "o2071-1c",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1c",
+   "text": "XQuery",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-1d",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1d",
+   "text": "Distributed transaction",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    4
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-1e",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1e",
+   "text": "Knowledge base",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    5
+   ],
+   "cluster": "deductive"
+  },
+  {
+   "qid": "o2071-1f",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1f",
+   "text": "Classification and clustering",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-2",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "2",
+   "text": "Distinguish multiple inheritance and selective inheritance in OO concepts.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "inheritance"
+  },
+  {
+   "qid": "o2071-3",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "3",
+   "text": "Define state of an object. Distinguish between persistent and transient objects.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "persistence"
+  },
+  {
+   "qid": "o2071-4",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "4",
+   "text": "Discuss how time is represented in temporal databases and compare the different time dimensions.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "o2071-5",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "5",
+   "text": "What is the difference between structured and unstructured complex object? Differentiate identical versus equal objects with examples.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "complex-obj"
+  },
+  {
+   "qid": "o2071-6",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "6",
+   "text": "What are the advantages and disadvantages of OODBMS?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "oodb-concepts"
+  },
+  {
+   "qid": "o2071-7",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "7",
+   "text": "What are the differences and similarities between objects and literals in the ODMG object model?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "obj-literal"
+  },
+  {
+   "qid": "o2071-8",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "8",
+   "text": "Describe the main reasons for the potential advantage for distributed database. What additional functions does it have over centralized DBMS?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "ddb-benefits"
+  },
+  {
+   "qid": "o2071-9",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "9",
+   "text": "Describe the characteristics of mobile computing environment in detail.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-10",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "10",
+   "text": "Differentiate between XML schema and XML DTD with suitable example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-1a",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1a",
+   "text": "Extent",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-1b",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1b",
+   "text": "Temporal database",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    5
+   ],
+   "cluster": "temporal"
+  },
+  {
+   "qid": "o2070-1c",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1c",
+   "text": "Degree of homogeneity of DBMS",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    4
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-1d",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1d",
+   "text": "XPath",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-1e",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1e",
+   "text": "Classification and clustering",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-1f",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1f",
+   "text": "OLAP",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-2",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "2",
+   "text": "Draw an ER diagram for a hospital with a set of patients and a set of doctors. Associate with each patient a log of various tests and examinations conducted.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "er-hospital"
+  },
+  {
+   "qid": "o2070-3",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "3",
+   "text": "What is the difference between an object and a literal in the object oriented data model (OODM)? [word \"literal\" missing in the source copy]",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "obj-literal"
+  },
+  {
+   "qid": "o2070-4",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "4",
+   "text": "What are the main differences between designing a relational database and an object database?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-5",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "5",
+   "text": "Discuss some applications of active database. How do spatial databases differ from regular database?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "o2070-6",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "6",
+   "text": "Write a schema that provides tags for a person's first name, last name, weight, and shoe size. Weight and shoe size tags should have attributes to designate measuring systems.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-7",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "7",
+   "text": "Distinguish between structured and unstructured complex objects.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "complex-obj"
+  },
+  {
+   "qid": "o2070-8",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "8",
+   "text": "What is data warehouse? List the characteristics of data warehouse.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-9",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "9",
+   "text": "What are the advantages and disadvantages of extending the relational data model by means of ORDBMS?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2070-10",
+   "paper": "old-2070",
+   "paper_title": "2070 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "10",
+   "text": "Enumerate the limitations of conventional database compared to multimedia database.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "multimedia"
+  },
+  {
+   "qid": "o2069-1a",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1a",
+   "text": "Data mining",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-1b",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1b",
+   "text": "ECA model",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    5
+   ],
+   "cluster": "active-trigger"
+  },
+  {
+   "qid": "o2069-1c",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1c",
+   "text": "Spatial database",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    5
+   ],
+   "cluster": "spatial"
+  },
+  {
+   "qid": "o2069-1d",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1d",
+   "text": "Specialization and generalization in an EER model",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    1
+   ],
+   "cluster": "spec-vs-gen"
+  },
+  {
+   "qid": "o2069-1e",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1e",
+   "text": "XML and HTML",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-1f",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "1f",
+   "text": "GIS",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Explain the following terms:",
+   "units": [
+    5
+   ],
+   "cluster": "spatial"
+  },
+  {
+   "qid": "o2069-2",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "2",
+   "text": "How can you convert an EER design to relational design? Discuss with suitable example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "eer-to-rel"
+  },
+  {
+   "qid": "o2069-3",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "3",
+   "text": "What is OID? How persistent objects are maintained in OO database?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "persistence"
+  },
+  {
+   "qid": "o2069-4",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "4",
+   "text": "Discuss the relative advantages of centralized and distributed database.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "ddb-benefits"
+  },
+  {
+   "qid": "o2069-5",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "5",
+   "text": "Describe different implementation issues with object relational database system.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-6",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "6",
+   "text": "Discuss the different techniques for executing equijoin of two files located at different sites. What main factors affect the cost of data transfer?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-7",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "7",
+   "text": "Differentiate between attributes and elements in XML. List some of the important attributes used in specifying elements in XML schema.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-8",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "8",
+   "text": "Distinguish object oriented database and object relational databases.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "oodb-vs-ordb"
+  },
+  {
+   "qid": "o2069-9",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "9",
+   "text": "What is a data warehouse? How does it differ from a database?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-10",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. The questions are of equal value.",
+   "num": "10",
+   "text": "Explain mobile computing architecture with suitable diagram.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  }
+ ],
+ "units": {
+  "1": {
+   "primary": [
+    {
+     "text": "How do you convert / map an EER design to a relational design? Illustrate with an example.",
+     "count": 4,
+     "new": true,
+     "cluster": "eer-to-rel",
+     "members": [
+      {
+       "qid": "73500",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "How do you map EER to relation? Illustrate with an example."
+      },
+      {
+       "qid": "o2077-2",
+       "paper": "old-2077",
+       "paper_title": "2077 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1
+       ],
+       "text": "How can you convert an EER design to a relational design? Discuss with suitable example."
+      },
+      {
+       "qid": "o2074-3",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Explain the process of EER to relational mapping with example."
+      },
+      {
+       "qid": "o2069-2",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "How can you convert an EER design to relational design? Discuss with suitable example."
+      }
+     ]
+    },
+    {
+     "text": "Explain the features of the Enhanced ER (EER) model.",
+     "count": 3,
+     "new": true,
+     "cluster": "eer-model",
+     "members": [
+      {
+       "qid": "37452",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "A",
+       "marks": "7+3",
+       "units": [
+        1
+       ],
+       "text": "Explain different features of enhanced ER(EER) model. Compare specialization with generalization."
+      },
+      {
+       "qid": "61438",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Explain enhanced entity relationship model in detail. What is aggregation?"
+      },
+      {
+       "qid": "o2076-3",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        1
+       ],
+       "text": "Why do we need extended ER modeling? Discuss class/subclass relationship with example."
+      }
+     ]
+    },
+    {
+     "text": "Explain the constraints on specialization and generalization (disjoint vs overlap, total vs partial).",
+     "count": 3,
+     "new": true,
+     "cluster": "spec-constr",
+     "members": [
+      {
+       "qid": "61142",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "Explain different constraints of specialization and generalization."
+      },
+      {
+       "qid": "73482",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "Discuss the two main types of constraints on specializations and generalizations."
+      },
+      {
+       "qid": "73485",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "Distinguish between dis-jointness and overlap constraints."
+      },
+      {
+       "qid": "o2073-1",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Discuss different constraints of specialization and generalization."
+      }
+     ]
+    },
+    {
+     "text": "Explain / differentiate specialization and generalization with example.",
+     "count": 3,
+     "new": true,
+     "cluster": "spec-vs-gen",
+     "members": [
+      {
+       "qid": "61443",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Explain specialization and generalization with example."
+      },
+      {
+       "qid": "o2072-3",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Differentiate between specialization and generalization with example."
+      },
+      {
+       "qid": "o2069-1d",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Explain the following terms: Specialization and generalization in an EER model"
+      }
+     ]
+    },
+    {
+     "text": "Why is indexing important? (multilevel index; short note on indexing)",
+     "count": 2,
+     "new": true,
+     "cluster": "indexing",
+     "members": [
+      {
+       "qid": "37400",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "3.5+1.5",
+       "units": [
+        1
+       ],
+       "text": "Why indexing is important to store data in database?What’s multilevel index?"
+      },
+      {
+       "qid": "61453",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        1,
+        4
+       ],
+       "text": "Write short notes on: a) Indexing b) MapReduce"
+      }
+     ]
+    },
+    {
+     "text": "What is aggregation? Explain with example.",
+     "count": 2,
+     "new": true,
+     "cluster": "aggregation",
+     "members": [
+      {
+       "qid": "37403",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "What is aggregation? Explain with example."
+      },
+      {
+       "qid": "37461",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "Explain aggregation with suitable example."
+      }
+     ]
+    },
+    {
+     "text": "Why is hashing important / how does it improve database efficiency?",
+     "count": 2,
+     "new": true,
+     "cluster": "hashing",
+     "members": [
+      {
+       "qid": "37460",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "3+2",
+       "units": [
+        1
+       ],
+       "text": "Why hashing is important to store data in databases? What is primary file organization?"
+      },
+      {
+       "qid": "61145",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "1.5+3.5",
+       "units": [
+        1
+       ],
+       "text": "What is hashing? How does hashing improve database efficiency?"
+      }
+     ]
+    },
+    {
+     "text": "Explain superclass/subclass (supertype/subtype) with an example.",
+     "count": 2,
+     "new": true,
+     "cluster": "super-sub",
+     "members": [
+      {
+       "qid": "73487",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "Discuss about super type and sub type with an example."
+      },
+      {
+       "qid": "o2072-1c",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Explain the following terms: Subclass vs superclass"
+      }
+     ]
+    },
+    {
+     "text": "Draw an ER diagram for a hospital with patients, doctors and a log of tests.",
+     "count": 2,
+     "new": false,
+     "cluster": "er-hospital",
+     "members": [
+      {
+       "qid": "o2073-2",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Draw an ER diagram for a hospital with a set of patients and a set of doctors. Associate with each patient a log of various tests and examinations conducted."
+      },
+      {
+       "qid": "o2070-2",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Draw an ER diagram for a hospital with a set of patients and a set of doctors. Associate with each patient a log of various tests and examinations conducted."
+      }
+     ]
+    },
+    {
+     "text": "Design and EER model for library management system having generalization and specialization hierarchies. The EER model should have disjoint and overlapping constraints with at least one of the entities having total participation. Use your own assumption for other concepts. Now convert the EER diagram into its equivalent relational model.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "37393",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "A",
+       "marks": "5+5",
+       "units": [
+        1
+       ],
+       "text": "Design and EER model for library management system having generalization and specialization hierarchies. The EER model should have disjoint and overlapping constraints with at least one of the entities having total participation. Use your own assumption for other concepts. Now convert the EER diagram into its equivalent relational model."
+      }
+     ]
+    },
+    {
+     "text": "Write short notes on: Integrity constraint",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2075-9a",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write short notes on: Integrity constraint"
+      }
+     ]
+    }
+   ],
+   "cross": []
+  },
+  "2": {
+   "primary": [
+    {
+     "text": "Difference between structured and unstructured complex objects.",
+     "count": 5,
+     "new": false,
+     "cluster": "complex-obj",
+     "members": [
+      {
+       "qid": "o2077-4",
+       "paper": "old-2077",
+       "paper_title": "2077 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+5",
+       "units": [
+        2
+       ],
+       "text": "What is complex object? What is the difference between structured and unstructured complex objects?"
+      },
+      {
+       "qid": "o2074-5",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the differences between structured and unstructured complex objects? Explain."
+      },
+      {
+       "qid": "o2072-5",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the differences between structured and unstructured complex objects? Explain."
+      },
+      {
+       "qid": "o2071-5",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What is the difference between structured and unstructured complex object? Differentiate identical versus equal objects with examples."
+      },
+      {
+       "qid": "o2070-7",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Distinguish between structured and unstructured complex objects."
+      }
+     ]
+    },
+    {
+     "text": "Explain object database concepts / features / benefits of OODB.",
+     "count": 4,
+     "new": true,
+     "cluster": "oodb-concepts",
+     "members": [
+      {
+       "qid": "37397",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "A",
+       "marks": "8+2",
+       "units": [
+        2
+       ],
+       "text": "What are different concepts and features of object oriented databases? What is object relational model?"
+      },
+      {
+       "qid": "61137",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "5+5",
+       "units": [
+        2
+       ],
+       "text": "Explain different object database concepts in brief. What are type constructors?"
+      },
+      {
+       "qid": "61445",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the benefits of object-oriented database? What is object identity?"
+      },
+      {
+       "qid": "o2071-6",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the advantages and disadvantages of OODBMS?"
+      }
+     ]
+    },
+    {
+     "text": "What is the ODMG object model?",
+     "count": 4,
+     "new": true,
+     "cluster": "odmg",
+     "members": [
+      {
+       "qid": "37408",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "1.5+3.5",
+       "units": [
+        2
+       ],
+       "text": "Define ODMG Object model? What is Object Query Language(OQL)?"
+      },
+      {
+       "qid": "37462",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2.5+2.5",
+       "units": [
+        2
+       ],
+       "text": "What is ODMG object model? What is object definition language?"
+      },
+      {
+       "qid": "61147",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        2
+       ],
+       "text": "Explain ODMG object model."
+      },
+      {
+       "qid": "o2076-10b",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on: ODMG"
+      }
+     ]
+    },
+    {
+     "text": "Object persistence: persistent vs transient objects, naming and reachability, OID.",
+     "count": 3,
+     "new": true,
+     "cluster": "persistence",
+     "members": [
+      {
+       "qid": "73503",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        2
+       ],
+       "text": "How do you specify object persistence via naming and reachability?"
+      },
+      {
+       "qid": "o2071-3",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Define state of an object. Distinguish between persistent and transient objects."
+      },
+      {
+       "qid": "o2069-3",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What is OID? How persistent objects are maintained in OO database?"
+      }
+     ]
+    },
+    {
+     "text": "Define object-relational database. Discuss object-relational features of SQL.",
+     "count": 3,
+     "new": false,
+     "cluster": "ordb-sql",
+     "members": [
+      {
+       "qid": "o2077-5",
+       "paper": "old-2077",
+       "paper_title": "2077 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+5",
+       "units": [
+        2
+       ],
+       "text": "Define object relational database. Discuss object relational features of SQL."
+      },
+      {
+       "qid": "o2073-5",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What is object relational database? Discuss object relational features of SQL."
+      },
+      {
+       "qid": "o2072-6",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the object relational features that have been included in SQL-99?"
+      }
+     ]
+    },
+    {
+     "text": "Differences and similarities between objects and literals in the ODMG object model.",
+     "count": 3,
+     "new": false,
+     "cluster": "obj-literal",
+     "members": [
+      {
+       "qid": "o2072-8",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the differences and similarities between objects and literals in the ODMG Object Model?"
+      },
+      {
+       "qid": "o2071-7",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the differences and similarities between objects and literals in the ODMG object model?"
+      },
+      {
+       "qid": "o2070-3",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What is the difference between an object and a literal in the object oriented data model (OODM)? [word \"literal\" missing in the source copy]"
+      }
+     ]
+    },
+    {
+     "text": "Compare object-oriented database with object-relational database.",
+     "count": 2,
+     "new": true,
+     "cluster": "oodb-vs-ordb",
+     "members": [
+      {
+       "qid": "37458",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "A",
+       "marks": "3+7",
+       "units": [
+        2
+       ],
+       "text": "Compare object oriented database with object relational database. What are different object database features that have been included in SQL ?"
+      },
+      {
+       "qid": "o2069-8",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Distinguish object oriented database and object relational databases."
+      }
+     ]
+    },
+    {
+     "text": "Discuss the type constructors used in object-oriented databases.",
+     "count": 2,
+     "new": false,
+     "cluster": "type-constr",
+     "members": [
+      {
+       "qid": "o2077-3",
+       "paper": "old-2077",
+       "paper_title": "2077 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "4+2",
+       "units": [
+        2
+       ],
+       "text": "Discuss various type constructors used in object-oriented database. How are they used to create complex objects?"
+      },
+      {
+       "qid": "o2075-4",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        2
+       ],
+       "text": "What are the benefits of using object oriented databases over relational databases? Discuss different type of constructors used in object oriented databases."
+      }
+     ]
+    },
+    {
+     "text": "Discuss encapsulation and how it is used to create abstract data types.",
+     "count": 2,
+     "new": false,
+     "cluster": "encapsulation",
+     "members": [
+      {
+       "qid": "o2074-4",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Discuss the concept of encapsulation, and tell how it is used to create abstract data types."
+      },
+      {
+       "qid": "o2073-3",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Define encapsulation. How is it used to create abstract data types?"
+      }
+     ]
+    },
+    {
+     "text": "Distinguish single, multiple and selective inheritance.",
+     "count": 2,
+     "new": false,
+     "cluster": "inheritance",
+     "members": [
+      {
+       "qid": "o2072-4",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "How do single inheritance, multiple inheritance and selective inheritance differ?"
+      },
+      {
+       "qid": "o2071-2",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Distinguish multiple inheritance and selective inheritance in OO concepts."
+      }
+     ]
+    },
+    {
+     "text": "Describe about the different graphical notations for representing ODL schemas.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "73494",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        2
+       ],
+       "text": "Describe about the different graphical notations for representing ODL schemas."
+      }
+     ]
+    },
+    {
+     "text": "Explain object query language (OQL) with suitable example.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "61446",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Explain object query language (OQL) with suitable example."
+      }
+     ]
+    },
+    {
+     "text": "How do object relational database support multi-valued and composite attributes? Discuss with example.",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2076-4",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "How do object relational database support multi-valued and composite attributes? Discuss with example."
+      }
+     ]
+    },
+    {
+     "text": "Explain the following terms: SQL:2003",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2074-1c",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Explain the following terms: SQL:2003"
+      }
+     ]
+    },
+    {
+     "text": "Explain the following terms: Extent",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2070-1a",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Explain the following terms: Extent"
+      }
+     ]
+    },
+    {
+     "text": "What are the main differences between designing a relational database and an object database?",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2070-4",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the main differences between designing a relational database and an object database?"
+      }
+     ]
+    },
+    {
+     "text": "What are the advantages and disadvantages of extending the relational data model by means of ORDBMS?",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2070-9",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What are the advantages and disadvantages of extending the relational data model by means of ORDBMS?"
+      }
+     ]
+    },
+    {
+     "text": "Describe different implementation issues with object relational database system.",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2069-5",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Describe different implementation issues with object relational database system."
+      }
+     ]
+    }
+   ],
+   "cross": []
+  },
+  "3": {
+   "primary": [
+    {
+     "text": "Why do we need query optimization? (with choice of execution plans / techniques)",
+     "count": 4,
+     "new": true,
+     "cluster": "qo-need",
+     "members": [
+      {
+       "qid": "37416",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        3
+       ],
+       "text": "Why query optimization is necessary? Illustrate on the choices of query execution plans."
+      },
+      {
+       "qid": "61442",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Why do we need query optimization in databases? Compare heuristic query optimization with cost-based query optimization."
+      },
+      {
+       "qid": "o2077-1",
+       "paper": "old-2077",
+       "paper_title": "2077 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "4+2",
+       "units": [
+        3
+       ],
+       "text": "Discuss query optimization with suitable example. What is the importance of query optimization in database?"
+      },
+      {
+       "qid": "o2072-2",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What are query optimization techniques? Explain."
+      }
+     ]
+    },
+    {
+     "text": "What is heuristic query optimization? Explain the heuristics with an example.",
+     "count": 4,
+     "new": true,
+     "cluster": "heuristic",
+     "members": [
+      {
+       "qid": "73467",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+8",
+       "units": [
+        3
+       ],
+       "text": "Discuss the reasons for converting SQL queries into relational algebra. What is meant by the term heuristic optimization? Discuss the main heuristics that are applied during query optimization with an example."
+      },
+      {
+       "qid": "61136",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "3+7",
+       "units": [
+        3
+       ],
+       "text": "Why do we need query optimization in databases? Explain heuristic query optimization with examples."
+      },
+      {
+       "qid": "37482",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        3
+       ],
+       "text": "Why query optimization is essential in databases? What is heuristic optimization?"
+      },
+      {
+       "qid": "o2075-2",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+2+3",
+       "units": [
+        3
+       ],
+       "text": "What is query processing? How is it different from query optimization? Discuss heuristic query optimization."
+      }
+     ]
+    },
+    {
+     "text": "What is query processing? How is it different from query optimization?",
+     "count": 2,
+     "new": true,
+     "cluster": "qp-vs-qo",
+     "members": [
+      {
+       "qid": "37411",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        3
+       ],
+       "text": "What is query processing? Differentiate query processing with query optimization."
+      },
+      {
+       "qid": "o2076-1",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+2+3",
+       "units": [
+        3
+       ],
+       "text": "What is query processing? How is it different from query optimization? Discuss cost estimation for relational algebra expressions."
+      }
+     ]
+    },
+    {
+     "text": "What is a query tree? What are its uses in query processing?",
+     "count": 2,
+     "new": true,
+     "cluster": "query-tree",
+     "members": [
+      {
+       "qid": "61148",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        3
+       ],
+       "text": "What are the uses of query trees in query processing? Explain."
+      },
+      {
+       "qid": "61447",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What is query tree? Why do we need this tree in query processing?"
+      }
+     ]
+    },
+    {
+     "text": "Explain different steps in query processing",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "37481",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        3
+       ],
+       "text": "Explain different steps in query processing"
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "State CAP theorem. What is meant by cost based query optimization?",
+     "count": 1,
+     "new": true,
+     "cluster": "cap",
+     "members": [
+      {
+       "qid": "73475",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2.5+2.5",
+       "units": [
+        4,
+        3
+       ],
+       "text": "State CAP theorem. What is meant by cost based query optimization?"
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "primary": [
+    {
+     "text": "What is a distributed database? Benefits over a centralized database.",
+     "count": 5,
+     "new": true,
+     "cluster": "ddb-benefits",
+     "members": [
+      {
+       "qid": "37398",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "A",
+       "marks": "1+3+6",
+       "units": [
+        4
+       ],
+       "text": "Define distributed database. What are the benefits of using distributed databases over centralized database? Explain availability, reliability, and scalability features of distributed databases."
+      },
+      {
+       "qid": "37459",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "A",
+       "marks": "3+2+5",
+       "units": [
+        4
+       ],
+       "text": "Why distributed database is important? What is transparency? Explain different types of transparencies in distributed databases."
+      },
+      {
+       "qid": "o2075-3",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "3+3",
+       "units": [
+        4
+       ],
+       "text": "What are the benefits of using distributed databases? Discuss different types of distributed database systems."
+      },
+      {
+       "qid": "o2071-8",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Describe the main reasons for the potential advantage for distributed database. What additional functions does it have over centralized DBMS?"
+      },
+      {
+       "qid": "o2069-4",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Discuss the relative advantages of centralized and distributed database."
+      }
+     ]
+    },
+    {
+     "text": "What is data fragmentation? Explain horizontal and vertical fragmentation with example.",
+     "count": 4,
+     "new": true,
+     "cluster": "fragmentation",
+     "members": [
+      {
+       "qid": "37434",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "1+4",
+       "units": [
+        4
+       ],
+       "text": "Why fragmentation is carried out? Difference between horizontal and vertical fragmentation."
+      },
+      {
+       "qid": "37483",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "1+4",
+       "units": [
+        4
+       ],
+       "text": "Define fragmentation. Explain horizontal fragmentation with an example."
+      },
+      {
+       "qid": "61441",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "What is distributed database? Explain data fragmentation techniques in detail with suitable example."
+      },
+      {
+       "qid": "o2076-2",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+5",
+       "units": [
+        4
+       ],
+       "text": "What is data fragmentation? Discuss horizontal and vertical fragmentation in detail."
+      }
+     ]
+    },
+    {
+     "text": "Why is NoSQL essential? Explain the features / characteristics of NoSQL systems.",
+     "count": 3,
+     "new": true,
+     "cluster": "nosql",
+     "members": [
+      {
+       "qid": "37435",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        4
+       ],
+       "text": "Why NOSQL system is essential? What are the different characteristics of this system?"
+      },
+      {
+       "qid": "37463",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        4
+       ],
+       "text": "What are the characteristics of NOSQL Systems?"
+      },
+      {
+       "qid": "73480",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        4
+       ],
+       "text": "Explain the features of NOSQL system."
+      }
+     ]
+    },
+    {
+     "text": "State / explain the CAP theorem.",
+     "count": 3,
+     "new": true,
+     "cluster": "cap",
+     "members": [
+      {
+       "qid": "61150",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        4
+       ],
+       "text": "What is the CAP theorem? Explain."
+      },
+      {
+       "qid": "73475",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2.5+2.5",
+       "units": [
+        4,
+        3
+       ],
+       "text": "State CAP theorem. What is meant by cost based query optimization?"
+      },
+      {
+       "qid": "37441",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        4,
+        5
+       ],
+       "text": "Write short notes on a. CAP Theorem b. Deductive database"
+      }
+     ]
+    },
+    {
+     "text": "Discuss replication and allocation techniques for distributed database design.",
+     "count": 3,
+     "new": true,
+     "cluster": "rep-alloc",
+     "members": [
+      {
+       "qid": "73479",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        4
+       ],
+       "text": "Discuss the replication and allocation techniques for distributed database design."
+      },
+      {
+       "qid": "61449",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Explain different techniques for distributed database design."
+      },
+      {
+       "qid": "o2074-1a",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Explain the following terms: Data replication"
+      }
+     ]
+    },
+    {
+     "text": "What is Big Data? What are its 3 V's? (short note)",
+     "count": 2,
+     "new": true,
+     "cluster": "bigdata",
+     "members": [
+      {
+       "qid": "61152",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "1.5+3.5",
+       "units": [
+        4
+       ],
+       "text": "What is Big Data? What are its 3 V's?"
+      },
+      {
+       "qid": "37464",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        4,
+        5
+       ],
+       "text": "Write short notes on: a) Big data b) Information retrieval"
+      }
+     ]
+    },
+    {
+     "text": "Types of transparency in distributed databases (+ distributed DB architecture).",
+     "count": 2,
+     "new": true,
+     "cluster": "transparency",
+     "members": [
+      {
+       "qid": "73469",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "3+7",
+       "units": [
+        4
+       ],
+       "text": "List the types of transparency in distributed database. Explain the distributed database architecture."
+      },
+      {
+       "qid": "o2071-1b",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Explain the following terms: Distribution Transparency"
+      }
+     ]
+    },
+    {
+     "text": "Explain different distributed database architectures. What is data fragmentation?",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "61138",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "7+3",
+       "units": [
+        4
+       ],
+       "text": "Explain different distributed database architectures. What is data fragmentation?"
+      }
+     ]
+    },
+    {
+     "text": "Write short notes on: a) Map Reduce b) Multimedia database",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "61157",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        4,
+        5
+       ],
+       "text": "Write short notes on: a) Map Reduce b) Multimedia database"
+      }
+     ]
+    },
+    {
+     "text": "Explain document-based NOSQL system with example.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "61450",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Explain document-based NOSQL system with example."
+      }
+     ]
+    },
+    {
+     "text": "Explain the following terms: Distributed transaction",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2071-1d",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Explain the following terms: Distributed transaction"
+      }
+     ]
+    },
+    {
+     "text": "Explain the following terms: Degree of homogeneity of DBMS",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2070-1c",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Explain the following terms: Degree of homogeneity of DBMS"
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "Write short notes on: a) Indexing b) MapReduce",
+     "count": 1,
+     "new": true,
+     "cluster": "indexing",
+     "members": [
+      {
+       "qid": "61453",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        1,
+        4
+       ],
+       "text": "Write short notes on: a) Indexing b) MapReduce"
+      }
+     ]
+    }
+   ]
+  },
+  "5": {
+   "primary": [
+    {
+     "text": "What is an active database? What are triggers? Explain with an example / uses.",
+     "count": 10,
+     "new": true,
+     "cluster": "active-trigger",
+     "members": [
+      {
+       "qid": "37484",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2.5+2.5",
+       "units": [
+        5
+       ],
+       "text": "What is the concept of active database? What are triggers?"
+      },
+      {
+       "qid": "61153",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        5
+       ],
+       "text": "What are triggers? What are the uses of triggers?"
+      },
+      {
+       "qid": "37436",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        5
+       ],
+       "text": "What is spatial database? Explain the concept of trigger with an example."
+      },
+      {
+       "qid": "73474",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+3+5",
+       "units": [
+        5
+       ],
+       "text": "How do spatial databases differ from regular databases? What are deductive databases? How do you apply trigger in active database? Illustrate with an example."
+      },
+      {
+       "qid": "o2077-6",
+       "paper": "old-2077",
+       "paper_title": "2077 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        5
+       ],
+       "text": "What is active database? Discuss generalized model for active databases."
+      },
+      {
+       "qid": "o2076-5",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        5
+       ],
+       "text": "What are the uses of active database? Discuss active database with example."
+      },
+      {
+       "qid": "o2073-6",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Define active database. Discuss some applications of active databases."
+      },
+      {
+       "qid": "o2072-1f",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Explain the following terms: Active database"
+      },
+      {
+       "qid": "o2070-5",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Discuss some applications of active database. How do spatial databases differ from regular database?"
+      },
+      {
+       "qid": "o2069-1b",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Explain the following terms: ECA model"
+      }
+     ]
+    },
+    {
+     "text": "Why do we need temporal databases? Explain valid time, transaction time and bi-temporal.",
+     "count": 8,
+     "new": true,
+     "cluster": "temporal",
+     "members": [
+      {
+       "qid": "61452",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Why do we need temporal database? Explain different time dimensions in this database."
+      },
+      {
+       "qid": "o2077-7",
+       "paper": "old-2077",
+       "paper_title": "2077 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "3+3",
+       "units": [
+        5
+       ],
+       "text": "Discuss how time is represented in temporal databases and compare the different time dimensions."
+      },
+      {
+       "qid": "o2076-7",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        5
+       ],
+       "text": "Why do we need temporal database? Discuss valid time, transaction time, and bi-temporal relations."
+      },
+      {
+       "qid": "o2074-6",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "What is temporal database? Explain the terms date, time, timestamp, interval and period."
+      },
+      {
+       "qid": "o2073-7",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "What are the differences between valid time, transaction time, and bi-temporal relations?"
+      },
+      {
+       "qid": "o2072-7",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Discuss how time is represented in temporal database and compare different time dimensions."
+      },
+      {
+       "qid": "o2071-4",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Discuss how time is represented in temporal databases and compare the different time dimensions."
+      },
+      {
+       "qid": "o2070-1b",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Explain the following terms: Temporal database"
+      },
+      {
+       "qid": "o2072-1e",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Explain the following terms: Calendars"
+      }
+     ]
+    },
+    {
+     "text": "What is a multimedia database? Its contents, challenges and applications.",
+     "count": 5,
+     "new": true,
+     "cluster": "multimedia",
+     "members": [
+      {
+       "qid": "61451",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Explain multimedia database in brief. What are the different applications of multimedia database?"
+      },
+      {
+       "qid": "o2075-6",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+2+3",
+       "units": [
+        5
+       ],
+       "text": "Define multimedia database. Discuss benefits of multimedia databases. How do you query image database?"
+      },
+      {
+       "qid": "o2074-8",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "What is multimedia database? What are the nature of multimedia database and applications?"
+      },
+      {
+       "qid": "o2072-9",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Describe multimedia database. What are the different types of multimedia data that are available in current systems?"
+      },
+      {
+       "qid": "o2070-10",
+       "paper": "old-2070",
+       "paper_title": "2070 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Enumerate the limitations of conventional database compared to multimedia database."
+      }
+     ]
+    },
+    {
+     "text": "What is a spatial database? Why do we need it / how does it differ from regular databases?",
+     "count": 4,
+     "new": true,
+     "cluster": "spatial",
+     "members": [
+      {
+       "qid": "61154",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        5
+       ],
+       "text": "Why do we need spatial databases? What are common types of analysis for spatial data?"
+      },
+      {
+       "qid": "o2069-1c",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Explain the following terms: Spatial database"
+      },
+      {
+       "qid": "o2075-5",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+5",
+       "units": [
+        5
+       ],
+       "text": "Define GIS. Discuss different data modeling and representation for GIS data."
+      },
+      {
+       "qid": "o2074-10",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "What is GIS? What are GIS data operations?"
+      },
+      {
+       "qid": "o2069-1f",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Explain the following terms: GIS"
+      }
+     ]
+    },
+    {
+     "text": "What is a deductive database? (short note)",
+     "count": 2,
+     "new": false,
+     "cluster": "deductive",
+     "members": [
+      {
+       "qid": "o2076-10a",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write short notes on: Deductive database"
+      },
+      {
+       "qid": "o2071-1e",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Explain the following terms: Knowledge base"
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "Write short notes on a. CAP Theorem b. Deductive database",
+     "count": 1,
+     "new": true,
+     "cluster": "cap",
+     "members": [
+      {
+       "qid": "37441",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        4,
+        5
+       ],
+       "text": "Write short notes on a. CAP Theorem b. Deductive database"
+      }
+     ]
+    },
+    {
+     "text": "Write short notes on: a) Big data b) Information retrieval",
+     "count": 1,
+     "new": true,
+     "cluster": "bigdata",
+     "members": [
+      {
+       "qid": "37464",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        4,
+        5
+       ],
+       "text": "Write short notes on: a) Big data b) Information retrieval"
+      }
+     ]
+    },
+    {
+     "text": "Write short notes on: a) Map Reduce b) Multimedia database",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "61157",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        4,
+        5
+       ],
+       "text": "Write short notes on: a) Map Reduce b) Multimedia database"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

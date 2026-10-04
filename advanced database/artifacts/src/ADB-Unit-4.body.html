@@ -1,0 +1,619 @@
+<!-- title: ADB Unit 4 · Distributed DB, NoSQL & Big Data -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Advanced Database · CSC475 · Unit 4 of 5</span></div>
+  <h1>Distributed Databases, NoSQL Systems and Big Data</h1>
+  <p class="lead">Spreading one logical database over many computers (how to split it, copy it and hide the split from users), then the NoSQL systems and big-data tools (MapReduce, Hadoop) built for data too large or too fast for one relational server.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 12 hrs (the biggest unit)</span>
+    <span class="chip hot">Every new-course paper has a 10-mark Unit 4 question</span>
+    <span class="chip">Notes: ADBMS-Unit-4.pdf (12 pages)</span>
+  </div>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#ddb"><span>1. Distributed database: concept, advantages, disadvantages</span><span class="st">★★★</span></a></li>
+    <li><a href="#transp"><span>2. Transparency in distributed databases</span><span class="st">★★★</span></a></li>
+    <li><a href="#frag"><span>3. Data fragmentation</span><span class="st">★★★</span></a></li>
+    <li><a href="#repl"><span>4. Replication and allocation</span><span class="st">★★</span></a></li>
+    <li><a href="#types"><span>5. Types of distributed database systems</span><span class="st">★</span></a></li>
+    <li><a href="#arch"><span>6. Distributed database architectures</span><span class="st">★★★</span></a></li>
+    <li><a href="#nosql"><span>7. NoSQL: why, characteristics, vs RDBMS</span><span class="st">★★★</span></a></li>
+    <li><a href="#nosqltypes"><span>8. Types of NoSQL: document, key-value, column, graph</span><span class="st">★★</span></a></li>
+    <li><a href="#cap"><span>9. CAP theorem</span><span class="st">★★★</span></a></li>
+    <li><a href="#bigdata"><span>10. Big Data</span><span class="st">★★</span></a></li>
+    <li><a href="#mapreduce"><span>11. MapReduce</span><span class="st">★★</span></a></li>
+    <li><a href="#hadoop"><span>12. Hadoop</span><span class="st">★</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic t3" id="ddb">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>Distributed database: concept, advantages, disadvantages</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 5×: 2079 A (10 marks) · 2080 A ("why important", 3) · 2075, 2071, 2069 (old)</span></div>
+  </header>
+  <div class="def">A <b>distributed database (DDB)</b> is a collection of <b>multiple, logically interrelated databases distributed over a computer network</b>. A <b>distributed DBMS (DDBMS)</b> is the software that manages it and makes the distribution <b>transparent</b> to users: they see <i>one</i> database.</div>
+  <figure>
+    <svg viewBox="0 0 560 230" role="img" aria-label="Three sites, Kathmandu, Pokhara and Biratnagar, each with its own DBMS and local data, connected by a network; users at any site see one logical database.">
+      <ellipse class="box dash" cx="280" cy="115" rx="110" ry="40"/><text x="280" y="111" text-anchor="middle" font-size="12.5" font-weight="700">communication network</text><text x="280" y="128" text-anchor="middle" font-size="11" class="muted">users see ONE database</text>
+      <g font-size="12" text-anchor="middle">
+        <rect class="hl" x="20" y="20" width="140" height="56" rx="8"/><text x="90" y="42" font-weight="700">Site 1 · Kathmandu</text><text x="90" y="62">DBMS + local data</text>
+        <rect class="hl" x="400" y="20" width="140" height="56" rx="8"/><text x="470" y="42" font-weight="700">Site 2 · Pokhara</text><text x="470" y="62">DBMS + local data</text>
+        <rect class="hl" x="210" y="165" width="140" height="56" rx="8"/><text x="280" y="187" font-weight="700">Site 3 · Biratnagar</text><text x="280" y="207">DBMS + local data</text>
+      </g>
+      <line class="ln" x1="160" y1="60" x2="190" y2="95"/><line class="ln" x1="400" y1="60" x2="370" y2="95"/><line class="ln" x1="280" y1="155" x2="280" y2="165"/>
+    </svg>
+    <figcaption>Each site is a full database system that can work on its own (local transactions) and also take part in global transactions that touch several sites.</figcaption>
+  </figure>
+  <p><b>Conditions for a DDB:</b> (1) several <b>sites/nodes</b> connected by a network; (2) the data at different sites is <b>logically related</b> (one schema, not unrelated files); (3) the sites may use the same or different hardware and software. Two main components are <b>data distribution</b> (fragmentation: each site holds part of the data) and <b>data replication</b> (copies of data at several sites).</p>
+  <h3>Advantages / benefits over a centralized database</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Benefit</th><th>Explanation</th></tr></thead>
+    <tbody>
+      <tr><th>Matches organizational structure</th><td>Organizations are already distributed (branches, departments); each site stores and controls its own data</td></tr>
+      <tr><th><b>Improved availability</b></th><td>If one site fails, the other sites keep working, and replicated data is still reachable. The system as a whole keeps answering queries (no single point of failure)</td></tr>
+      <tr><th><b>Improved reliability</b></th><td>The probability that the system is up and correct at any moment is higher, because failures are isolated and data is replicated. Distributed recovery and commit protocols (two-phase commit) keep data correct</td></tr>
+      <tr><th><b>Scalability / modular growth</b></th><td>Grow by <b>adding new sites</b> (horizontal scaling) without disturbing the others, instead of replacing one big server</td></tr>
+      <tr><th><b>Improved performance</b></th><td>Data is stored close to where it is used (<b>data localization</b>); each site handles a smaller part of the database; queries can run in parallel at several sites; less long-distance traffic</td></tr>
+      <tr><th>Data sharing + local autonomy</th><td>Users anywhere can access data at other sites, while each site keeps control of its own data</td></tr>
+      <tr><th>Integration</th><td>Existing databases from different vendors can be combined</td></tr>
+      <tr><th>Easier management of distributed data</th><td>Transparency hides the details of location and replication from users</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted"><b>Availability vs reliability</b> (2079 asked both): <i>reliability</i> = the probability the system is running and correct at a given time; <i>availability</i> = the probability the system is continuously available for use during a time interval. Replication and failure isolation improve both. <b>Scalability</b> has two forms: <i>horizontal</i> (add more nodes) and <i>vertical</i> (make one node bigger). DDBs are built for horizontal scaling.</p>
+  <h3>Disadvantages</h3>
+  <ul>
+    <li><b>Complexity:</b> distribution, replication, distributed queries, concurrency and recovery are much harder.</li>
+    <li><b>Higher cost:</b> more hardware, network and skilled staff.</li>
+    <li><b>Security:</b> many sites and the network itself must all be secured.</li>
+    <li><b>Integrity control is harder:</b> keeping replicas consistent and enforcing constraints across sites.</li>
+    <li><b>Lack of standards and experience;</b> database design is harder (what to fragment, where to place it).</li>
+  </ul>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Benefits = <b>"ARMS-PI"</b> → <b>A</b>vailability · <b>R</b>eliability · <b>M</b>odular growth (scalability) · <b>S</b>tructure matches org · <b>P</b>erformance · <b>I</b>ntegration.</p></div>
+  <div class="exam"><span class="lbl">Exam outline (10 marks: "define DDB; benefits over centralized; explain availability, reliability, scalability")</span>
+    <ol><li>Definition + the 3-site diagram. [1]</li><li>4–6 benefits from the table, one line each. [3]</li><li>Availability, reliability, scalability: 2 lines each + how replication and adding sites achieve them. [6]</li></ol>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="topic t3" id="transp">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Transparency in distributed databases</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 3×: 2080 A ("what is transparency? types", 7 marks) · 2082 A ("list the types", 3) · 2071 (old). Missing from the notes.</span></div>
+  </header>
+  <div class="def"><b>Transparency</b> = hiding the details of how and where data is stored and managed from users. The user writes queries as if the database were <b>centralized</b>; the DDBMS takes care of locations, fragments, copies, failures and differences.</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>What is hidden</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><th>1 · Data organization / distribution transparency</th><td>That data is spread across sites. It has two sub-types:</td><td></td></tr>
+      <tr><td>&nbsp;&nbsp;a. <b>Location transparency</b></td><td><b>Where</b> the data is stored; the command is the same whatever the site</td><td><code>SELECT * FROM Employee</code>, without saying "at Pokhara"</td></tr>
+      <tr><td>&nbsp;&nbsp;b. <b>Naming transparency</b></td><td>Once a name is given to an object, it can be used <b>without the site name</b> and is unique system-wide</td><td><code>Employee</code>, not <code>Pokhara.Employee</code></td></tr>
+      <tr><th>2 · Fragmentation transparency</th><td>That a table is <b>split into fragments</b> (horizontal or vertical); the user queries the whole table</td><td>The query on Employee automatically combines the KTM and PKR fragments</td></tr>
+      <tr><th>3 · Replication transparency</th><td>That <b>copies</b> of data exist at several sites; the user sees one copy, and the system picks a replica and keeps the copies updated</td><td>An update to Customer silently goes to all three replicas</td></tr>
+      <tr><th>4 · Network / distribution transparency</th><td>The details of the <b>network</b> and communication (often used as the umbrella term for location + naming)</td><td>Users don't know the network topology or protocols</td></tr>
+      <tr><th>5 · Transaction transparency</th><td>That a transaction touches several sites; <b>concurrency</b> and <b>failure</b> handling (2PC) keep it atomic and consistent as if it were local</td><td>A fund transfer between KTM and PKR accounts commits fully or not at all</td></tr>
+      <tr><th>6 · Failure transparency</th><td>Site or link failures; the system keeps working using other sites/replicas</td><td>Pokhara down → queries served from a replica</td></tr>
+      <tr><th>7 · Design / execution (heterogeneity) transparency</th><td>Different DBMSs, data models or hardware at different sites, and where a query is executed</td><td>An Oracle site and a MySQL site answer one query</td></tr>
+      <tr><th>8 · Performance transparency</th><td>The system distributes and optimizes the work so performance does not depend on where the query was issued</td><td>The distributed query optimizer chooses sites</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Why transparency matters:</b> easier application development (write once, as for a central DB); data can be moved, re-fragmented or re-replicated without changing programs (<b>data independence</b>); and failures are hidden from users. The cost is a more complex DDBMS.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Let No Fool Ruin The Fun Day"</b> → <b>L</b>ocation · <b>N</b>aming · <b>F</b>ragmentation · <b>R</b>eplication · <b>T</b>ransaction · <b>F</b>ailure · <b>D</b>esign/heterogeneity. The core four for short answers: <b>Location, Fragmentation, Replication, Transaction</b>.</p></div>
+  <div class="exam"><span class="lbl">Exam outline (7 marks: "what is transparency? explain different types")</span>
+    <ol><li>Definition: hide distribution so the DDB looks centralized. [1]</li><li>Explain 5–6 types, each with its own one-line example (location, naming, fragmentation, replication, transaction, failure). [5]</li><li>One line on why it matters. [1]</li></ol>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="topic t3" id="frag">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Data fragmentation</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 5×: 2079 B (5) · 2080 B (5) · 2081 A (3) · Model Set A (10) · 2076 (old)</span></div>
+  </header>
+  <div class="def"><b>Fragmentation</b> = dividing a relation (table) into smaller pieces called <b>fragments</b>, which are stored at different sites. Each fragment is stored where it is used most.</div>
+  <p><b>Why fragmentation is carried out:</b> (1) <b>locality</b>: most queries at a site use only "their" part of the table; (2) <b>parallelism</b>: different fragments are processed at the same time at different sites; (3) <b>less network traffic</b>: only the needed fragment travels; (4) <b>security</b>: sensitive columns or rows can be kept at a protected site; (5) smaller pieces are easier to manage.</p>
+  <h3>Example table</h3>
+  <div class="tbl"><table>
+    <caption>EMPLOYEE</caption>
+    <thead><tr><th>EmpID</th><th>Name</th><th>Dept</th><th>Branch</th><th>Salary</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Ram</td><td>IT</td><td>KTM</td><td>60000</td></tr>
+      <tr><td>2</td><td>Sita</td><td>HR</td><td>PKR</td><td>45000</td></tr>
+      <tr><td>3</td><td>Hari</td><td>IT</td><td>PKR</td><td>55000</td></tr>
+      <tr><td>4</td><td>Gita</td><td>Sales</td><td>KTM</td><td>40000</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 220" role="img" aria-label="Horizontal fragmentation cuts the table by rows (KTM rows to one site, PKR rows to another). Vertical fragmentation cuts it by columns, repeating the key EmpID in each fragment.">
+      <text x="150" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Horizontal: split ROWS (σ)</text>
+      <g font-size="11.5" font-family="JetBrains Mono, monospace">
+        <rect class="hl" x="20" y="30" width="260" height="66" rx="5"/>
+        <text x="30" y="50">1 Ram  IT    KTM 60000</text><text x="30" y="70">4 Gita Sales KTM 40000</text>
+        <text x="270" y="88" text-anchor="end" font-size="10.5" font-family="inherit" class="tacc">EMP_KTM = σ Branch='KTM'</text>
+        <rect class="box" x="20" y="108" width="260" height="66" rx="5"/>
+        <text x="30" y="128">2 Sita HR    PKR 45000</text><text x="30" y="148">3 Hari IT    PKR 55000</text>
+        <text x="270" y="166" text-anchor="end" font-size="10.5" font-family="inherit" class="muted">EMP_PKR = σ Branch='PKR'</text>
+      </g>
+      <text x="150" y="205" text-anchor="middle" font-size="11" class="muted">rebuild with UNION (∪)</text>
+
+      <text x="480" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Vertical: split COLUMNS (π)</text>
+      <g font-size="11.5" font-family="JetBrains Mono, monospace">
+        <rect class="hl" x="330" y="30" width="130" height="144" rx="5"/>
+        <text x="340" y="50" font-weight="700">EmpID Name</text><text x="340" y="72">1 Ram</text><text x="340" y="92">2 Sita</text><text x="340" y="112">3 Hari</text><text x="340" y="132">4 Gita</text>
+        <rect class="box" x="475" y="30" width="155" height="144" rx="5"/>
+        <text x="485" y="50" font-weight="700">EmpID Salary</text><text x="485" y="72">1 60000</text><text x="485" y="92">2 45000</text><text x="485" y="112">3 55000</text><text x="485" y="132">4 40000</text>
+      </g>
+      <text x="395" y="166" text-anchor="middle" font-size="10.5" class="tacc">public site</text><text x="552" y="166" text-anchor="middle" font-size="10.5" class="muted">payroll site</text>
+      <text x="480" y="205" text-anchor="middle" font-size="11" class="muted">rebuild with JOIN (⋈) on EmpID, the key kept in both</text>
+    </svg></div>
+    <figcaption>Horizontal = cut with a <b>horizontal knife</b> (rows); vertical = cut with a <b>vertical knife</b> (columns). Vertical fragments must all contain the primary key, or they cannot be joined back.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Horizontal fragmentation</th><th>Vertical fragmentation</th></tr></thead>
+    <tbody>
+      <tr><th>Divides by</th><td>Rows (tuples)</td><td>Columns (attributes)</td></tr>
+      <tr><th>Defined with</th><td>Selection σ<sub>condition</sub>(R)</td><td>Projection π<sub>attributes</sub>(R)</td></tr>
+      <tr><th>Each fragment has</th><td>All columns, some rows</td><td>All rows, some columns + the <b>primary key</b></td></tr>
+      <tr><th>Reconstruction</th><td><b>UNION</b> of fragments</td><td><b>JOIN</b> of fragments on the key</td></tr>
+      <tr><th>Useful when</th><td>Each site uses its own rows (branch data)</td><td>Different applications use different columns</td></tr>
+      <tr><th>Example</th><td>Employees of KTM vs PKR branch</td><td>(EmpID, Name) vs (EmpID, Salary)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Derived horizontal fragmentation:</b> fragment a table according to the fragmentation of another related table. For example, WORKS_ON rows go wherever their employee's fragment is: <code>WORKS_ON ⋉ EMP_KTM</code>.</li>
+    <li><b>Hybrid (mixed) fragmentation:</b> apply both, e.g. first horizontal by branch, then vertical on each piece: <code>π<sub>EmpID, Salary</sub>(σ<sub>Branch='KTM'</sub>(EMPLOYEE))</code>. Rebuilt with a combination of ∪ and ⋈.</li>
+  </ul>
+  <h3>Correctness rules of fragmentation</h3>
+  <ol>
+    <li><b>Completeness:</b> every row (or column) of the original table appears in at least one fragment. No data is lost.</li>
+    <li><b>Reconstruction:</b> the original table can be rebuilt from its fragments (∪ for horizontal, ⋈ for vertical).</li>
+    <li><b>Disjointness:</b> a row belongs to only one horizontal fragment; in vertical fragments only the primary key is repeated.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Horizontal = σ = rows = ∪ back. Vertical = π = columns = ⋈ back (keep the key!).</b> Rules: <b>"Complete, Rebuildable, Disjoint" (CRD)</b>.</p></div>
+  <div class="exam"><span class="lbl">Exam outline (10 marks, Model Set: "explain fragmentation techniques in detail with example")</span>
+    <ol><li>Definition + why it is done (4 reasons). [2]</li><li>Horizontal: definition, σ formula, table example, ∪ reconstruction. [2.5]</li><li>Vertical: definition, π formula, example keeping the key, ⋈ reconstruction. [2.5]</li><li>Hybrid (+ derived horizontal) with an example. [1.5]</li><li>The 3 correctness rules. [1.5]</li></ol>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="repl">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Replication and allocation techniques for distributed database design</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 3×: 2082 B (5) · Model Set B ("techniques for DDB design") · 2074 (old)</span></div>
+  </header>
+  <p>Distributed database design answers two questions: <b>how to split</b> the data (fragmentation, Topic 3) and <b>where to put each piece and how many copies</b> (allocation + replication). These three together are the techniques of DDB design.</p>
+  <h3>Data replication</h3>
+  <p><b>Replication</b> = storing <b>copies (replicas)</b> of the same data at more than one site. If one site fails, another copy serves the request.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Degree</th><th>Meaning</th><th>Good</th><th>Bad</th></tr></thead>
+    <tbody>
+      <tr><th>Full replication</th><td>The <b>whole database</b> at every site</td><td>Maximum availability; fast reads anywhere</td><td>Very slow updates (every copy must change); huge storage</td></tr>
+      <tr><th>No replication</th><td>Each fragment at <b>exactly one</b> site</td><td>Fast updates; no consistency problem</td><td>Low availability; remote reads</td></tr>
+      <tr><th>Partial (selective) replication</th><td>Some fragments copied at some sites, chosen by usage</td><td>Balances availability and update cost</td><td>Needs careful design</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols">
+    <div class="card"><h4>Purpose / advantages</h4><ul><li>Availability and reliability</li><li>Performance: read from the nearest copy</li><li>Reduced network load</li><li>Scalability of read workloads</li></ul></div>
+    <div class="card"><h4>Disadvantages / challenges</h4><ul><li>More storage and cost</li><li><b>Update propagation:</b> all replicas must be updated</li><li><b>Consistency</b> between copies (concurrency control)</li><li>Deciding <b>where</b> to place replicas</li></ul></div>
+  </div>
+  <h3>Data allocation</h3>
+  <p><b>Allocation</b> = deciding <b>which site stores each fragment (and each replica)</b>. The choice depends on performance and availability goals, and on which transactions run at which sites and how often. There are four strategies:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Strategy</th><th>Placement</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><th>Centralized</th><td>The whole database and DBMS at <b>one site</b>; users are distributed</td><td>Simple, but no locality, a single point of failure, and heavy network use</td></tr>
+      <tr><th>Fragmented (partitioned)</th><td>Disjoint fragments, <b>each at one site</b>, no copies</td><td>Good locality, cheap storage; a lost site means lost data access</td></tr>
+      <tr><th>Complete replication</th><td>A <b>full copy at every site</b></td><td>Best availability and reads; most expensive updates and storage</td></tr>
+      <tr><th>Selective replication</th><td>Mix: some fragments partitioned, some copied where needed, some centralized</td><td>The most flexible; the usual real-world choice</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Fragmentation = <b>cut</b>, replication = <b>copy</b>, allocation = <b>place</b>. Allocation strategies: <b>"Central, Fragment, Full, Selective"</b>, from zero copies to "copy wisely".</p></div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="types">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>Types of distributed database systems</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Asked: 2075 (old) · "degree of homogeneity": 2070 (old) · distributed transaction: 2071 (old)</span></div>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Homogeneous DDB</th><th>Heterogeneous DDB</th></tr></thead>
+    <tbody>
+      <tr><th>DBMS software</th><td><b>Same</b> DBMS at all sites</td><td><b>Different</b> DBMSs and/or data models at sites</td></tr>
+      <tr><th>Schema</th><td>Identical; sites aware of each other</td><td>Different schemas; needs translation</td></tr>
+      <tr><th>Coordination</th><td>Easy; design and manage as one</td><td>Needs <b>middleware / gateways</b> to translate queries and data</td></tr>
+      <tr><th>Sub-types</th><td><b>Autonomous:</b> each DB independent, linked by an application that passes update messages · <b>Non-autonomous:</b> a central DBMS coordinates updates</td><td><b>Federated:</b> independent DBs integrated to look like one (federated schema) · <b>Un-federated:</b> a central coordinating module gives access</td></tr>
+      <tr><th>Example</th><td>All branches run Oracle with the same schema</td><td>Merging a bank's Oracle with an acquired bank's SQL Server</td></tr>
+    </tbody>
+  </table></div>
+  <p>The <b>degree of homogeneity</b> is how alike the DBMS software at the sites is. Its counterpart, the <b>degree of local autonomy</b>, is how independently each site can operate. These, along with distribution, are the three dimensions used to classify DDB systems (Topic 6).</p>
+  <p><b>Distributed transaction:</b> a transaction that reads/updates data at <b>more than one site</b>. It is split into sub-transactions at each site, coordinated by a transaction manager. It must still be atomic, which is ensured by the <b>two-phase commit (2PC)</b> protocol: phase 1 asks every site "ready to commit?"; phase 2 commits everywhere if all say yes, otherwise aborts everywhere.</p>
+</section>
+
+<!-- 6 -->
+<section class="topic t3" id="arch">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Distributed database architectures</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 2×, both 7 marks: 2081 A · 2082 A</span></div>
+  </header>
+  <p>DDB architectures are classified along three parameters:</p>
+  <ul>
+    <li><b>Distribution:</b> whether, and how, data is physically spread across sites.</li>
+    <li><b>Autonomy:</b> how much control each local DBMS keeps, i.e. how independently it can operate.</li>
+    <li><b>Heterogeneity:</b> how different the data models, DBMSs and hardware at the sites are.</li>
+  </ul>
+  <h3>1 · General architecture of a pure distributed database</h3>
+  <figure>
+    <svg viewBox="0 0 560 300" role="img" aria-label="Schema architecture of a distributed database: users access external views, which map to one global conceptual schema, which maps to local conceptual schemas and local internal schemas at each site above the stored data.">
+      <g font-size="12" text-anchor="middle">
+        <text x="140" y="16" class="muted" font-size="11">User</text><text x="420" y="16" class="muted" font-size="11">User</text>
+        <rect class="box" x="70" y="24" width="140" height="32" rx="5"/><text x="140" y="44">External view (EV)</text>
+        <rect class="box" x="350" y="24" width="140" height="32" rx="5"/><text x="420" y="44">External view (EV)</text>
+        <rect class="hl" x="140" y="90" width="280" height="38" rx="6"/><text x="280" y="113" font-weight="700">Global Conceptual Schema (GCS)</text>
+        <rect class="box" x="40" y="162" width="200" height="32" rx="5"/><text x="140" y="182">Local Conceptual Schema</text>
+        <rect class="box" x="320" y="162" width="200" height="32" rx="5"/><text x="420" y="182">Local Conceptual Schema</text>
+        <rect class="box" x="40" y="214" width="200" height="32" rx="5"/><text x="140" y="234">Local Internal Schema</text>
+        <rect class="box" x="320" y="214" width="200" height="32" rx="5"/><text x="420" y="234">Local Internal Schema</text>
+        <ellipse class="boxs" cx="140" cy="278" rx="60" ry="15"/><text x="140" y="282" font-size="11">stored data · site 1</text>
+        <ellipse class="boxs" cx="420" cy="278" rx="60" ry="15"/><text x="420" y="282" font-size="11">stored data · site n</text>
+        <text x="280" y="210" class="muted">· · ·</text>
+      </g>
+      <line class="ln" x1="140" y1="56" x2="230" y2="90"/><line class="ln" x1="420" y1="56" x2="330" y2="90"/>
+      <line class="ln" x1="230" y1="128" x2="140" y2="162"/><line class="ln" x1="330" y1="128" x2="420" y2="162"/>
+      <line class="ln" x1="140" y1="194" x2="140" y2="214"/><line class="ln" x1="420" y1="194" x2="420" y2="214"/>
+      <line class="ln" x1="140" y1="246" x2="140" y2="263"/><line class="ln" x1="420" y1="246" x2="420" y2="263"/>
+    </svg>
+    <figcaption>Four levels of schema. The <b>GCS</b> is what makes the many sites look like one database (network/distribution transparency).</figcaption>
+  </figure>
+  <ul>
+    <li><b>External view/schema (EV):</b> the user's view of the data.</li>
+    <li><b>Global conceptual schema (GCS):</b> the global logical view of <i>all</i> data, as if centralized. It provides network transparency.</li>
+    <li><b>Local conceptual schema (LCS):</b> the logical organization of data at each site.</li>
+    <li><b>Local internal schema (LIS):</b> the physical organization of data at each site.</li>
+  </ul>
+  <p><b>Component architecture:</b> each site runs a <b>global query manager</b> (with a global query optimizer), which breaks a global query into local queries using the <b>global system catalog</b> and sends them to each site's <b>local query manager / local DBMS</b>, then combines the results. A <b>global transaction manager</b> coordinates distributed transactions.</p>
+
+  <h3>2 · Federated database schema architecture (five levels)</h3>
+  <figure>
+    <svg viewBox="0 0 560 300" role="img" aria-label="Five-level federated schema architecture: component database systems have local schemas, translated to component schemas, subsets exported as export schemas, integrated into federated schemas, and presented as external schemas.">
+      <g font-size="12" text-anchor="middle">
+        <rect class="box" x="30" y="10" width="150" height="30" rx="5"/><text x="105" y="30">External schema</text>
+        <rect class="box" x="380" y="10" width="150" height="30" rx="5"/><text x="455" y="30">External schema</text>
+        <rect class="hl" x="160" y="62" width="240" height="32" rx="6"/><text x="280" y="83" font-weight="700">Federated schema</text>
+        <rect class="box" x="30" y="116" width="150" height="30" rx="5"/><text x="105" y="136">Export schema</text>
+        <rect class="box" x="380" y="116" width="150" height="30" rx="5"/><text x="455" y="136">Export schema</text>
+        <rect class="box" x="30" y="168" width="150" height="30" rx="5"/><text x="105" y="188">Component schema</text>
+        <rect class="box" x="380" y="168" width="150" height="30" rx="5"/><text x="455" y="188">Component schema</text>
+        <rect class="box" x="30" y="220" width="150" height="30" rx="5"/><text x="105" y="240">Local schema</text>
+        <rect class="box" x="380" y="220" width="150" height="30" rx="5"/><text x="455" y="240">Local schema</text>
+        <ellipse class="boxs" cx="105" cy="280" rx="62" ry="15"/><text x="105" y="284" font-size="11">Component DBS</text>
+        <ellipse class="boxs" cx="455" cy="280" rx="62" ry="15"/><text x="455" y="284" font-size="11">Component DBS</text>
+        <text x="280" y="190" class="muted">· · ·</text>
+      </g>
+      <line class="ln" x1="105" y1="40" x2="220" y2="62"/><line class="ln" x1="455" y1="40" x2="340" y2="62"/>
+      <line class="ln" x1="220" y1="94" x2="105" y2="116"/><line class="ln" x1="340" y1="94" x2="455" y2="116"/>
+      <line class="ln" x1="105" y1="146" x2="105" y2="168"/><line class="ln" x1="455" y1="146" x2="455" y2="168"/>
+      <line class="ln" x1="105" y1="198" x2="105" y2="220"/><line class="ln" x1="455" y1="198" x2="455" y2="220"/>
+      <line class="ln" x1="105" y1="250" x2="105" y2="265"/><line class="ln" x1="455" y1="250" x2="455" y2="265"/>
+    </svg>
+    <figcaption>Read bottom-up: each independent database exposes part of itself, and the parts are integrated into a federated schema that users see through external schemas.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Local schema:</b> the full conceptual schema of a component database, in its own data model.</li>
+    <li><b>Component schema:</b> the local schema translated into a <b>common data model</b>.</li>
+    <li><b>Export schema:</b> the <b>subset</b> of the component schema that the site is willing to share.</li>
+    <li><b>Federated schema:</b> the <b>global schema</b>, made by integrating all the shareable export schemas.</li>
+    <li><b>External schema:</b> the schema for a particular user group or application, derived from the federated schema.</li>
+  </ol>
+
+  <h3>3 · Three-tier client/server architecture</h3>
+  <figure>
+    <svg viewBox="0 0 560 250" role="img" aria-label="Three-tier architecture: client presentation tier talks HTTP to the application server tier, which talks ODBC, JDBC or SQL/CLI to the database server tier.">
+      <defs><marker id="u4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <rect class="box" x="80" y="10" width="400" height="56" rx="8"/><text x="280" y="32" font-weight="700">Client · presentation tier</text><text x="280" y="52" class="muted" font-size="11">user interface: web browser, HTML, JavaScript</text>
+        <rect class="hl" x="80" y="96" width="400" height="56" rx="8"/><text x="280" y="118" font-weight="700">Application server · business logic tier</text><text x="280" y="138" font-size="11">application programs (Java, C++, …), security, validation</text>
+        <rect class="box" x="80" y="182" width="400" height="56" rx="8"/><text x="280" y="204" font-weight="700">Database server · query and transaction tier</text><text x="280" y="224" class="muted" font-size="11">DBMS: SQL processing, transactions, data storage</text>
+        <text x="300" y="86" text-anchor="start" font-size="11" class="muted">HTTP</text>
+        <text x="300" y="172" text-anchor="start" font-size="11" class="muted">ODBC · JDBC · SQL/CLI</text>
+      </g>
+      <line class="ln" x1="280" y1="68" x2="280" y2="94" marker-start="url(#u4a)" marker-end="url(#u4a)"/>
+      <line class="ln" x1="280" y1="154" x2="280" y2="180" marker-start="url(#u4a)" marker-end="url(#u4a)"/>
+    </svg>
+    <figcaption>The middle tier hides the (possibly distributed) database from clients. It can split a request into queries to several database servers and combine their answers.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Presentation layer (client):</b> the user interface; accepts user commands and shows results as static or dynamic web pages.</li>
+    <li><b>Application layer (business logic):</b> runs the application programs, handles security, ID verification and rules, and decides which database servers to query.</li>
+    <li><b>Database server:</b> processes queries and updates from the application layer and sends back results.</li>
+  </ul>
+  <p class="muted">Other architecture styles you can name in one line: <b>client–server</b> (2-tier: clients talk directly to DB servers), <b>peer-to-peer</b> (every site is both client and server, the "pure" DDB above), and <b>multidatabase</b> (independent DBs with no global schema; users access each one explicitly).</p>
+  <div class="exam"><span class="lbl">Exam outline (7 marks: "explain distributed database architectures")</span>
+    <ol><li>The three parameters: distribution, autonomy, heterogeneity. [1]</li><li>Pure DDB schema architecture: diagram + the 4 schema levels. [2.5]</li><li>Federated 5-level architecture: diagram + one line per level. [2]</li><li>Three-tier client/server: diagram + the 3 layers. [1.5]</li></ol>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="topic t3" id="nosql">
+  <header>
+    <span class="eyebrow">Topic 7</span>
+    <h2>NoSQL: why it is needed, characteristics, and RDBMS vs NoSQL</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 3×: 2079 B ("why essential? characteristics", 5) · 2080 B ("characteristics", 5) · 2082 B ("features", 5)</span></div>
+  </header>
+  <div class="def"><b>NoSQL</b> ("<b>Not only SQL</b>", or non-relational) databases store data in models <b>other than relational tables</b> (documents, key-value pairs, columns, graphs). They are designed to <b>scale out across many servers</b> and to handle huge, fast-changing, semi-structured or unstructured data, such as big data and real-time web apps.</div>
+  <h3>Why NoSQL is essential</h3>
+  <ul>
+    <li><b>Huge data volume:</b> social media, IoT and logs produce data too big for one relational server.</li>
+    <li><b>Scaling out:</b> RDBMSs mainly scale <i>up</i> (a bigger machine, which is expensive and limited); NoSQL scales <i>out</i> on cheap commodity servers.</li>
+    <li><b>Flexible / changing structure:</b> modern apps keep adding fields; a fixed relational schema needs ALTERs and migrations.</li>
+    <li><b>Semi-structured and unstructured data</b> (JSON, documents, graphs) doesn't fit tables well.</li>
+    <li><b>High availability and low latency</b> for millions of users: tolerate server failures without downtime.</li>
+    <li><b>Avoid expensive joins</b>: data that is used together is stored together.</li>
+  </ul>
+  <h3>Characteristics / features of NoSQL systems</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Feature</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><th>1 · Scalability (horizontal)</th><td>Add more nodes to handle more data and users; data is automatically spread out using <b>sharding</b> (horizontal partitioning)</td></tr>
+      <tr><th>2 · Availability and replication</th><td>Data is replicated across nodes; if one fails, others serve requests. Replication can be <b>master–slave</b> or <b>master–master (peer-to-peer)</b></td></tr>
+      <tr><th>3 · Schema-less / flexible schema</th><td>No fixed schema; each record can have different fields; structure can change without downtime</td></tr>
+      <tr><th>4 · Eventual consistency (BASE)</th><td>Instead of strict ACID: <b>B</b>asically <b>A</b>vailable, <b>S</b>oft state, <b>E</b>ventually consistent. Replicas may differ briefly but converge</td></tr>
+      <tr><th>5 · High performance</th><td>Simple data access by key, in-memory caching, and no joins give very fast reads and writes</td></tr>
+      <tr><th>6 · Simple query APIs</th><td>Access through simple APIs (get/put by key, find documents), not full SQL; joins are usually done in the application</td></tr>
+      <tr><th>7 · Distributed and fault tolerant</th><td>Designed from the start to run on clusters without a single point of failure</td></tr>
+      <tr><th>8 · Handles all data types</th><td>Structured, semi-structured and unstructured data; versioning of data items</td></tr>
+      <tr><th>9 · Open source and cheap hardware</th><td>Mostly open source; runs on commodity machines</td></tr>
+    </tbody>
+  </table></div>
+  <h3>RDBMS vs NoSQL</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>RDBMS</th><th>NoSQL</th></tr></thead>
+    <tbody>
+      <tr><th>Data model</th><td>Tables with rows and columns</td><td>Document, key-value, column-family, graph</td></tr>
+      <tr><th>Schema</th><td>Fixed, predefined</td><td>Dynamic / schema-less</td></tr>
+      <tr><th>Scaling</th><td>Vertical (scale up)</td><td>Horizontal (scale out)</td></tr>
+      <tr><th>Consistency</th><td><b>ACID</b>, strong consistency</td><td><b>BASE</b>, eventual consistency (often tunable)</td></tr>
+      <tr><th>Query language</th><td>SQL (standard)</td><td>API- or database-specific; no standard</td></tr>
+      <tr><th>Joins</th><td>Easy, multiple tables</td><td>Avoided or not supported</td></tr>
+      <tr><th>Best for</th><td>Structured data, complex queries, transactions (banking)</td><td>Huge, fast, changing data; real-time web apps</td></tr>
+      <tr><th>Documents/unstructured data</th><td>Poorly supported</td><td>Natural</td></tr>
+      <tr><th>Maturity, tools</th><td>Mature; many UI tools</td><td>Newer; fewer tools</td></tr>
+      <tr><th>Examples</th><td>Oracle, MySQL, SQL Server, PostgreSQL</td><td>MongoDB, Cassandra, Redis, HBase, Neo4j</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>NoSQL features = <b>"SAFE-PS"</b> → <b>S</b>cale out · <b>A</b>vailability (replication) · <b>F</b>lexible schema · <b>E</b>ventual consistency · <b>P</b>erformance · <b>S</b>imple API. And: <b>ACID</b> (strict chemist) vs <b>BASE</b> (relaxed, "basically fine").</p></div>
+  <div class="exam"><span class="lbl">Exam outline (5 marks: "why NoSQL is essential? characteristics")</span>
+    <ol><li>Definition (Not only SQL; non-relational, scale-out). [1]</li><li>3–4 "why" points. [1.5]</li><li>5–6 characteristics (SAFE-PS) with one line each; mention sharding and BASE. [2.5]</li></ol>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="nosqltypes">
+  <header>
+    <span class="eyebrow">Topic 8</span>
+    <h2>Types of NoSQL: document, key-value, column-based, graph</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: Model Set B ("explain document-based NoSQL with example")</span></div>
+  </header>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 210" role="img" aria-label="The four NoSQL data models side by side: a key-value pair, a JSON document, a column family with row key and columns, and a graph of nodes and edges.">
+      <g font-size="11.5">
+        <text x="75" y="18" text-anchor="middle" font-weight="700" font-size="12.5">Key-value</text>
+        <rect class="box" x="10" y="30" width="55" height="26" rx="3"/><text x="37" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace">u101</text>
+        <rect class="boxs" x="70" y="30" width="80" height="26" rx="3"/><text x="110" y="47" text-anchor="middle">"Ram, KTM"</text>
+        <rect class="box" x="10" y="62" width="55" height="26" rx="3"/><text x="37" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace">cart9</text>
+        <rect class="boxs" x="70" y="62" width="80" height="26" rx="3"/><text x="110" y="79" text-anchor="middle">[p1, p7]</text>
+        <text x="80" y="110" text-anchor="middle" font-size="10.5" class="muted">value is opaque</text>
+
+        <text x="235" y="18" text-anchor="middle" font-weight="700" font-size="12.5">Document</text>
+        <rect class="hl" x="170" y="28" width="135" height="120" rx="6"/>
+        <g font-family="JetBrains Mono, monospace" font-size="10.5"><text x="178" y="46">{ "_id": 101,</text><text x="178" y="62">  "name": "Ram",</text><text x="178" y="78">  "city": "KTM",</text><text x="178" y="94">  "skills": [</text><text x="178" y="110">    "SQL","Java"],</text><text x="178" y="126">  "addr": {...} }</text></g>
+        <text x="237" y="165" text-anchor="middle" font-size="10.5" class="muted">fields visible + queryable</text>
+
+        <text x="400" y="18" text-anchor="middle" font-weight="700" font-size="12.5">Column-family</text>
+        <rect class="box" x="325" y="28" width="150" height="24" rx="3"/><text x="400" y="44" text-anchor="middle" font-size="10.5">row key · profile: name, city</text>
+        <rect class="boxs" x="325" y="56" width="50" height="24"/><text x="350" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5">u101</text>
+        <rect class="boxs" x="375" y="56" width="50" height="24"/><text x="400" y="72" text-anchor="middle" font-size="10.5">Ram</text>
+        <rect class="boxs" x="425" y="56" width="50" height="24"/><text x="450" y="72" text-anchor="middle" font-size="10.5">KTM</text>
+        <rect class="boxs" x="325" y="84" width="50" height="24"/><text x="350" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5">u102</text>
+        <rect class="boxs" x="375" y="84" width="50" height="24"/><text x="400" y="100" text-anchor="middle" font-size="10.5">Sita</text>
+        <text x="400" y="128" text-anchor="middle" font-size="10.5" class="muted">stored column by column</text>
+
+        <text x="565" y="18" text-anchor="middle" font-weight="700" font-size="12.5">Graph</text>
+        <circle class="hl" cx="520" cy="60" r="20"/><text x="520" y="64" text-anchor="middle" font-size="10.5">Ram</text>
+        <circle class="box" cx="610" cy="60" r="20"/><text x="610" y="64" text-anchor="middle" font-size="10.5">Sita</text>
+        <circle class="box" cx="565" cy="135" r="20"/><text x="565" y="139" text-anchor="middle" font-size="10.5">TU</text>
+        <line class="ln" x1="540" y1="60" x2="590" y2="60"/><text x="565" y="54" text-anchor="middle" font-size="9.5">FRIEND</text>
+        <line class="ln" x1="530" y1="78" x2="555" y2="117"/><line class="ln" x1="600" y1="78" x2="575" y2="117"/>
+        <text x="527" y="105" font-size="9.5" text-anchor="end">STUDIES_AT</text>
+        <text x="565" y="180" text-anchor="middle" font-size="10.5" class="muted">nodes + edges</text>
+      </g>
+    </svg></div>
+    <figcaption>The same "user" data in each of the four models.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>Stores data as</th><th>Strength</th><th>Use cases</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><th>Document</th><td>Self-describing <b>documents</b> (JSON/BSON/XML) of field–value pairs, grouped in collections</td><td>Flexible schema; can query and index fields <i>inside</i> documents</td><td>Content management, catalogs, user profiles</td><td>MongoDB, CouchDB, Couchbase</td></tr>
+      <tr><th>Key-value</th><td><b>(key, value)</b> pairs; the value is opaque to the DB</td><td>Simplest and fastest; lookup by key</td><td>Caching, sessions, shopping carts</td><td>Redis, DynamoDB, Riak</td></tr>
+      <tr><th>Column-based (wide-column)</th><td>Rows with a key; columns grouped into <b>column families</b>; stored by column</td><td>Huge sparse tables; fast reads of selected columns; analytics</td><td>Time-series, logs, analytics</td><td>HBase, Cassandra, Bigtable (and ClickHouse, Vertica, Druid for columnar analytics)</td></tr>
+      <tr><th>Graph</th><td><b>Nodes</b> (entities) and <b>edges</b> (relationships), both with properties</td><td>Fast traversal of highly connected data</td><td>Social networks, recommendations, fraud detection</td><td>Neo4j, Amazon Neptune, JanusGraph, OrientDB</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Document-based NoSQL in more detail (MongoDB)</h3>
+  <ul>
+    <li>A <b>document</b> = one entity, stored as JSON/BSON. Similar documents form a <b>collection</b> (like a table, but documents in it may have different fields).</li>
+    <li>Each document has a unique <code>_id</code>. Values can be text, numbers, booleans, <b>arrays</b> or <b>nested documents</b>, so a whole order with its items is one document (no join).</li>
+    <li>Indexes can be built on any field; queries filter on fields; data is sharded across servers and replicated.</li>
+  </ul>
+  <pre><code>db.students.insertOne({ _id: 101, name: "Ram", city: "KTM",
+                        skills: ["SQL", "Java"], marks: { adb: 78, cloud: 82 } });
+db.students.find({ city: "KTM", "marks.adb": { $gt: 70 } });   // query inside documents</code></pre>
+</section>
+
+<!-- 9 -->
+<section class="topic t3" id="cap">
+  <header>
+    <span class="eyebrow">Topic 9</span>
+    <h2>The CAP theorem</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 3×: 2079 B (short note) · 2081 B (5) · 2082 B ("state", 2.5)</span></div>
+  </header>
+  <div class="def"><b>CAP theorem</b> (Eric Brewer): a distributed data system can guarantee <b>at most two of three</b> properties at the same time: <b>C</b>onsistency, <b>A</b>vailability and <b>P</b>artition tolerance. When a network partition happens, the system must choose between consistency and availability.</div>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Consistency (C):</b> every node sees the <b>same data at the same time</b>; a read returns the most recent write (all replicas agree).</li>
+        <li><b>Availability (A):</b> every request gets a (non-error) <b>response</b>, even if some nodes are down.</li>
+        <li><b>Partition tolerance (P):</b> the system <b>keeps working even when the network breaks</b> into groups of nodes that can't talk to each other (lost messages, broken links).</li>
+      </ul>
+    </div>
+    <figure>
+      <svg viewBox="0 0 300 230" role="img" aria-label="CAP triangle: Consistency at top, Availability bottom left, Partition tolerance bottom right; edges labelled CA, CP and AP systems.">
+        <polygon class="box" points="150,25 30,200 270,200"/>
+        <circle class="hl" cx="150" cy="25" r="18"/><text x="150" y="30" text-anchor="middle" font-weight="700" font-size="14">C</text>
+        <circle class="hl" cx="30" cy="200" r="18"/><text x="30" y="205" text-anchor="middle" font-weight="700" font-size="14">A</text>
+        <circle class="hl" cx="270" cy="200" r="18"/><text x="270" y="205" text-anchor="middle" font-weight="700" font-size="14">P</text>
+        <text x="86" y="100" font-size="11.5" font-weight="700" text-anchor="end">CA</text><text x="86" y="114" font-size="10" text-anchor="end" class="muted">single-site RDBMS</text>
+        <text x="214" y="100" font-size="11.5" font-weight="700" text-anchor="start">CP</text><text x="214" y="114" font-size="10" text-anchor="start" class="muted">HBase, MongoDB</text>
+        <text x="150" y="222" font-size="11.5" font-weight="700" text-anchor="middle">AP · <tspan font-weight="400" class="muted" font-size="10">Cassandra, DynamoDB, Riak</tspan></text>
+      </svg>
+    </figure>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Choice</th><th>Gives up</th><th>Behaviour during a partition</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><th>CP</th><td>Availability</td><td>Refuses or delays some requests until nodes can agree, so data is always correct</td><td>HBase, MongoDB (default), Redis Cluster, ZooKeeper; banking</td></tr>
+      <tr><th>AP</th><td>Consistency</td><td>Always answers, but some answers may be stale; replicas converge later (<b>eventual consistency</b>)</td><td>Cassandra, DynamoDB, Riak, CouchDB; social feeds, carts</td></tr>
+      <tr><th>CA</th><td>Partition tolerance</td><td>Only possible when there is no network to partition, i.e. a single site</td><td>Traditional RDBMS in one data centre</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Example:</b> two replicas of your bank balance, in KTM and PKR, lose their link. If you withdraw at KTM, the PKR node can either <b>refuse</b> withdrawals until the link is back (CP: correct but unavailable) or <b>allow</b> them with the old balance (AP: available but possibly inconsistent). It can't do both. Partitions <i>will</i> happen in real networks, so real distributed systems choose <b>P</b> plus one of C or A. This is why NoSQL systems often relax consistency.</p>
+  <p class="muted">Note: your handwritten notes list Apache Cassandra as CP. Cassandra is normally classified as <b>AP</b> (its consistency is tunable). Use HBase or MongoDB as CP examples in the exam.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Pick any two, but the network forces P"</b>, so in practice it's <b>"Correct (CP) or Chatty (AP)?"</b>. Banks pick correct; Facebook picks chatty.</p></div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="bigdata">
+  <header>
+    <span class="eyebrow">Topic 10</span>
+    <h2>Big Data</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 2×: 2081 B ("what is big data? its 3 V's", 5) · 2080 B (short note)</span></div>
+  </header>
+  <div class="def"><b>Big Data</b> = datasets so <b>large, fast and varied</b> that traditional databases and tools cannot store, process or analyze them efficiently. Big data needs distributed storage and parallel processing (Hadoop, Spark, NoSQL).</div>
+  <div class="cols">
+    <div class="card"><h4>Volume</h4><p>The <b>massive amount</b> of data: terabytes to petabytes and beyond (social media posts, sensor readings, transaction logs).</p></div>
+    <div class="card"><h4>Velocity</h4><p>The <b>speed</b> at which data is generated and must be processed, often in real time (stock ticks, clickstreams, IoT streams).</p></div>
+    <div class="card"><h4>Variety</h4><p>The <b>different types and formats</b>: structured (tables), semi-structured (JSON, XML, logs) and unstructured (text, images, video).</p></div>
+  </div>
+  <p>Later definitions add <b>Veracity</b> (uncertain or poor quality of data: trustworthiness) and <b>Value</b> (the useful insight extracted). Some sources also add <b>Variability</b>.</p>
+  <p><b>Why it matters:</b> analysing big data reveals patterns and trends, which supports data-driven decisions, process optimization, anomaly and fraud detection, personalized recommendations and competitive advantage. <b>Applications:</b> e-commerce recommendations, healthcare, banking fraud detection, traffic and weather prediction, social media analytics. <b>Challenges:</b> storage, processing speed, data quality, security and privacy, and the shortage of skilled people.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Very Very Varied"</b>: Volume (how much), Velocity (how fast), Variety (how many kinds). Then add Veracity (true?) and Value (worth it?).</p></div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="mapreduce">
+  <header>
+    <span class="eyebrow">Topic 11</span>
+    <h2>MapReduce</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 2× as a short note: 2081 B · Model Set B</span></div>
+  </header>
+  <div class="def"><b>MapReduce</b> is a <b>programming model</b>, introduced by <b>Google</b>, for processing very large datasets <b>in parallel on a cluster</b> of machines. The programmer writes just two functions, <b>map</b> and <b>reduce</b>; the framework handles splitting, distribution, scheduling, fault tolerance and combining results.</div>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="Word count with MapReduce: input is split into two parts; map tasks emit word,1 pairs; shuffle and sort groups pairs by word; reduce tasks sum counts to give the final output.">
+      <defs><marker id="u4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11" font-family="JetBrains Mono, monospace">
+        <text x="65" y="18" text-anchor="middle" font-family="inherit" font-weight="700" font-size="12">Input splits</text>
+        <rect class="box" x="10" y="30" width="110" height="40" rx="4"/><text x="65" y="54" text-anchor="middle">"db cloud db"</text>
+        <rect class="box" x="10" y="120" width="110" height="40" rx="4"/><text x="65" y="144" text-anchor="middle">"gis db"</text>
+
+        <text x="215" y="18" text-anchor="middle" font-family="inherit" font-weight="700" font-size="12">Map</text>
+        <rect class="hl" x="160" y="25" width="110" height="60" rx="4"/><text x="215" y="44" text-anchor="middle">(db,1)</text><text x="215" y="60" text-anchor="middle">(cloud,1)</text><text x="215" y="76" text-anchor="middle">(db,1)</text>
+        <rect class="hl" x="160" y="115" width="110" height="50" rx="4"/><text x="215" y="136" text-anchor="middle">(gis,1)</text><text x="215" y="152" text-anchor="middle">(db,1)</text>
+
+        <text x="380" y="18" text-anchor="middle" font-family="inherit" font-weight="700" font-size="12">Shuffle &amp; sort</text>
+        <rect class="box" x="310" y="30" width="140" height="28" rx="4"/><text x="380" y="49" text-anchor="middle">cloud → [1]</text>
+        <rect class="box" x="310" y="70" width="140" height="28" rx="4"/><text x="380" y="89" text-anchor="middle">db → [1,1,1]</text>
+        <rect class="box" x="310" y="110" width="140" height="28" rx="4"/><text x="380" y="129" text-anchor="middle">gis → [1]</text>
+
+        <text x="560" y="18" text-anchor="middle" font-family="inherit" font-weight="700" font-size="12">Reduce → output</text>
+        <rect class="hl" x="500" y="30" width="120" height="28" rx="4"/><text x="560" y="49" text-anchor="middle">(cloud, 1)</text>
+        <rect class="hl" x="500" y="70" width="120" height="28" rx="4"/><text x="560" y="89" text-anchor="middle">(db, 3)</text>
+        <rect class="hl" x="500" y="110" width="120" height="28" rx="4"/><text x="560" y="129" text-anchor="middle">(gis, 1)</text>
+      </g>
+      <line class="ln" x1="120" y1="50" x2="158" y2="52" marker-end="url(#u4b)"/><line class="ln" x1="120" y1="140" x2="158" y2="140" marker-end="url(#u4b)"/>
+      <line class="ln" x1="270" y1="55" x2="308" y2="44" marker-end="url(#u4b)"/><line class="ln" x1="270" y1="60" x2="308" y2="84" marker-end="url(#u4b)"/><line class="ln" x1="270" y1="140" x2="308" y2="124" marker-end="url(#u4b)"/><line class="ln" x1="270" y1="148" x2="308" y2="88" marker-end="url(#u4b)"/>
+      <line class="ln" x1="450" y1="44" x2="498" y2="44" marker-end="url(#u4b)"/><line class="ln" x1="450" y1="84" x2="498" y2="84" marker-end="url(#u4b)"/><line class="ln" x1="450" y1="124" x2="498" y2="124" marker-end="url(#u4b)"/>
+      <text x="320" y="200" text-anchor="middle" font-size="11.5" class="muted">map(k, v) → list of (k2, v2) · reduce(k2, list of v2) → (k2, result)</text>
+    </svg></div>
+    <figcaption>Word count, the classic example. Each map task works on its own split in parallel; the shuffle sends all pairs with the same key to the same reducer.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Input split:</b> the big input is divided into chunks, one per map task.</li>
+    <li><b>Map phase:</b> each node applies the map function to its chunk independently and emits <b>intermediate (key, value) pairs</b>.</li>
+    <li><b>Shuffle and sort:</b> the framework groups all values with the same key and sends each group to one reducer.</li>
+    <li><b>Reduce phase:</b> the reduce function combines the values for each key (sum, count, max…) and writes the <b>final output</b>.</li>
+  </ol>
+  <p><b>Advantages:</b> massive parallelism on cheap machines; <b>fault tolerance</b> (a failed task is simply re-run on another node); data locality (code moves to the data); simple programming model. <b>Limitations:</b> batch-oriented with high latency, and awkward for iterative or interactive jobs (Spark addresses this).</p>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="hadoop">
+  <header>
+    <span class="eyebrow">Topic 12</span>
+    <h2>Hadoop</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Not asked yet · marked Imp for short notes</span></div>
+  </header>
+  <div class="def"><b>Hadoop</b> is an <b>open-source framework</b> from the <b>Apache Software Foundation</b> for <b>storing and processing big data</b> in a distributed way on clusters of commodity computers. It grew from Google's GFS and MapReduce papers.</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Component</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><th>HDFS (Hadoop Distributed File System)</th><td>Storage: splits files into large <b>blocks</b> (128 MB) and stores them across nodes, each block <b>replicated 3×</b> for fault tolerance. The <b>NameNode</b> (master) keeps the metadata (which blocks are where); <b>DataNodes</b> (workers) store the blocks.</td></tr>
+      <tr><th>MapReduce</th><td>Processing: runs map and reduce tasks in parallel on the nodes that hold the data</td></tr>
+      <tr><th>YARN (Yet Another Resource Negotiator)</th><td>Resource management: allocates CPU and memory in the cluster and schedules jobs (added in Hadoop 2)</td></tr>
+      <tr><th>Hadoop Common</th><td>Shared libraries and utilities used by the other modules</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Ecosystem:</b> Hive (SQL-like queries), Pig (scripting), HBase (column-family NoSQL on HDFS), Spark (fast in-memory processing), Sqoop/Flume (data import). <b>Strengths:</b> scalable, fault tolerant, cheap hardware, handles any data type. <b>Weaknesses:</b> poor at many small files, batch-only latency.</p>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>DDB</b> = logically related databases over a network that look like one. Benefits ARMS-PI: Availability, Reliability, Modular growth, Structure, Performance, Integration.</li>
+      <li><b>Transparency</b> hides distribution: Location, Naming, Fragmentation, Replication, Transaction, Failure, Design.</li>
+      <li><b>Fragmentation</b>: horizontal (σ, rows, ∪ back), vertical (π, columns + key, ⋈ back), hybrid; rules: Complete, Rebuildable, Disjoint.</li>
+      <li><b>Replication</b> = copies (full / none / partial). <b>Allocation</b> = placement: centralized, fragmented, complete replication, selective replication.</li>
+      <li>Homogeneous (same DBMS) vs heterogeneous (different, via middleware; federated or not).</li>
+      <li><b>Architectures</b>: pure DDB (EV → GCS → LCS → LIS), federated 5-level (local → component → export → federated → external), 3-tier client/server.</li>
+      <li><b>NoSQL</b> = Not only SQL, scale-out; features SAFE-PS; BASE vs ACID.</li>
+      <li>NoSQL types: <b>document</b> (MongoDB), <b>key-value</b> (Redis), <b>column</b> (HBase, Cassandra), <b>graph</b> (Neo4j).</li>
+      <li><b>CAP</b>: at most two of Consistency, Availability, Partition tolerance; real systems pick CP or AP.</li>
+      <li><b>Big data</b> = Volume, Velocity, Variety (+ Veracity, Value). <b>MapReduce</b> = map → shuffle → reduce. <b>Hadoop</b> = HDFS + MapReduce + YARN.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>Which operation rebuilds a table from vertical fragments, and what must every fragment contain?</summary><div class="ans"><p>A <b>join</b> on the key. Every vertical fragment must contain the <b>primary key</b>.</p></div></details>
+    <details><summary>A user queries "Employee" without knowing it is split across 3 cities. Which transparency is this?</summary><div class="ans"><p><b>Fragmentation transparency</b> (plus location transparency, since the user doesn't know the sites).</p></div></details>
+    <details><summary>Which allocation strategy has the fastest reads but the slowest updates?</summary><div class="ans"><p><b>Complete (full) replication</b>: every site has the whole database, so every update must reach every copy.</p></div></details>
+    <details><summary>Name the five levels of the federated schema architecture, bottom to top.</summary><div class="ans"><p>Local → Component → Export → Federated → External.</p></div></details>
+    <details><summary>In CAP, what does a CP system do during a network partition?</summary><div class="ans"><p>It stays consistent by <b>refusing or delaying</b> some requests, so it gives up availability.</p></div></details>
+    <details><summary>What is BASE?</summary><div class="ans"><p><b>B</b>asically <b>A</b>vailable, <b>S</b>oft state, <b>E</b>ventually consistent: NoSQL's relaxed alternative to ACID.</p></div></details>
+    <details><summary>What happens in the shuffle phase of MapReduce?</summary><div class="ans"><p>The intermediate (key, value) pairs are <b>grouped and sorted by key</b>, and each key's values are sent to one reducer.</p></div></details>
+  </div>
+</section>

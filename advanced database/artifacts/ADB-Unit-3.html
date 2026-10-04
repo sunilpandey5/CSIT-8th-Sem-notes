@@ -1,0 +1,607 @@
+<title>ADB Unit 3 · Query Processing &amp; Optimization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~74ch) like a revision notebook; topic map up top, past-question bank at the end.
+   Shared by every 8th-sem chapter artifact (_tools/artifact_template.html). */
+:root{
+  --bg:#f5f6f8; --paper:#ffffff; --ink:#1c2230; --muted:#5d6676; --line:#dde1e8; --soft:#eef1f5;
+  --accent:#0f6e6a; --accent-soft:#e2f1ef;
+  --star:#b8650a; --star-soft:#fbefdf;
+  --hook:#6d4bb3; --hook-soft:#efe9fa;
+  --exam:#1d5fa8; --exam-soft:#e5eefa;
+  --warn:#a33a3a; --warn-soft:#f9e8e8;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --paper:#1a1f28; --ink:#e3e7ee; --muted:#9aa4b3; --line:#2c3340; --soft:#222834;
+  --accent:#5cc4bb; --accent-soft:#15302e; --star:#f0a64a; --star-soft:#33270f;
+  --hook:#b49cf0; --hook-soft:#272038; --exam:#7fb2ef; --exam-soft:#172638;
+  --warn:#ee8f8f; --warn-soft:#3a2023; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --paper:#1a1f28; --ink:#e3e7ee; --muted:#9aa4b3; --line:#2c3340; --soft:#222834;
+  --accent:#5cc4bb; --accent-soft:#15302e; --star:#f0a64a; --star-soft:#33270f;
+  --hook:#b49cf0; --hook-soft:#272038; --exam:#7fb2ef; --exam-soft:#172638;
+  --warn:#ee8f8f; --warn-soft:#3a2023; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;padding-inline:16px;padding-block:24px 80px}
+.wrap{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:600;margin-top:6px}
+h4{font-size:1rem;font-weight:600}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+code,.mono{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:.08em .35em;border-radius:4px}
+pre{margin:0;background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.55}
+pre code{background:none;padding:0}
+b,strong{font-weight:700}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+.top{display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.crumbs a{font-size:.85rem;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-mono);font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);white-space:nowrap}
+.chip.hot{border-color:var(--star);color:var(--star);background:var(--star-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted)}
+.banner{border:1px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:10px 14px;font-size:.92rem}
+
+/* stars + asked */
+.st{font-family:var(--f-body);color:var(--star);letter-spacing:1px;white-space:nowrap;font-weight:700}
+.st.s0{color:var(--muted);font-weight:400;letter-spacing:0;font-size:.8rem}
+.asked{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);background:var(--soft);border-radius:4px;padding:2px 7px}
+.asked.never{opacity:.75}
+
+/* topic map */
+.map{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.map ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+.map li a{display:flex;justify-content:space-between;gap:10px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.93rem}
+.map li a:hover{background:var(--soft)}
+.map li a .st{font-size:.85rem}
+@media (max-width:620px){.map ol{grid-template-columns:1fr}}
+
+/* topic section */
+.topic{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.topic>header{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:22px}
+.topic>header .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topic.t3>header h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--star);margin-right:10px;vertical-align:middle}
+.lead{font-size:1.05rem}
+.def{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+.def b:first-child{color:var(--accent)}
+
+/* callouts */
+.hook,.exam,.pdf,.gap{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.hook{background:var(--hook-soft);border:1px solid color-mix(in srgb,var(--hook) 35%,transparent)}
+.hook>.lbl{color:var(--hook)}
+.exam{background:var(--exam-soft);border:1px solid color-mix(in srgb,var(--exam) 35%,transparent)}
+.exam>.lbl{color:var(--exam)}
+.pdf{background:var(--soft);border:1px dashed var(--line);font-size:.9rem}
+.gap{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);font-size:.9rem}
+.gap>.lbl{color:var(--warn)}
+.lbl{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.exam ol{gap:2px}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--f-display);font-weight:600;font-size:.88rem;background:var(--soft)}
+tbody th{font-weight:700;background:color-mix(in srgb,var(--soft) 50%,transparent);white-space:nowrap}
+tr:last-child td,tr:last-child th{border-bottom:0}
+
+/* figures */
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;max-width:100%;color:var(--ink)}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.86rem;color:var(--muted)}
+svg text{font-family:var(--f-body);fill:currentColor}
+svg .acc{stroke:var(--accent);fill:none}
+svg .accf{fill:var(--accent)}
+svg .tacc{fill:var(--accent)}
+svg .box{fill:var(--paper);stroke:currentColor;stroke-width:1.4}
+svg .boxs{fill:var(--soft);stroke:currentColor;stroke-width:1.4}
+svg .ln{stroke:currentColor;stroke-width:1.4;fill:none}
+svg .dash{stroke-dasharray:5 4}
+svg .muted{fill:var(--muted)}
+svg .star{fill:var(--star)}
+svg .sstar{stroke:var(--star);fill:none;stroke-width:1.6}
+svg .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cols>*{min-width:0}
+@media (max-width:620px){.cols{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+
+/* recap + self check */
+.recap{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.recap ol{gap:6px}
+.quiz{display:flex;flex-direction:column;gap:8px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";font-family:var(--f-mono);color:var(--accent);width:1ch}
+details[open]>summary::before{content:"−"}
+details>.ans{padding:0 14px 12px 38px;display:flex;flex-direction:column;gap:6px}
+
+/* past questions */
+.pq{display:flex;flex-direction:column;gap:16px}
+.pq h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pq h3 small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.85rem}
+.pqlist{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.pqi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.pqi.rep{border-color:color-mix(in srgb,var(--star) 55%,var(--line))}
+.pqi .q{display:flex;gap:10px;align-items:baseline}
+.pqi .q .st{min-width:3.2em}
+.pqi .yrs{display:flex;flex-wrap:wrap;gap:5px;padding-left:calc(3.2em + 10px)}
+.yr{font-family:var(--f-mono);font-size:.7rem;padding:1px 7px;border-radius:4px;background:var(--soft);color:var(--ink)}
+.yr.old{color:var(--muted);background:transparent;border:1px dashed var(--line)}
+.pqi details{border:0;background:transparent;margin-left:calc(3.2em + 10px)}
+.pqi details>summary{padding:2px 0;font-weight:400;font-size:.82rem;color:var(--muted)}
+.pqi details>.ans{padding:4px 0 2px 18px;font-size:.88rem}
+.pqi details li{color:var(--ink)}
+@media (max-width:520px){.pqi .yrs,.pqi details{padding-left:0;margin-left:0}}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:4px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Advanced Database · CSC475 · Unit 3 of 5</span></div>
+  <h1>Query Processing and Optimization</h1>
+  <p class="lead">What happens between typing a SQL query and getting rows back: parsing, translation into relational algebra and query trees, rewriting the tree with heuristics, and picking the cheapest execution plan using cost estimates.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 7 hrs</span>
+    <span class="chip hot">Heuristic optimization: a 10-mark question in both 2081 and 2082</span>
+    <span class="chip">Notes: ADBMS-Unit-3.pdf (8 pages)</span>
+  </div>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#qp"><span>1. Query processing: concept and steps</span><span class="st">★★★</span></a></li>
+    <li><a href="#qpqo"><span>2. Query processing vs query optimization</span><span class="st">★★</span></a></li>
+    <li><a href="#sql-ra"><span>3. Why convert SQL into relational algebra</span><span class="st">★</span></a></li>
+    <li><a href="#tree"><span>4. Query trees and why we need them</span><span class="st">★★</span></a></li>
+    <li><a href="#why"><span>5. Why query optimization is needed</span><span class="st">★★★</span></a></li>
+    <li><a href="#heur"><span>6. Heuristic optimization: rules + full worked example</span><span class="st">★★★</span></a></li>
+    <li><a href="#strat"><span>7. Optimization strategies: cost-based, heuristic, semantic</span><span class="st">★★★</span></a></li>
+    <li><a href="#cost"><span>8. Cost-based optimization and query cost</span><span class="st">★★</span></a></li>
+    <li><a href="#hvc"><span>9. Heuristic vs cost-based</span><span class="st">★★</span></a></li>
+    <li><a href="#plans"><span>10. Choice of query execution plans</span><span class="st">★★</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic t3" id="qp">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>Query processing: concept and steps</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 3×: 2079 B (5 marks, with vs optimization) · 2080 B ("steps in query processing", 5) · 2076 (old)</span></div>
+  </header>
+  <div class="def"><b>Query processing</b> is the whole set of activities that turn a <b>high-level query</b> (SQL, which says <i>what</i> data is wanted) into <b>low-level operations</b> the DBMS can execute (which say <i>how</i> to get it), then run them and return the result.</div>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 300" role="img" aria-label="Query processing pipeline: SQL query goes to scanner, parser and validator, producing a query tree in relational algebra; the query optimizer uses catalog statistics to produce an execution plan; the code generator produces code; the runtime database processor executes it and returns the result.">
+      <defs><marker id="u3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <text x="110" y="22" font-weight="700">SQL query (high level)</text>
+        <rect class="box" x="20" y="36" width="180" height="44" rx="6"/><text x="110" y="55" font-weight="700">1 · Scan · Parse · Validate</text><text x="110" y="71" class="muted" font-size="11">syntax + names/types checked</text>
+        <rect class="boxs" x="20" y="104" width="180" height="34" rx="6"/><text x="110" y="125">query tree / RA expression</text>
+        <rect class="hl" x="20" y="162" width="180" height="44" rx="6"/><text x="110" y="181" font-weight="700">2 · Query optimizer</text><text x="110" y="197" font-size="11">rewrite + choose cheapest plan</text>
+        <rect class="boxs" x="20" y="230" width="180" height="34" rx="6"/><text x="110" y="251">execution plan</text>
+
+        <rect class="box" x="270" y="230" width="170" height="34" rx="6"/><text x="355" y="251" font-weight="700">3 · Code generator</text>
+        <rect class="box" x="270" y="162" width="170" height="44" rx="6"/><text x="355" y="181" font-weight="700">4 · Runtime DB processor</text><text x="355" y="197" font-size="11" class="muted">executes the code</text>
+        <rect class="boxs" x="270" y="104" width="170" height="34" rx="6"/><text x="355" y="125">result of query</text>
+
+        <rect class="box dash" x="480" y="162" width="150" height="44" rx="6"/><text x="555" y="181">System catalog</text><text x="555" y="197" font-size="11" class="muted">schema + statistics</text>
+        <rect class="box dash" x="480" y="36" width="150" height="44" rx="6"/><text x="555" y="62">Stored database</text>
+      </g>
+      <line class="ln" x1="110" y1="26" x2="110" y2="34" marker-end="url(#u3a)"/>
+      <line class="ln" x1="110" y1="80" x2="110" y2="102" marker-end="url(#u3a)"/>
+      <line class="ln" x1="110" y1="138" x2="110" y2="160" marker-end="url(#u3a)"/>
+      <line class="ln" x1="110" y1="206" x2="110" y2="228" marker-end="url(#u3a)"/>
+      <line class="ln" x1="200" y1="247" x2="268" y2="247" marker-end="url(#u3a)"/>
+      <line class="ln" x1="355" y1="230" x2="355" y2="208" marker-end="url(#u3a)"/>
+      <line class="ln" x1="355" y1="162" x2="355" y2="140" marker-end="url(#u3a)"/>
+      <line class="ln dash" x1="480" y1="184" x2="202" y2="184" marker-end="url(#u3a)"/>
+      <line class="ln dash" x1="480" y1="70" x2="420" y2="160" marker-end="url(#u3a)"/>
+    </svg></div>
+    <figcaption>The optimizer is the heart of the pipeline: it reads statistics from the catalog to choose the plan. Everything left of the code generator happens before any data is touched.</figcaption>
+  </figure>
+  <h3>Steps explained</h3>
+  <ol>
+    <li><b>Parsing and validation:</b> the <i>scanner</i> breaks the query into tokens (keywords, names, constants); the <i>parser</i> checks the syntax against the grammar; the <i>validator</i> (semantic analysis) checks that tables and columns exist and types match, using the catalog.</li>
+    <li><b>Translation:</b> the valid query is converted into an internal form, a <b>relational algebra expression</b> drawn as a <b>query tree</b> (or query graph).</li>
+    <li><b>Query optimization:</b> the optimizer rewrites the tree into equivalent but cheaper forms (heuristics) and estimates the cost of alternative plans (indexes, join algorithms, join order) using statistics.</li>
+    <li><b>Plan generation:</b> the chosen <b>execution plan</b> says the exact sequence of operations and the algorithm for each (e.g. "index scan on Student, then hash join with Marks").</li>
+    <li><b>Code generation and execution:</b> the plan is turned into executable code, which the <b>runtime database processor</b> runs (disk I/O, memory, CPU), either compiled for later reuse or interpreted immediately.</li>
+    <li><b>Result retrieval:</b> the result set is returned to the user or application.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Please Translate, Optimize, Plan, Execute, Return"</b> → <b>P</b>arse · <b>T</b>ranslate · <b>O</b>ptimize · <b>P</b>lan · <b>E</b>xecute · <b>R</b>esult ("PTOPER": a proper query).</p></div>
+  <div class="exam"><span class="lbl">Exam outline (5 marks: "explain steps in query processing")</span>
+    <ol><li>Two-line definition (high-level → low-level, what → how).</li><li>Draw the pipeline diagram above.</li><li>One or two lines for each of the six steps.</li></ol>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="qpqo">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Query processing vs query optimization</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 2×: 2079 B · 2076 (old)</span></div>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Query processing</th><th>Query optimization</th></tr></thead>
+    <tbody>
+      <tr><th>What</th><td>The <b>entire</b> process of executing a query, from SQL text to result</td><td><b>One step</b> inside query processing</td></tr>
+      <tr><th>Goal</th><td>Get the <b>correct</b> result</td><td>Get it in the <b>cheapest/fastest</b> way</td></tr>
+      <tr><th>Includes</th><td>Parsing, validation, translation, optimization, code generation, execution</td><td>Rewriting the query tree, choosing algorithms, access paths and join order</td></tr>
+      <tr><th>Output</th><td>The query result</td><td>An efficient execution plan</td></tr>
+      <tr><th>Without it?</th><td>No answer at all</td><td>A correct answer that may be very slow</td></tr>
+      <tr><th>Done by</th><td>Parser, translator, optimizer, code generator, runtime processor together</td><td>The query optimizer</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Processing = <b>the whole journey</b>. Optimization = <b>choosing the best route</b> before you set off.</p></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="sql-ra">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Why SQL queries are converted into relational algebra</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Asked: 2082 A (2 marks)</span></div>
+  </header>
+  <p>SQL is <b>declarative</b>: it says what result is wanted, not how to compute it. The DBMS needs a <b>procedural</b> form, an ordered set of operations it can execute and rearrange. Relational algebra (RA) provides that.</p>
+  <ol>
+    <li><b>Order of operations:</b> an RA expression states the exact sequence (σ, π, ⋈ …) to execute. SQL does not.</li>
+    <li><b>Optimization is possible:</b> RA has formal <b>equivalence rules</b> (cascade of σ, commutativity of ⋈ …). The optimizer uses them to transform the query into cheaper equivalent forms. This cannot be done on SQL text.</li>
+    <li><b>Tree representation:</b> an RA expression maps directly onto a <b>query tree</b>, which the optimizer manipulates and the executor runs bottom-up.</li>
+    <li><b>Each operator has algorithms:</b> every RA operator (select, join, project) has known implementation algorithms with known costs, so plans can be costed.</li>
+    <li><b>Query blocks:</b> SQL is first broken into <b>query blocks</b> (one SELECT-FROM-WHERE each, nested queries separately). Each block becomes one RA expression that is optimized on its own.</li>
+  </ol>
+  <p><b>Example:</b> <code>SELECT Lname FROM EMPLOYEE WHERE Salary &gt; (SELECT MAX(Salary) FROM EMPLOYEE WHERE Dno = 5);</code> becomes two blocks: the inner one is <code>ℱ<sub>MAX Salary</sub>(σ<sub>Dno=5</sub>(EMPLOYEE))</code> = c, and the outer one is <code>π<sub>Lname</sub>(σ<sub>Salary &gt; c</sub>(EMPLOYEE))</code>.</p>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="tree">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Query trees and why we need them</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 2×: 2081 B (5 marks) · Model Set B</span></div>
+  </header>
+  <div class="def">A <b>query tree</b> is a tree representation of a relational algebra expression. <b>Leaf nodes</b> are the input relations (base tables); <b>internal nodes</b> are RA operations; the <b>root</b> is the final operation, which produces the result. Execution goes <b>bottom-up</b>: a node runs when its children's results are available.</div>
+  <p><b>Reading a query into a tree:</b> FROM gives the leaves (joined by ×), WHERE gives a σ above them, SELECT gives the π at the root. Example:</p>
+  <pre><code>SELECT ENAME
+FROM   EMPLOYEE, WORKSON, PROJECT
+WHERE  PNAME = 'Database' AND PNUM = PNO AND ENO = ENUM AND BDATE &gt; '1965';</code></pre>
+  <p>EMPLOYEE(ENO, ENAME, BDATE) · WORKSON(ENUM, PNO) · PROJECT(PNUM, PNAME). Its first, unoptimized tree is tree (a) in Topic 6.</p>
+  <h3>Why we need query trees</h3>
+  <ol>
+    <li><b>Visualization:</b> the steps of the query and their order are easy to see and analyze.</li>
+    <li><b>Optimization:</b> the optimizer works by <b>transforming the tree</b> (moving σ down, reordering joins). Each transformation gives another equivalent tree, and alternatives can be compared.</li>
+    <li><b>Execution order and data flow:</b> the tree defines which operation runs first and how intermediate results flow upward to the root.</li>
+    <li><b>Basis for execution plans:</b> annotating each node with an algorithm (index scan, hash join) turns the tree into an execution plan.</li>
+    <li><b>Plan caching and reuse:</b> a tree/plan can be stored and reused for the same query with different parameter values, avoiding recomputation.</li>
+  </ol>
+</section>
+
+<!-- 5 -->
+<section class="topic t3" id="why">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>Why query optimization is needed</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 6×: 2079 B · 2080 B · 2081 A · Model Set A · 2077, 2072 (old)</span></div>
+  </header>
+  <div class="def"><b>Query optimization</b> is choosing, among the many equivalent ways to execute a query, the one with the <b>lowest cost</b> in disk I/O, CPU, memory and network. The word is a slight exaggeration: the optimizer finds a <i>reasonably efficient</i> plan, not always the perfect one.</div>
+  <p><b>The core reason:</b> one SQL query can be executed in many ways, and their costs can differ by <b>orders of magnitude</b>. Joining three tables of 10,000 rows with a Cartesian product first creates 10<sup>12</sup> row combinations. Filtering first might leave only a few hundred. The user can't be expected to know which is faster, so the DBMS must decide.</p>
+  <ol>
+    <li><b>Faster response time:</b> queries finish sooner, so users and applications get answers quickly.</li>
+    <li><b>Lower resource use:</b> less disk I/O (the dominant cost), CPU, memory and network traffic.</li>
+    <li><b>Higher throughput / scalability:</b> with cheaper queries, more users and bigger data can be served with the same hardware.</li>
+    <li><b>Lower cost:</b> less hardware and energy for the same workload, which matters in cloud systems that bill by usage.</li>
+    <li><b>Handles complex queries:</b> many joins, subqueries and aggregates become feasible through join ordering, index selection and query rewriting.</li>
+    <li><b>Data independence:</b> users write declarative SQL; the optimizer adapts the plan when indexes or data sizes change, so queries don't need rewriting.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Same destination, many roads, and one road is a thousand times shorter. <b>"Fast, Frugal, Fits more, Flexible"</b>.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="topic t3" id="heur">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Heuristic query optimization: rules + full worked example</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 4×: 2082 A (8 marks) · 2081 A (7 marks) · 2080 B (3) · 2075 (old)</span></div>
+  </header>
+  <div class="def"><b>Heuristic optimization</b> improves a query by applying <b>rules of thumb</b> to its query tree, using <b>equivalence transformation rules</b>, so the tree becomes one that usually runs faster. It does <b>not</b> calculate costs and is not guaranteed to find the best plan, but it is fast and nearly always helps. Its main idea: <b>make intermediate results small as early as possible.</b></div>
+  <h3>Main heuristics</h3>
+  <ol>
+    <li><b>Perform SELECT (σ) as early as possible:</b> push selections down the tree. Fewer rows go into joins.</li>
+    <li><b>Perform PROJECT (π) as early as possible:</b> drop unneeded columns early. Smaller rows mean fewer blocks.</li>
+    <li><b>Apply the most restrictive selections and joins first:</b> those producing the fewest rows go lowest in the tree.</li>
+    <li><b>Replace × followed by σ with a JOIN:</b> a Cartesian product plus a join condition is just a join, which is far cheaper.</li>
+  </ol>
+  <h3>Equivalence (transformation) rules used</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Rule</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td><b>Cascade of σ</b>: σ<sub>c1 ∧ c2 ∧ … ∧ cn</sub>(R) ≡ σ<sub>c1</sub>(σ<sub>c2</sub>(…σ<sub>cn</sub>(R)))</td><td>A big AND-condition can be split into separate σs, so each can be moved independently</td></tr>
+      <tr><th>2</th><td><b>Commutativity of σ</b>: σ<sub>c1</sub>(σ<sub>c2</sub>(R)) ≡ σ<sub>c2</sub>(σ<sub>c1</sub>(R))</td><td>Order of selections doesn't matter</td></tr>
+      <tr><th>3</th><td><b>Cascade of π</b>: π<sub>L1</sub>(π<sub>L2</sub>(…(R))) ≡ π<sub>L1</sub>(R)</td><td>Only the outermost projection matters</td></tr>
+      <tr><th>4</th><td><b>Commuting σ with π</b>: π<sub>L</sub>(σ<sub>c</sub>(R)) ≡ σ<sub>c</sub>(π<sub>L</sub>(R))</td><td>Valid if c uses only attributes in L</td></tr>
+      <tr><th>5</th><td><b>Commutativity of ⋈ and ×</b>: R ⋈ S ≡ S ⋈ R, R × S ≡ S × R</td><td>Join order can be swapped</td></tr>
+      <tr><th>6</th><td><b>Commuting σ with ⋈/×</b>: σ<sub>c</sub>(R ⋈ S) ≡ σ<sub>c</sub>(R) ⋈ S</td><td>If c involves only R's attributes, push it down to R. <b>This is the key rule.</b></td></tr>
+      <tr><th>7</th><td><b>Commuting π with ⋈</b>: π<sub>L</sub>(R ⋈<sub>c</sub> S) ≡ π<sub>L</sub>(π<sub>L1</sub>(R) ⋈<sub>c</sub> π<sub>L2</sub>(S))</td><td>Push projections down, keeping join attributes</td></tr>
+      <tr><th>8</th><td><b>Commutativity of set operations</b>: R ∪ S ≡ S ∪ R, R ∩ S ≡ S ∩ R, but <b>R − S ≢ S − R</b></td><td>Difference is not commutative</td></tr>
+      <tr><th>9</th><td><b>Associativity</b> of ⋈, ×, ∪, ∩: (R ⋈ S) ⋈ T ≡ R ⋈ (S ⋈ T)</td><td>Allows join reordering</td></tr>
+      <tr><th>10</th><td><b>Converting σ + × into ⋈</b>: σ<sub>c</sub>(R × S) ≡ R ⋈<sub>c</sub> S</td><td>Removes Cartesian products</td></tr>
+    </tbody>
+  </table></div>
+  <h3>The heuristic algorithm, step by step</h3>
+  <ol>
+    <li><b>Break up</b> each σ with an AND-condition into a cascade of σs (rule 1).</li>
+    <li><b>Push each σ down</b> the tree as far as its attributes allow (rules 2, 4, 6).</li>
+    <li><b>Rearrange leaves</b> so the most restrictive σ/join runs first (rules 5, 9), and avoid Cartesian products.</li>
+    <li><b>Combine</b> each × with the σ above it that holds a join condition into a ⋈ (rule 10).</li>
+    <li><b>Push π down</b>, creating new projections that keep only the attributes needed higher up (rules 3, 4, 7).</li>
+    <li>Identify subtrees that can be executed by a single algorithm (pipelining).</li>
+  </ol>
+  <h3>Full worked example</h3>
+  <p>Query from Topic 4: <i>"Names of employees born after 1965 who work on the project named 'Database'."</i></p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 300" role="img" aria-label="Tree a: projection over one big selection over two Cartesian products of EMPLOYEE, WORKSON, PROJECT. Tree b: selections split and pushed down; BDATE selection sits on EMPLOYEE, PNAME selection on PROJECT.">
+<text x="160" y="18" text-anchor="middle" font-size="12.5" font-weight="700">(a) initial tree</text>
+<line class="ln" x1="160" y1="56" x2="160" y2="79"/>
+<line class="ln" x1="160" y1="129" x2="160" y2="154"/>
+<line class="ln" x1="160" y1="176" x2="95" y2="204"/>
+<line class="ln" x1="160" y1="176" x2="240" y2="204"/>
+<line class="ln" x1="95" y1="226" x2="50" y2="259"/>
+<line class="ln" x1="95" y1="226" x2="150" y2="259"/>
+<rect class="boxs" x="129" y="34" width="62" height="22" rx="11"/><text x="160" y="49" text-anchor="middle" font-size="11.5">π ENAME</text>
+<rect class="boxs" x="53" y="79" width="214" height="22" rx="11"/><text x="160" y="94" text-anchor="middle" font-size="11.5">σ PNAME=&#x27;Database&#x27; ∧ PNUM=PNO</text>
+<rect class="boxs" x="67" y="107" width="186" height="22" rx="11"/><text x="160" y="122" text-anchor="middle" font-size="11.5">∧ ENO=ENUM ∧ BDATE&gt;&#x27;1965&#x27;</text>
+<rect class="boxs" x="137" y="154" width="46" height="22" rx="11"/><text x="160" y="169" text-anchor="middle" font-size="11.5">×</text>
+<rect class="boxs" x="72" y="204" width="46" height="22" rx="11"/><text x="95" y="219" text-anchor="middle" font-size="11.5">×</text>
+<rect class="box" x="209" y="204" width="62" height="22" rx="2"/><text x="240" y="219" text-anchor="middle" font-size="11.5" font-weight="700">PROJECT</text>
+<rect class="box" x="15" y="259" width="69" height="22" rx="2"/><text x="50" y="274" text-anchor="middle" font-size="11.5" font-weight="700">EMPLOYEE</text>
+<rect class="box" x="119" y="259" width="62" height="22" rx="2"/><text x="150" y="274" text-anchor="middle" font-size="11.5" font-weight="700">WORKSON</text>
+<text x="500" y="18" text-anchor="middle" font-size="12.5" font-weight="700">(b) σ split and pushed down</text>
+<line class="ln" x1="500" y1="56" x2="500" y2="74"/>
+<line class="ln" x1="500" y1="96" x2="500" y2="114"/>
+<line class="ln" x1="500" y1="136" x2="425" y2="154"/>
+<line class="ln" x1="500" y1="136" x2="580" y2="154"/>
+<line class="ln" x1="425" y1="176" x2="425" y2="194"/>
+<line class="ln" x1="580" y1="176" x2="580" y2="194"/>
+<line class="ln" x1="425" y1="216" x2="390" y2="234"/>
+<line class="ln" x1="425" y1="216" x2="490" y2="234"/>
+<line class="ln" x1="390" y1="256" x2="390" y2="274"/>
+<rect class="boxs" x="469" y="34" width="62" height="22" rx="11"/><text x="500" y="49" text-anchor="middle" font-size="11.5">π ENAME</text>
+<rect class="boxs" x="458" y="74" width="83" height="22" rx="11"/><text x="500" y="89" text-anchor="middle" font-size="11.5">σ PNUM=PNO</text>
+<rect class="boxs" x="477" y="114" width="46" height="22" rx="11"/><text x="500" y="129" text-anchor="middle" font-size="11.5">×</text>
+<rect class="boxs" x="384" y="154" width="83" height="22" rx="11"/><text x="425" y="169" text-anchor="middle" font-size="11.5">σ ENO=ENUM</text>
+<rect class="hl" x="511" y="154" width="138" height="22" rx="11"/><text x="580" y="169" text-anchor="middle" font-size="11.5">σ PNAME=&#x27;Database&#x27;</text>
+<rect class="boxs" x="402" y="194" width="46" height="22" rx="11"/><text x="425" y="209" text-anchor="middle" font-size="11.5">×</text>
+<rect class="box" x="549" y="194" width="62" height="22" rx="2"/><text x="580" y="209" text-anchor="middle" font-size="11.5" font-weight="700">PROJECT</text>
+<rect class="hl" x="335" y="234" width="111" height="22" rx="11"/><text x="390" y="249" text-anchor="middle" font-size="11.5">σ BDATE&gt;&#x27;1965&#x27;</text>
+<rect class="box" x="459" y="234" width="62" height="22" rx="2"/><text x="490" y="249" text-anchor="middle" font-size="11.5" font-weight="700">WORKSON</text>
+<rect class="box" x="355" y="274" width="69" height="22" rx="2"/><text x="390" y="289" text-anchor="middle" font-size="11.5" font-weight="700">EMPLOYEE</text>
+</svg></div>
+    <figcaption><b>(a) Initial tree</b>: straight from SQL, two Cartesian products, then one big σ, then π. If each table has 1,000 rows, the × creates 10<sup>9</sup> combinations before any filtering. <b>(b) After steps 1–2</b>: the AND-condition is split, and each σ is pushed down to the relation it belongs to (BDATE to EMPLOYEE, PNAME to PROJECT); join conditions sit just above the × they belong to.</figcaption>
+  </figure>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 300" role="img" aria-label="Tree c: PROJECT filtered by PNAME is joined with WORKSON first, then joined with filtered EMPLOYEE. Tree d: same as c with projections pushed down to keep only needed columns.">
+<text x="160" y="18" text-anchor="middle" font-size="12.5" font-weight="700">(c) restrictive first, × → ⋈</text>
+<line class="ln" x1="190" y1="56" x2="190" y2="79"/>
+<line class="ln" x1="190" y1="101" x2="120" y2="129"/>
+<line class="ln" x1="190" y1="101" x2="270" y2="129"/>
+<line class="ln" x1="120" y1="151" x2="72" y2="179"/>
+<line class="ln" x1="120" y1="151" x2="190" y2="179"/>
+<line class="ln" x1="270" y1="151" x2="270" y2="179"/>
+<line class="ln" x1="72" y1="201" x2="72" y2="229"/>
+<rect class="boxs" x="159" y="34" width="62" height="22" rx="11"/><text x="190" y="49" text-anchor="middle" font-size="11.5">π ENAME</text>
+<rect class="hl" x="148" y="79" width="83" height="22" rx="11"/><text x="190" y="94" text-anchor="middle" font-size="11.5">⋈ ENO=ENUM</text>
+<rect class="hl" x="78" y="129" width="83" height="22" rx="11"/><text x="120" y="144" text-anchor="middle" font-size="11.5">⋈ PNUM=PNO</text>
+<rect class="boxs" x="215" y="129" width="111" height="22" rx="11"/><text x="270" y="144" text-anchor="middle" font-size="11.5">σ BDATE&gt;&#x27;1965&#x27;</text>
+<rect class="boxs" x="3" y="179" width="138" height="22" rx="11"/><text x="72" y="194" text-anchor="middle" font-size="11.5">σ PNAME=&#x27;Database&#x27;</text>
+<rect class="box" x="159" y="179" width="62" height="22" rx="2"/><text x="190" y="194" text-anchor="middle" font-size="11.5" font-weight="700">WORKSON</text>
+<rect class="box" x="235" y="179" width="69" height="22" rx="2"/><text x="270" y="194" text-anchor="middle" font-size="11.5" font-weight="700">EMPLOYEE</text>
+<rect class="box" x="41" y="229" width="62" height="22" rx="2"/><text x="72" y="244" text-anchor="middle" font-size="11.5" font-weight="700">PROJECT</text>
+<text x="500" y="18" text-anchor="middle" font-size="12.5" font-weight="700">(d) π pushed down: final</text>
+<line class="ln" x1="540" y1="56" x2="540" y2="74"/>
+<line class="ln" x1="540" y1="96" x2="470" y2="114"/>
+<line class="ln" x1="540" y1="96" x2="620" y2="114"/>
+<line class="ln" x1="470" y1="136" x2="470" y2="154"/>
+<line class="ln" x1="620" y1="136" x2="620" y2="154"/>
+<line class="ln" x1="620" y1="176" x2="625" y2="194"/>
+<line class="ln" x1="470" y1="176" x2="412" y2="194"/>
+<line class="ln" x1="470" y1="176" x2="530" y2="194"/>
+<line class="ln" x1="412" y1="216" x2="412" y2="234"/>
+<line class="ln" x1="530" y1="216" x2="530" y2="234"/>
+<line class="ln" x1="412" y1="256" x2="412" y2="274"/>
+<rect class="boxs" x="509" y="34" width="62" height="22" rx="11"/><text x="540" y="49" text-anchor="middle" font-size="11.5">π ENAME</text>
+<rect class="boxs" x="498" y="74" width="83" height="22" rx="11"/><text x="540" y="89" text-anchor="middle" font-size="11.5">⋈ ENO=ENUM</text>
+<rect class="hl" x="442" y="114" width="55" height="22" rx="11"/><text x="470" y="129" text-anchor="middle" font-size="11.5">π ENUM</text>
+<rect class="hl" x="572" y="114" width="97" height="22" rx="11"/><text x="620" y="129" text-anchor="middle" font-size="11.5">π ENO, ENAME</text>
+<rect class="boxs" x="428" y="154" width="83" height="22" rx="11"/><text x="470" y="169" text-anchor="middle" font-size="11.5">⋈ PNUM=PNO</text>
+<rect class="boxs" x="565" y="154" width="111" height="22" rx="11"/><text x="620" y="169" text-anchor="middle" font-size="11.5">σ BDATE&gt;&#x27;1965&#x27;</text>
+<rect class="hl" x="384" y="194" width="55" height="22" rx="11"/><text x="412" y="209" text-anchor="middle" font-size="11.5">π PNUM</text>
+<rect class="hl" x="485" y="194" width="90" height="22" rx="11"/><text x="530" y="209" text-anchor="middle" font-size="11.5">π ENUM, PNO</text>
+<rect class="box" x="590" y="194" width="69" height="22" rx="2"/><text x="625" y="209" text-anchor="middle" font-size="11.5" font-weight="700">EMPLOYEE</text>
+<rect class="boxs" x="343" y="234" width="138" height="22" rx="11"/><text x="412" y="249" text-anchor="middle" font-size="11.5">σ PNAME=&#x27;Database&#x27;</text>
+<rect class="box" x="499" y="234" width="62" height="22" rx="2"/><text x="530" y="249" text-anchor="middle" font-size="11.5" font-weight="700">WORKSON</text>
+<rect class="box" x="381" y="274" width="62" height="22" rx="2"/><text x="412" y="289" text-anchor="middle" font-size="11.5" font-weight="700">PROJECT</text>
+</svg></div>
+    <figcaption><b>(c) After steps 3–4</b>: PROJECT with σ<sub>PNAME='Database'</sub> (probably 1 row) is the most restrictive, so it is joined with WORKSON first; each × + condition becomes a ⋈. <b>(d) After step 5</b>: projections are pushed down so only the needed columns travel up: PNUM from PROJECT, (ENUM, PNO) from WORKSON, (ENO, ENAME) from EMPLOYEE. This is the <b>final optimized tree</b>.</figcaption>
+  </figure>
+  <p><b>Smaller example from your notes</b> (good for a 3-mark answer): <code>SELECT stu_name, marks_obtained FROM Student, Marks WHERE stu_id = 10 AND sub_id = 20;</code></p>
+  <ul>
+    <li>Initial: π<sub>stu_name, marks_obtained</sub>(σ<sub>stu_id=10</sub>(σ<sub>sub_id=20</sub>(Student × Marks)))</li>
+    <li>Optimized: π<sub>stu_name, marks_obtained</sub>( π<sub>stu_id, stu_name</sub>(σ<sub>stu_id=10</sub>(Student)) ⋈<sub>Student.stu_id = Marks.stu_id</sub> π<sub>stu_id, marks_obtained</sub>(σ<sub>sub_id=20</sub>(Marks)) )</li>
+    <li>Both σs are pushed to their tables, × becomes ⋈, and projections drop unused columns before the join.</li>
+  </ul>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Split, Sink, Sort, Swap, Slim"</b> → <b>Split</b> the AND · <b>Sink</b> σ down · <b>Sort</b> by restrictiveness · <b>Swap</b> × for ⋈ · <b>Slim</b> with early π.</p></div>
+  <div class="exam"><span class="lbl">Exam outline (8–10 marks: "what is heuristic optimization? main heuristics with example")</span>
+    <ol>
+      <li>Definition + the "make intermediate results small early" idea. [1]</li>
+      <li>The 4 main heuristics as bullets. [1.5]</li>
+      <li>4–6 transformation rules with their formulas (cascade σ, commute σ, σ with ⋈, π with ⋈, commutativity/associativity of ⋈, R − S ≢ S − R). [2]</li>
+      <li>The worked example: SQL, then draw at least tree (a) and tree (d), with one line for each change. [4]</li>
+      <li>If they ask "why convert SQL to RA" (2082), add Topic 3's points 1–3. [2]</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="topic t3" id="strat">
+  <header>
+    <span class="eyebrow">Topic 7</span>
+    <h2>Query optimization strategies</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Marked V.Imp in notes · Model Set A · 2082 B · techniques asked with "why optimization"</span></div>
+  </header>
+  <div class="cols">
+    <div class="card"><h4>1 · Cost-based</h4><p>Generates many alternative plans, <b>estimates the cost</b> of each using catalog <b>statistics</b> (rows, blocks, distinct values, indexes), and picks the cheapest. Depends on input cardinality. Details in Topic 8.</p></div>
+    <div class="card"><h4>2 · Heuristic (rule-based)</h4><p>Transforms the query tree with <b>fixed rules</b>: select early, project early, most restrictive first, replace × with ⋈. No cost estimates. Details in Topic 6.</p></div>
+    <div class="card"><h4>3 · Semantic</h4><p>Uses <b>constraints in the schema</b> (unique keys, checks, business rules) to rewrite a query into a cheaper one, or to know its answer without running it.</p></div>
+  </div>
+  <p><b>Semantic example:</b></p>
+  <pre><code>SELECT e.lname, m.lname
+FROM   EMPLOYEE e, EMPLOYEE m
+WHERE  e.super_ssn = m.ssn AND e.salary &gt; m.salary;</code></pre>
+  <p>If the schema has a constraint "no employee may earn more than their supervisor", the optimizer knows the result is <b>empty</b> and need not execute the query at all. Similarly, a σ on an attribute with a UNIQUE constraint returns at most one row, so the scan can stop after the first match.</p>
+  <p class="muted">Real optimizers combine them: heuristics first to shrink the search space, then cost estimates to choose among the remaining plans.</p>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="cost">
+  <header>
+    <span class="eyebrow">Topic 8</span>
+    <h2>Cost-based optimization and measuring query cost</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 B ("what is cost-based optimization?", 2.5) · query cost: 2076 (old)</span></div>
+  </header>
+  <div class="def"><b>Cost-based optimization</b> estimates and compares the <b>cost</b> of different execution strategies for a query, and chooses the strategy with the <b>lowest estimated cost</b>. It considers indexes, constraints, sorting methods, join algorithms and join orders, all costed using database statistics.</div>
+  <h3>Components of query cost</h3>
+  <ol>
+    <li><b>Access cost to secondary storage:</b> reading/writing disk blocks. This is <b>the dominant cost</b>.</li>
+    <li><b>Storage cost:</b> storing intermediate files.</li>
+    <li><b>Computation (CPU) cost:</b> comparisons, sorting, merging, computing values.</li>
+    <li><b>Memory usage cost:</b> buffers needed.</li>
+    <li><b>Communication cost:</b> shipping data between sites (distributed databases).</li>
+  </ol>
+  <h3>Statistics kept in the catalog</h3>
+  <p>Number of rows (<i>r</i>), number of blocks (<i>b</i>), row size, blocking factor (rows per block), number of distinct values per attribute, selectivity of conditions, and index levels. Stale statistics produce bad plans.</p>
+  <h3>Measuring query cost</h3>
+  <p>CPU time is small compared with disk access, so cost is measured by <b>block transfers</b> and <b>disk seeks</b>:</p>
+  <div class="def"><b>Query cost = b × t<sub>T</sub> + S × t<sub>S</sub></b><br>b = number of block transfers, t<sub>T</sub> = time to transfer one block, S = number of seeks, t<sub>S</sub> = time for one seek.</div>
+  <p><b>Example:</b> with t<sub>T</sub> = 0.1 ms (4 KB block, 40 MB/s transfer rate) and t<sub>S</sub> = 4 ms, a plan reading 1,000 blocks with 10 seeks costs 1000 × 0.1 + 10 × 4 = <b>140 ms</b>. A plan reading 100 blocks with 100 random seeks costs 100 × 0.1 + 100 × 4 = <b>410 ms</b>. Fewer blocks is not automatically cheaper; seeks matter.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Cost-based = <b>a taxi meter</b>: estimate the fare of each route and take the cheapest. Heuristic = <b>"always take the highway"</b>.</p></div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="hvc">
+  <header>
+    <span class="eyebrow">Topic 9</span>
+    <h2>Heuristic vs cost-based optimization</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: Model Set A (compare)</span></div>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Heuristic</th><th>Cost-based</th></tr></thead>
+    <tbody>
+      <tr><th>Approach</th><td>Predefined rules / rules of thumb</td><td>Estimated cost from statistics</td></tr>
+      <tr><th>Decision based on</th><td>General knowledge and intuition</td><td>Cost formulas and statistical analysis</td></tr>
+      <tr><th>Complexity</th><td>Simple, easy to implement</td><td>Complex to implement and maintain</td></tr>
+      <tr><th>Needs statistics?</th><td>No</td><td>Yes, accurate and up to date</td></tr>
+      <tr><th>Adaptability</th><td>Same rules regardless of data</td><td>Adapts as data and statistics change</td></tr>
+      <tr><th>Overhead</th><td>Low (fast to optimize)</td><td>High (many plans costed)</td></tr>
+      <tr><th>Plans explored</th><td>Few; follows one transformation path</td><td>Many alternative plans and join orders</td></tr>
+      <tr><th>Best plan guaranteed?</th><td>No, usually good</td><td>Closer to optimal, if the estimates are right</td></tr>
+      <tr><th>Suited to</th><td>Simple queries; compiled once</td><td>Complex, multi-join queries</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="plans">
+  <header>
+    <span class="eyebrow">Topic 10</span>
+    <h2>Choice of query execution plans</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2079 B ("illustrate the choices of query execution plans", 3)</span></div>
+  </header>
+  <p>An <b>execution plan (evaluation plan)</b> = a query tree in which <b>every node is annotated with the algorithm and access path</b> to use. A DBMS can generate many plans for one query; the optimizer estimates each one's cost (disk I/O, CPU, memory) and <b>chooses the cheapest</b>. Its choices are made along these dimensions:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Choice</th><th>Options</th></tr></thead>
+    <tbody>
+      <tr><th>Access path for each table</th><td>Full table (file) scan · primary index · secondary index · hash lookup</td></tr>
+      <tr><th>Join algorithm</th><td>Nested-loop join · index nested-loop · sort-merge join · hash join</td></tr>
+      <tr><th>Join order</th><td>Which pair is joined first (n tables have up to n! orders); usually <b>left-deep trees</b> are considered</td></tr>
+      <tr><th>Passing results upward</th><td><b>Materialized</b> (store each intermediate result in a temporary table) or <b>pipelined</b> (pass rows directly to the next operator)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols">
+    <div class="card"><h4>Materialized evaluation</h4><p>Each operation's result is <b>written to a temporary relation</b>, which the next operation reads. Simple, but costs extra disk writes and reads.</p></div>
+    <div class="card"><h4>Pipelined evaluation</h4><p>Rows are <b>passed to the parent operator as they are produced</b>, with no temporary files. Faster and uses less storage; not possible for operators that need all their input first (sorting).</p></div>
+  </div>
+  <p><b>Factors influencing the choice:</b> table and index statistics, available indexes, join conditions, memory buffers, and system configuration. <b>Example:</b> for <code>σ<sub>Dno=5</sub>(EMPLOYEE) ⋈ DEPARTMENT</code>, plan 1 = full scan of EMPLOYEE + nested-loop join; plan 2 = index scan on Dno + index lookup on DEPARTMENT's key. If only 50 of 10,000 employees are in Dno 5, plan 2 reads far fewer blocks, so the optimizer chooses it.</p>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Query processing</b> = Parse/validate → Translate (RA, query tree) → Optimize → Plan → Execute → Result.</li>
+      <li><b>Optimization</b> is one step of processing: choose the cheapest equivalent plan.</li>
+      <li>SQL → RA because RA is procedural, has equivalence rules, maps to a tree, and its operators have costed algorithms.</li>
+      <li><b>Query tree</b>: leaves = tables, internal nodes = RA operations, root = result; executed bottom-up.</li>
+      <li>Optimize because plans differ by orders of magnitude: speed, resources, scalability, cost.</li>
+      <li><b>Heuristics</b>: Split, Sink σ, Sort by restrictiveness, Swap × for ⋈, Slim with early π.</li>
+      <li>Strategies: <b>cost-based</b> (statistics), <b>heuristic</b> (rules), <b>semantic</b> (schema constraints).</li>
+      <li>Cost ≈ disk access: <b>b·t<sub>T</sub> + S·t<sub>S</sub></b>.</li>
+      <li>Execution plan = annotated tree: access path, join algorithm, join order, materialized vs pipelined.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>What is the single most important heuristic?</summary><div class="ans"><p>Perform <b>selection (σ) as early as possible</b>, i.e. push it down the tree, so fewer rows reach the expensive joins.</p></div></details>
+    <details><summary>Is R − S equal to S − R?</summary><div class="ans"><p>No. Set difference is <b>not</b> commutative (∪ and ∩ are).</p></div></details>
+    <details><summary>Where are the base tables in a query tree?</summary><div class="ans"><p>At the <b>leaves</b>. The root is the final operation (usually π).</p></div></details>
+    <details><summary>What does a cost-based optimizer need that a heuristic one doesn't?</summary><div class="ans"><p>Accurate <b>statistics</b> from the catalog (row counts, blocks, distinct values, indexes).</p></div></details>
+    <details><summary>t<sub>T</sub> = 0.1 ms, t<sub>S</sub> = 4 ms, 200 blocks, 5 seeks: what is the cost?</summary><div class="ans"><p>200 × 0.1 + 5 × 4 = 20 + 20 = <b>40 ms</b>.</p></div></details>
+    <details><summary>Pipelined vs materialized: which writes temporary tables?</summary><div class="ans"><p><b>Materialized</b>. Pipelined passes rows straight to the next operator.</p></div></details>
+    <details><summary>Give an example of semantic optimization.</summary><div class="ans"><p>A constraint says no employee earns more than their supervisor, so a query asking for such employees returns empty without executing.</p></div></details>
+  </div>
+</section>
+
+
+<section class="topic pq" id="past-questions">
+  <header>
+    <span class="eyebrow">Past exam questions</span>
+    <h2>Questions asked from this unit</h2>
+    <p class="muted">9 questions from 5 new-course papers (2079–2082 + Model Set) and 4 on-syllabus questions from old-course papers. Repeated questions appear once; each ★ means it was asked one more time. Dashed year chips are old-course papers.</p>
+  </header>
+<h3>Long questions <small>asked in Group/Section A (10 marks) of a new-course paper</small></h3><ul class="pqlist"><li class="pqi rep"><div class="q"><span class="st" title="asked 4 times">★★★</span><span>Why do we need query optimization? (with choice of execution plans / techniques)</span></div><div class="yrs"><span class="yr">2079 B · 2+3</span><span class="yr">Model Set A</span><span class="yr old">2077 (old) · 4+2</span><span class="yr old">2072 (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2079 B</span> Why query optimization is necessary? Illustrate on the choices of query execution plans.</li><li><span class="mono">Model Set A</span> Why do we need query optimization in databases? Compare heuristic query optimization with cost-based query optimization.</li><li><span class="mono">2077 (old)</span> Discuss query optimization with suitable example. What is the importance of query optimization in database?</li><li><span class="mono">2072 (old)</span> What are query optimization techniques? Explain.</li></ul></div></details></li><li class="pqi rep"><div class="q"><span class="st" title="asked 4 times">★★★</span><span>What is heuristic query optimization? Explain the heuristics with an example.</span></div><div class="yrs"><span class="yr">2082 A · 2+8</span><span class="yr">2081 A · 3+7</span><span class="yr">2080 B · 2+3</span><span class="yr old">2075 (old) · 1+2+3</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2082 A</span> Discuss the reasons for converting SQL queries into relational algebra. What is meant by the term heuristic optimization? Discuss the main heuristics that are applied during query optimization with an example.</li><li><span class="mono">2081 A</span> Why do we need query optimization in databases? Explain heuristic query optimization with examples.</li><li><span class="mono">2080 B</span> Why query optimization is essential in databases? What is heuristic optimization?</li><li><span class="mono">2075 (old)</span> What is query processing? How is it different from query optimization? Discuss heuristic query optimization.</li></ul></div></details></li></ul>
+<h3>Short questions <small>asked in Group/Section B (5 marks) of a new-course paper</small></h3><ul class="pqlist"><li class="pqi rep"><div class="q"><span class="st" title="asked 2 times">★</span><span>What is query processing? How is it different from query optimization?</span></div><div class="yrs"><span class="yr">2079 B · 5</span><span class="yr old">2076 (old) · 1+2+3</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2079 B</span> What is query processing? Differentiate query processing with query optimization.</li><li><span class="mono">2076 (old)</span> What is query processing? How is it different from query optimization? Discuss cost estimation for relational algebra expressions.</li></ul></div></details></li><li class="pqi rep"><div class="q"><span class="st" title="asked 2 times">★</span><span>What is a query tree? What are its uses in query processing?</span></div><div class="yrs"><span class="yr">2081 B · 5</span><span class="yr">Model Set B</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2081 B</span> What are the uses of query trees in query processing? Explain.</li><li><span class="mono">Model Set B</span> What is query tree? Why do we need this tree in query processing?</li></ul></div></details></li><li class="pqi"><div class="q"><span class="st s0">once</span><span>Explain different steps in query processing</span></div><div class="yrs"><span class="yr">2080 B · 5</span></div></li></ul>
+<h3>Also related <small>main topic is in another unit, but part of it comes from here</small></h3><ul class="pqlist"><li class="pqi"><div class="q"><span class="st s0">once</span><span>State CAP theorem. What is meant by cost based query optimization?</span></div><div class="yrs"><span class="yr">2082 B · 2.5+2.5</span></div></li></ul>
+</section>
+
+<footer>
+  <span>Advanced Database · Unit 3: Query Processing and Optimization · BSc CSIT 8th semester (TU). Written in plain language from the class notes and the TU syllabus.</span>
+  <span>Stars on topics = importance (see legend at the top). Stars on past questions = one ★ per extra time it was asked.</span>
+</footer>
+</div>
