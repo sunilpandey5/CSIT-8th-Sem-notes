@@ -23,18 +23,18 @@ Build plan: [artificats/plans/PLAN.md](artificats/plans/PLAN.md) · [plan artifa
 | 4 | Distributed DB, NoSQL & Big Data | 12 | DDB benefits, transparency, fragmentation, architectures, NoSQL, CAP | [ADB Unit 4](https://claude.ai/artifact/9WhZQLiLr6USp1uU9tMT5M) | [ADB-Unit-4.md](advanced%20database/ADB-Unit-4.md) |
 | 5 | Advanced Database Models & Applications | 8 | Triggers, temporal, spatial, multimedia, deductive | [ADB Unit 5](https://claude.ai/artifact/4VWFSoEPWPS61HNbKvcQwo) | [ADB-Unit-5.md](advanced%20database/ADB-Unit-5.md) |
 
-## 2. Introduction to Cloud Computing (CSC481) ⏳ not started
+## 2. Introduction to Cloud Computing (CSC481) ✅
 
-**Hub:** (pending) · folder: `cloud computing/`
+**Hub:** https://claude.ai/artifact/Uj5ggXABXoyykS8ppJYvjT · folder: [`cloud computing/`](cloud%20computing/README.md)
 
 | Unit | Topic | Hours | ★★★ topics | Chapter notes | MD notes |
 |---|---|---|---|---|---|
-| 1 | Introduction | 6 | (pending) | (pending) | (pending) |
-| 2 | Cloud Computing Architecture | 6 | (pending) | (pending) | (pending) |
-| 3 | Virtualization | 10 | (pending) | (pending) | (pending) |
-| 4 | Programming Models | 12 | (pending) | (pending) | (pending) |
-| 5 | Cloud Security | 6 | (pending) | (pending) | (pending) |
-| 6 | Cloud Platforms & Applications | 12 | (pending) | (pending) | (pending) |
+| 1 | Introduction | 6 | Deployment models, evolution (+ grid computing) | [Cloud Unit 1](https://claude.ai/artifact/Tusxp1x5SLWhYU4g1Bjdmn) | [CC-Unit-1.md](cloud%20computing/CC-Unit-1.md) |
+| 2 | Cloud Computing Architecture | 6 | IaaS / PaaS / SaaS, SOA, PaaS services | [Cloud Unit 2](https://claude.ai/artifact/AiuohPrebBgxhHVErmCG98) | [CC-Unit-2.md](cloud%20computing/CC-Unit-2.md) |
+| 3 | Virtualization | 10 | Role of virtualization, implementation levels, benefits | [Cloud Unit 3](https://claude.ai/artifact/HbuBEsEtH3KXabB6FEJHt9) | [CC-Unit-3.md](cloud%20computing/CC-Unit-3.md) |
+| 4 | Programming Models | 12 | MapReduce, thread programming, thread vs task vs MapReduce | [Cloud Unit 4](https://claude.ai/artifact/WM1ggWcnzziyMVtDRzrf3k) | [CC-Unit-4.md](cloud%20computing/CC-Unit-4.md) |
+| 5 | Cloud Security | 6 | Security issues and risks, security architecture design | [Cloud Unit 5](https://claude.ai/artifact/49kXGzeZL8DinGxfsSZZoE) | [CC-Unit-5.md](cloud%20computing/CC-Unit-5.md) |
+| 6 | Cloud Platforms & Applications | 12 | Aneka, Azure, scientific and business apps | [Cloud Unit 6](https://claude.ai/artifact/WQ2MEbh9z4FUVgxEoidBhj) | [CC-Unit-6.md](cloud%20computing/CC-Unit-6.md) |
 
 ## 3. Geographical Information System (CSC482) ⏳ not started
 

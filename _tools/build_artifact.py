@@ -89,7 +89,8 @@ blocks = []
 labels = {
     'A': ('Long questions', 'asked in Group/Section A (10 marks) of a new-course paper'),
     'B': ('Short questions', 'asked in Group/Section B (5 marks) of a new-course paper'),
-    'old': ('Old-course only', 'asked only in the old 7th-sem ADBMS papers (2069–2077); topic still in your syllabus'),
+    'old': ('Old-course only', f"asked only in the old {getattr(cfg, 'OLD_CODE', '7th-sem ADBMS')} papers "
+                               f"({getattr(cfg, 'OLD_SPAN', '2069–2077')}); topic still in your syllabus"),
 }
 for key in ('A', 'B', 'old'):
     es = [e for e in entries['primary'] if section_of(e) == key]

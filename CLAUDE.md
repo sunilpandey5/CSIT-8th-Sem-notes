@@ -9,7 +9,7 @@ read it when working in that subject.
 | Subject | Folder | Status | Main sources |
 |---|---|---|---|
 | Advanced Database (CSC475) | `advanced database/` | ✅ notes + artifacts done | `ADB-Unit-N.md`, `importance.md`, `past-questions/` |
-| Introduction to Cloud Computing (CSC481) | `cloud computing/` | not built yet | (PDF notes only so far) |
+| Introduction to Cloud Computing (CSC481) | `cloud computing/` | ✅ notes + artifacts done | `CC-Unit-N.md`, `importance.md`, `past-questions/` |
 | Geographical Information System (CSC482) | `gis/` | not built yet | no notes PDF; will be written from the syllabus and past questions |
 
 Chapter-note artifact URLs for every unit are in `README.md` (root and per subject).

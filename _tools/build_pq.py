@@ -31,6 +31,11 @@ cfg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cfg)
 
 MARKER = '<!-- past-questions-auto-section -->'
+# Subject-specific wording (defaults = Advanced Database, the first subject built).
+OLD_DESC = getattr(cfg, 'OLD_DESC', '7th-semester ADBMS syllabus')
+OLD_CODE = getattr(cfg, 'OLD_CODE', 'CSc.401, 7th-semester ADBMS')
+NEW_CODE = getattr(cfg, 'NEW_CODE', 'CSC475')
+OLD_SPAN = getattr(cfg, 'OLD_SPAN', '2069–2077')
 NEW_ORDER = list(cfg.NEW_PAPERS)
 OLD_ORDER = sorted(cfg.OLD_PAPERS, reverse=True)
 
@@ -51,20 +56,25 @@ def short_group(g):
 questions = []   # flat list of dicts
 ham = json.loads((pq / '_hamrocsit.json').read_text(encoding='utf-8'))
 
+used = set()
 for key in NEW_ORDER:
     meta = cfg.NEW_PAPERS[key]
     paper = ham[key]
     marks = meta.get('marks') or []
     n = 0
     for gname, attempt, ids in paper['groups']:
-        for qid in ids:
+        for hid in ids:
             n += 1
+            # hamrocsit sometimes reuses one question id in two papers (Cloud: 36947 in 2079
+            # and 2080). The later occurrence gets the id '<id>@<paper>'.
+            qid = hid if hid not in used else f'{hid}@{key}'
+            used.add(qid)
             questions.append({
                 'qid': qid, 'paper': key, 'paper_title': meta['title'], 'course': 'new',
                 'group': gname, 'group_short': short_group(gname), 'attempt': attempt,
-                'num': str(n), 'text': clean(paper['data'][qid]['rawtitle']),
+                'num': str(n), 'text': clean(paper['data'][hid]['rawtitle']),
                 'marks': marks[n - 1] if n - 1 < len(marks) else None,
-                'link': paper['data'][qid].get('link', ''),
+                'link': paper['data'][hid].get('link', ''),
             })
 
 for year in OLD_ORDER:
@@ -76,7 +86,7 @@ for year in OLD_ORDER:
         if is_header:
             header = text
         questions.append({
-            'qid': qid, 'paper': f'old-{year}', 'paper_title': f'{year} (old)', 'course': 'old',
+            'qid': qid, 'paper': f'old-{year}', 'paper_title': f"{meta.get('title', year)} (old)", 'course': 'old',
             'group': '', 'group_short': '', 'attempt': meta['attempt'],
             'num': num, 'text': text, 'marks': marks, 'link': '',
             'header_only': is_header,
@@ -155,8 +165,8 @@ def write_new(key):
 
 def write_old(year):
     meta = cfg.OLD_PAPERS[year]
-    out = [f'# {cfg.SUBJECT} - {year} Question Bank (OLD COURSE)\n', cfg.OLD_HEADER + '\n',
-           '**Course:** OLD (7th-semester ADBMS syllabus; only some topics are still in the current course)  ',
+    out = [f"# {cfg.SUBJECT} - {meta.get('title', year)} Question Bank (OLD COURSE)\n", cfg.OLD_HEADER + '\n',
+           f'**Course:** OLD ({OLD_DESC}; only some topics are still in the current course)  ',
            f"**Source:** {cfg.SAMRIDDHI.format(file=meta['file'])}\n", '---\n',
            f"**{meta['attempt']}**\n"]
     for q in [q for q in questions if q['paper'] == f'old-{year}']:
@@ -179,8 +189,8 @@ for y in OLD_ORDER:
 # out-of-syllabus list
 oos = [q for q in real if q['units'] == [0]]
 lines = [f'# {cfg.SUBJECT} - Old-course questions outside the current syllabus\n',
-         'These come from old-course (CSc.401, 7th-semester ADBMS) papers. Their topics are not in the',
-         'current CSC475 syllabus, so they are **not** used in the notes or the star ratings.\n']
+         f'These come from old-course ({OLD_CODE}) papers. Their topics are not in the',
+         f'current {NEW_CODE} syllabus, so they are **not** used in the notes or the star ratings.\n']
 for q in oos:
     lines.append(f"- **[{label(q)}]** {full_text(q)}")
 lines.append('\n## Files on the source sites that were not used\n')
@@ -249,7 +259,7 @@ for u in cfg.UNIT_NAMES:
     prim, cross = entries_for_unit(u)
     unit_dump[u] = {'primary': prim, 'cross': cross}
     sec = [MARKER, '', '---', '', '## Past Exam Questions', '',
-           f'_Every past question (new course 2079–2082 + Model Set, and on-syllabus old-course 2069–2077) '
+           f'_Every past question (new course 2079–2082 + Model Set, and on-syllabus old-course {OLD_SPAN}) '
            f'that maps to Unit {u}: {cfg.UNIT_NAMES[u]}._  ',
            '_Repeated questions are listed once. Each ★ = one extra time it was asked. '
            '"(old)" = old-course paper. Exact wordings are listed under each one._', '']

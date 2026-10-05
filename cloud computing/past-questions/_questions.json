@@ -1,0 +1,5389 @@
+{
+ "questions": [
+  {
+   "qid": "36939",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "1",
+   "text": "Define cloud computing. Discuss various cloud deployment models.",
+   "marks": "2+8",
+   "link": "https://hamrocsit.com/question/36939/",
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "deployment"
+  },
+  {
+   "qid": "36940",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "2",
+   "text": "What is parallel efficiency of map-reduce means? Compare between thread, task and map-reduce.",
+   "marks": "4+6",
+   "link": "https://hamrocsit.com/question/36940/",
+   "units": [
+    4
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "36944",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "3",
+   "text": "What is virtualization? Why is virtualization perefect of cloud computing? Discuss different types of virtualization.",
+   "marks": "2+2+6",
+   "link": "https://hamrocsit.com/question/36944/",
+   "units": [
+    3
+   ],
+   "cluster": "virt-types"
+  },
+  {
+   "qid": "36945",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "4",
+   "text": "What is cloud adoption? What factor lead organization to adopt cloud?",
+   "marks": "2+3",
+   "link": "https://hamrocsit.com/question/36945/",
+   "units": [
+    1
+   ],
+   "cluster": "adoption"
+  },
+  {
+   "qid": "36946",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "5",
+   "text": "Describe the services provided under Platform-as-a-service?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/36946/",
+   "units": [
+    2
+   ],
+   "cluster": "paas"
+  },
+  {
+   "qid": "36947",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "6",
+   "text": "What is load balancing? How is load balancing done?",
+   "marks": "2+3",
+   "link": "https://hamrocsit.com/question/36947/",
+   "units": [
+    3
+   ],
+   "cluster": "load-balancing"
+  },
+  {
+   "qid": "36949",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "7",
+   "text": "Discuss the features provided under Security-as-a-service in the cloud?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/36949/",
+   "units": [
+    5
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "37019",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "8",
+   "text": "Describe the guidelines and principles to be followed while designing cloud security architecture ?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37019/",
+   "units": [
+    5
+   ],
+   "cluster": "sec-arch"
+  },
+  {
+   "qid": "36950",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "9",
+   "text": "What is bucket in Amazon Web Service (AWS). How bucket is created?",
+   "marks": "3+2",
+   "link": "https://hamrocsit.com/question/36950/",
+   "units": [
+    6
+   ],
+   "cluster": "bucket"
+  },
+  {
+   "qid": "37014",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "10",
+   "text": "How developers can use Google AppEngine for development and hosting services?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37014/",
+   "units": [
+    6
+   ],
+   "cluster": "appengine"
+  },
+  {
+   "qid": "37016",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "11",
+   "text": "Explain the various services provided under Azure platform?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37016/",
+   "units": [
+    6
+   ],
+   "cluster": "azure"
+  },
+  {
+   "qid": "37017",
+   "paper": "2079",
+   "paper_title": "2079",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question",
+   "num": "12",
+   "text": "Describe how cloud computing technology can be applied to support remote ECG monitoring as part of scientific application?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/37017/",
+   "units": [
+    6
+   ],
+   "cluster": "sci-apps"
+  },
+  {
+   "qid": "37056",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "1",
+   "text": "What is cloud computing? Describe cloud service models?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37056/",
+   "units": [
+    2,
+    1
+   ],
+   "cluster": "service-models"
+  },
+  {
+   "qid": "37062",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "2",
+   "text": "What is thread? Why multi-threading is used ? Describe how thread programming is done in cloud .",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37062/",
+   "units": [
+    4
+   ],
+   "cluster": "thread"
+  },
+  {
+   "qid": "37066",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO question.",
+   "num": "3",
+   "text": "Discuss different implementation levels of virtualization. What are the benefits of virtualization?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37066/",
+   "units": [
+    3
+   ],
+   "cluster": "impl-levels"
+  },
+  {
+   "qid": "37105",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "4",
+   "text": "What are the major advantages of cloud computing?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37105/",
+   "units": [
+    1
+   ],
+   "cluster": "benefits"
+  },
+  {
+   "qid": "37106",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "5",
+   "text": "Explain the role of SOA while developing cloud applications.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37106/",
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "36947@2080",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "6",
+   "text": "What is load balancing? How is load balancing done?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/36947/",
+   "units": [
+    3
+   ],
+   "cluster": "load-balancing"
+  },
+  {
+   "qid": "37114",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "7",
+   "text": "What are the challenges and risk in cloud security?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37114/",
+   "units": [
+    5
+   ],
+   "cluster": "sec-issues"
+  },
+  {
+   "qid": "37023",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "8",
+   "text": "How data and application security is enforced in cloud?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37023/",
+   "units": [
+    5
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "37026",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "9",
+   "text": "Describe Amazon EC2 and its features.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37026/",
+   "units": [
+    6
+   ],
+   "cluster": "aws-ec2"
+  },
+  {
+   "qid": "37029",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "10",
+   "text": "Discuss the core components of AppEngine.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37029/",
+   "units": [
+    6
+   ],
+   "cluster": "appengine"
+  },
+  {
+   "qid": "37030",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "11",
+   "text": "Explain the storage services provided by Windows Azure.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37030/",
+   "units": [
+    6
+   ],
+   "cluster": "azure"
+  },
+  {
+   "qid": "37031",
+   "paper": "2080",
+   "paper_title": "2080",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT question.",
+   "num": "12",
+   "text": "Mention how business and scientific applications can be benefited from cloud computing.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/37031/",
+   "units": [
+    6
+   ],
+   "cluster": "biz-apps"
+  },
+  {
+   "qid": "60331",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "1",
+   "text": "Define cloud computing service. Describe each of PaaS, SaaS and IaaS with suitable examples.",
+   "marks": "2+8",
+   "link": "https://hamrocsit.com/question/60331/",
+   "units": [
+    2,
+    1
+   ],
+   "cluster": "service-models"
+  },
+  {
+   "qid": "60622",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "2",
+   "text": "What is Map Reduce? Using an example, discuss how Map function, shuffling, and sorting, and Reduce function work in Map Reduce.",
+   "marks": "2+8",
+   "link": "https://hamrocsit.com/question/60622/",
+   "units": [
+    4
+   ],
+   "cluster": "mapreduce"
+  },
+  {
+   "qid": "60637",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "3",
+   "text": "Describe the architecture of Aneka. Discuss how application services, foundation services, and fabric services are organized in Aneka.",
+   "marks": "5+5",
+   "link": "https://hamrocsit.com/question/60637/",
+   "units": [
+    6
+   ],
+   "cluster": "aneka"
+  },
+  {
+   "qid": "60644",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "4",
+   "text": "Explain the properties of cloud computing.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60644/",
+   "units": [
+    1
+   ],
+   "cluster": "characteristics"
+  },
+  {
+   "qid": "60649",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "5",
+   "text": "What are the challenges while adapting to the cloud computing environment?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60649/",
+   "units": [
+    1
+   ],
+   "cluster": "challenges"
+  },
+  {
+   "qid": "60651",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "6",
+   "text": "When do organizations have to adapt hybrid and community cloud deployment models?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60651/",
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "hybrid"
+  },
+  {
+   "qid": "60653",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "7",
+   "text": "How and why cloud applications are designed using loosely coupled components?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60653/",
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "60664",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "8",
+   "text": "Discuss the various types of virtualizations.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60664/",
+   "units": [
+    3
+   ],
+   "cluster": "virt-types"
+  },
+  {
+   "qid": "60669",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "9",
+   "text": "Describe the cloud security threat issues.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60669/",
+   "units": [
+    5
+   ],
+   "cluster": "sec-issues"
+  },
+  {
+   "qid": "60672",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "10",
+   "text": "How is security monitoring done in the cloud?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60672/",
+   "units": [
+    5
+   ],
+   "cluster": "monitoring"
+  },
+  {
+   "qid": "60677",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "11",
+   "text": "What are the various security mechanisms adapted to secure cloud environment?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60677/",
+   "units": [
+    5
+   ],
+   "cluster": "sec-mech"
+  },
+  {
+   "qid": "60684",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "12",
+   "text": "Describe the various scientific applications of cloud computing.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/60684/",
+   "units": [
+    6
+   ],
+   "cluster": "sci-apps"
+  },
+  {
+   "qid": "73616",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions",
+   "num": "1",
+   "text": "What is cloud? Discuss different types of clouds with their usages? What are the cloud service requirements?",
+   "marks": "2+6+4",
+   "link": "https://hamrocsit.com/question/73616/",
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "deployment"
+  },
+  {
+   "qid": "73622",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions",
+   "num": "2",
+   "text": "What is the significance of virtualization in cloud computing? Discuss the implementation levels of virtualization structures. What are the infrastructure requirements for virtualization?",
+   "marks": "2+5+3",
+   "link": "https://hamrocsit.com/question/73622/",
+   "units": [
+    3
+   ],
+   "cluster": "impl-levels"
+  },
+  {
+   "qid": "73551",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions",
+   "num": "3",
+   "text": "Differentiate task from thread. How the operations like map, shuffle & sort and reduce are executed in map reduce approach for solving problems? Illustrate with example.",
+   "marks": "3+7",
+   "link": "https://hamrocsit.com/question/73551/",
+   "units": [
+    4
+   ],
+   "cluster": "mapreduce"
+  },
+  {
+   "qid": "73552",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "4",
+   "text": "Explain the evolution of cloud computing.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73552/",
+   "units": [
+    1
+   ],
+   "cluster": "evolution"
+  },
+  {
+   "qid": "73553",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "5",
+   "text": "What is SOA? Discuss why adoption of SOA is good while developing cloud applications.",
+   "marks": "1+4",
+   "link": "https://hamrocsit.com/question/73553/",
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "73554",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "6",
+   "text": "Explain different types of hypervisors.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73554/",
+   "units": [
+    3
+   ],
+   "cluster": "hypervisor"
+  },
+  {
+   "qid": "73556",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "7",
+   "text": "Describe the security architecture design in cloud.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73556/",
+   "units": [
+    5
+   ],
+   "cluster": "sec-arch"
+  },
+  {
+   "qid": "73558",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "8",
+   "text": "Discuss the various security mechanisms that are implemented to secure a cloud.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73558/",
+   "units": [
+    5
+   ],
+   "cluster": "sec-mech"
+  },
+  {
+   "qid": "73559",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "9",
+   "text": "Differentiate infrastructure as a service from platform as a service with examples.",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73559/",
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "73560",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "10",
+   "text": "What is Aneka container? Explain the components of Aneka Framework.",
+   "marks": "1+4",
+   "link": "https://hamrocsit.com/question/73560/",
+   "units": [
+    6
+   ],
+   "cluster": "aneka"
+  },
+  {
+   "qid": "73605",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "11",
+   "text": "What is azure shell? Explain about azure monitoring services.",
+   "marks": "1+4",
+   "link": "https://hamrocsit.com/question/73605/",
+   "units": [
+    6
+   ],
+   "cluster": "azure"
+  },
+  {
+   "qid": "73617",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions",
+   "num": "12",
+   "text": "How are cloud platforms used in business and consumer applications?",
+   "marks": "5",
+   "link": "https://hamrocsit.com/question/73617/",
+   "units": [
+    6
+   ],
+   "cluster": "biz-apps"
+  },
+  {
+   "qid": "61314",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "1",
+   "text": "Define cloud. Describe the evolution of cloud. Mention the advantages of using cloud computing.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61314/",
+   "units": [
+    1
+   ],
+   "cluster": "evolution"
+  },
+  {
+   "qid": "61321",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "2",
+   "text": "Describe the services provided under cloud computing. What are the benefits of virtualization?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61321/",
+   "units": [
+    2,
+    3
+   ],
+   "cluster": "service-models"
+  },
+  {
+   "qid": "61326",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "3",
+   "text": "What is Map-Reduce Programming? Describe how enterprise batch processing is done using map-reduce.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61326/",
+   "units": [
+    4
+   ],
+   "cluster": "mapreduce"
+  },
+  {
+   "qid": "61333",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "4",
+   "text": "Describe cloud service requirements.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61333/",
+   "units": [
+    1
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "61334",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "5",
+   "text": "Differentiate public cloud from private cloud.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61334/",
+   "units": [
+    2
+   ],
+   "cluster": "public-private"
+  },
+  {
+   "qid": "61335",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "6",
+   "text": "Discuss the different types of hypervisors.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61335/",
+   "units": [
+    3
+   ],
+   "cluster": "hypervisor"
+  },
+  {
+   "qid": "61336",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "7",
+   "text": "How is a thread different from a task? How is thread programming done?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61336/",
+   "units": [
+    4
+   ],
+   "cluster": "thread"
+  },
+  {
+   "qid": "61337",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "8",
+   "text": "Discuss the cloud security issues.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61337/",
+   "units": [
+    5
+   ],
+   "cluster": "sec-issues"
+  },
+  {
+   "qid": "61338",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "9",
+   "text": "What is a bucket in Amazon Simple Storage Service (S3)? How is addressing of a bucket done?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61338/",
+   "units": [
+    6
+   ],
+   "cluster": "bucket"
+  },
+  {
+   "qid": "61339",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "10",
+   "text": "Describe how cloud computing is used in business and consumer applications.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61339/",
+   "units": [
+    6
+   ],
+   "cluster": "biz-apps"
+  },
+  {
+   "qid": "61346",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "11",
+   "text": "Describe the types of services hosted in Aneka container.",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61346/",
+   "units": [
+    6
+   ],
+   "cluster": "aneka"
+  },
+  {
+   "qid": "61342",
+   "paper": "model-set",
+   "paper_title": "Model Set",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "12",
+   "text": "How is virtual machine security enforced ?",
+   "marks": null,
+   "link": "https://hamrocsit.com/question/61342/",
+   "units": [
+    5
+   ],
+   "cluster": "host-sec"
+  },
+  {
+   "qid": "o2081-1",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "1",
+   "text": "Explain about cloud computing deployment models and compare them.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "deployment"
+  },
+  {
+   "qid": "o2081-2",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "2",
+   "text": "Discuss about software as a service and its characteristics.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "saas"
+  },
+  {
+   "qid": "o2081-3",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "3",
+   "text": "Explain the cloud data center and its applications.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2081-4",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "4",
+   "text": "What do you mean by service oriented architecture? Explain with example.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2081-5",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "5",
+   "text": "What do you understand by open source software? Explain its advantages.",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2081-6",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "6",
+   "text": "Define disaster recovery. Differentiate between recovery point objective and recovery time objective.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2081-7",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "7",
+   "text": "Explain the role of virtualization in cloud computing with practical example.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "virt-role"
+  },
+  {
+   "qid": "o2081-8",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "8",
+   "text": "What is managed service providers (MSP)? Explain the evolution of MSP model in cloud computing.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2081-9",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "9",
+   "text": "How internal/external and perimeterized/deperimeterized dimensions are defined in Jericho cube model.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2081-10a",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "10a",
+   "text": "Grid Computing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    1
+   ],
+   "cluster": "grid"
+  },
+  {
+   "qid": "o2081-10b",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "10b",
+   "text": "Network Intrusion detection",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    5
+   ],
+   "cluster": "ids"
+  },
+  {
+   "qid": "o2081-10c",
+   "paper": "old-2081",
+   "paper_title": "2081 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "10c",
+   "text": "Security threats in cloud",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    5
+   ],
+   "cluster": "sec-issues"
+  },
+  {
+   "qid": "o2078-1",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1",
+   "text": "Define cloud computing. Discuss the challenges in cloud computing environments.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "challenges"
+  },
+  {
+   "qid": "o2078-2",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "2",
+   "text": "Discuss the features that make cloud computing better than traditional on-premise computing.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "on-premise"
+  },
+  {
+   "qid": "o2078-3",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "3",
+   "text": "How is grid computing architecture different than cloud computing architecture?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "grid"
+  },
+  {
+   "qid": "o2078-4",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "4",
+   "text": "What is virtualization? How are cloud services based on the concept of virtualization?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "virt-role"
+  },
+  {
+   "qid": "o2078-5",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "5",
+   "text": "Differentiate platform as a service, infrastructure as a service and software as a service with each other.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "service-models"
+  },
+  {
+   "qid": "o2078-6",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "6",
+   "text": "How managed service providers evolved as cloud service providers? How multi-purpose architectures have been adapted by them?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2078-7",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "7",
+   "text": "Define service-oriented architecture. Why is it defined as a black box and loosely coupled architecture?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2078-8",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "8",
+   "text": "What is intrusion detection? How are network intrusion detection systems implemented in cloud networks?",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "ids"
+  },
+  {
+   "qid": "o2078-9",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "9",
+   "text": "What is a disaster in cloud? How is disaster management done in cloud infrastructures?",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2078-10a",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10a",
+   "text": "Jericho Cube Model",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2078-10b",
+   "paper": "old-2078",
+   "paper_title": "2078 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10b",
+   "text": "Recovery Time Objective and Recovery Point Objective",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2076-1",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1",
+   "text": "How the term cloud has been instantiated in cloud computing? Discuss the benefits of adapting cloud computing environments.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "benefits"
+  },
+  {
+   "qid": "o2076-2",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "2",
+   "text": "What is the need for adapting hybrid cloud deployment model? How this model differs from public and private deployment models?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "hybrid"
+  },
+  {
+   "qid": "o2076-3",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "3",
+   "text": "Discuss the various dimensions used by Jericho cloud model to describe cloud computing.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2076-4",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "4",
+   "text": "Describe the cloud services provided under Monitoring-as-a-Service.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "monitoring"
+  },
+  {
+   "qid": "o2076-5",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "5",
+   "text": "What is communication as a service? What features are provided under this service? Mention advantages of this cloud service.",
+   "marks": "2+2+2",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2076-6",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "6",
+   "text": "What is data center virtualization? Discuss the building blocks of data centers.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "dc-virt"
+  },
+  {
+   "qid": "o2076-7",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "7",
+   "text": "What is service oriented architecture? Mention its role in building cloud systems.",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2076-8",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "8",
+   "text": "Discuss the security architecture, trust architecture and governance framework for ensuring cloud security controls.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "sec-arch"
+  },
+  {
+   "qid": "o2076-9",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "9",
+   "text": "Discuss different approaches used for ensuring host security in cloud networks.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "host-sec"
+  },
+  {
+   "qid": "o2076-10a",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10a",
+   "text": "Amazon Web Services",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    6
+   ],
+   "cluster": "aws-ec2"
+  },
+  {
+   "qid": "o2076-10b",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10b",
+   "text": "Grid Computing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    1
+   ],
+   "cluster": "grid"
+  },
+  {
+   "qid": "o2075-1",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1",
+   "text": "How cloud computing is different than traditional on premise computing? How properties like elasticity and scalability influence cloud computing?",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "on-premise"
+  },
+  {
+   "qid": "o2075-2",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "2",
+   "text": "How cloud services can be deployed? In which scenario hybrid cloud model is better to deploy? How it can be used in cloud?",
+   "marks": "1+3+2",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "hybrid"
+  },
+  {
+   "qid": "o2075-3",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "3",
+   "text": "What is the use of grid computing? How computing in grid architecture differs from cloud architecture? Explain.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "grid"
+  },
+  {
+   "qid": "o2075-4",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "4",
+   "text": "Mention the characteristics of Software-as-a-Service (SaaS). What implementation issues should be considered in SaaS?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "saas"
+  },
+  {
+   "qid": "o2075-5",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "5",
+   "text": "What computing services are provided under PaaS? Discuss, with example, the concepts of perimeterized and deperimeterized dimensions in Jericho Cube Model.",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "paas"
+  },
+  {
+   "qid": "o2075-6",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "6",
+   "text": "What services can be provided under Communication-as-a-Service? Mention the advantages of using Communication-as-a-Service cloud model.",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2075-7",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "7",
+   "text": "How data center virtualization is done? Discuss the various building blocks of data center.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "dc-virt"
+  },
+  {
+   "qid": "o2075-8",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "8",
+   "text": "Define SOA. How cloud services can be benefited by using the concepts of Service Oriented Architecture?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2075-9",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "9",
+   "text": "Why intrusion detection systems are implemented in cloud networks? How anomaly based intrusion detection system differs from signature based?",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "ids"
+  },
+  {
+   "qid": "o2075-10",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10",
+   "text": "Define recovery point objective. How the geographical redundancy and organizational redundancy are used in cloud disaster recovery?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-1",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1",
+   "text": "Define the term cloud in cloud computing. Conceptualize self-provisioning and de-provisioning capability in cloud computing?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "characteristics"
+  },
+  {
+   "qid": "o2074-2",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "2",
+   "text": "What is para-virtualization? How virtualization is used to enforce cloud computing services?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "virt-role"
+  },
+  {
+   "qid": "o2074-3",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "3",
+   "text": "Define cloud migration. What are the reasons for the companies to migrate from traditional computing environment to cloud computing environments?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "adoption"
+  },
+  {
+   "qid": "o2074-4",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "4",
+   "text": "What do you mean by anything-as-a-service? How External and Internal dimension in Jericho cloud cube model differs from the Proprietary and Open dimension?",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-5",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "5",
+   "text": "Explain how services like early detection, log centralization and continuous system patching are provided under Monitoring-as-a-Service?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "monitoring"
+  },
+  {
+   "qid": "o2074-6",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "6",
+   "text": "Mention the similarities and dissimilarities between managed service providers / cloud service providers. How organizations can get benefited by virtualizing the data centers?",
+   "marks": "4+2",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-7",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "7",
+   "text": "Why cloud services are designed based on the loosely coupled component principle of Service Oriented Architecture? How SOA is used in designing cloud services?",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2074-8",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "8",
+   "text": "What is host security? Discuss various approaches for ensuring host security in cloud networks.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "host-sec"
+  },
+  {
+   "qid": "o2074-9",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "9",
+   "text": "Why it is important to assess the concept of recovery time objective in disaster recovery? How disaster recovery is done in cloud infrastructure?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-10",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10",
+   "text": "Discuss the various services provided under Infrastructure-as-a-Service (IaaS).",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "iaas"
+  },
+  {
+   "qid": "o2073-1",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1",
+   "text": "What do you mean by cloud? Describe about the basic characteristics of cloud.",
+   "marks": "1+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "characteristics"
+  },
+  {
+   "qid": "o2073-2",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "2",
+   "text": "What type of deployment models can be adopted in cloud computing? Describe each of them with suitable example.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "deployment"
+  },
+  {
+   "qid": "o2073-3",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "3",
+   "text": "Discuss the capabilities that the cloud users can get through Platform-as-a-Service (PaaS). Also mention the key characteristics of PaaS.",
+   "marks": "3+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "paas"
+  },
+  {
+   "qid": "o2073-4",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "4",
+   "text": "How the Jericho Cloud Cube model dimensions like perimeterised, de-perimeterised and proprietary, open differentiate the cloud formations from each other?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2073-5",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "5",
+   "text": "What do you mean by Service Oriented Architecture? How can you characterize Service Oriented Architecture?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2073-6",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "6",
+   "text": "What are the Managed Service Providers (MSP)? Discuss the evolution of MSP Model to Cloud Computing.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2073-7",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "7",
+   "text": "Define virtualization. What is the role of virtualization in cloud computing?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "virt-role"
+  },
+  {
+   "qid": "o2073-8",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "8",
+   "text": "What do you mean by an intrusion in a cloud network? How intrusions in cloud networks are detected?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "ids"
+  },
+  {
+   "qid": "o2073-9",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "9",
+   "text": "How data segmentation and credential management ensures host security in a cloud? Explain with suitable example.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "data-seg"
+  },
+  {
+   "qid": "o2073-10a",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10a",
+   "text": "Risk Assessment in Cloud",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    5
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2073-10b",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10b",
+   "text": "Role of open source software in cloud computing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2073-10c",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10c",
+   "text": "Grid Computing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    1
+   ],
+   "cluster": "grid"
+  },
+  {
+   "qid": "o2072-1",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "1",
+   "text": "Explain the components of cloud computing.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2072-2",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "2",
+   "text": "Explain the platform as a service (PaaS) and its characteristics.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "paas"
+  },
+  {
+   "qid": "o2072-3",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "3",
+   "text": "Explain the cloud data center and its applications.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2072-4",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "4",
+   "text": "Explain the software as a service and its characteristics.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "saas"
+  },
+  {
+   "qid": "o2072-5",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "5",
+   "text": "Explain the service provided by the Amazon EC2 service from user perspective.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    6
+   ],
+   "cluster": "aws-ec2"
+  },
+  {
+   "qid": "o2072-6",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "6",
+   "text": "Explain the service oriented architecture (SOA) and its characteristics.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2072-7",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "7",
+   "text": "Explain the Jericho cloud cube model.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2072-8",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "8",
+   "text": "Explain the cloud security challenges.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "sec-issues"
+  },
+  {
+   "qid": "o2072-9",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "9",
+   "text": "What do you mean by network intrusion detection?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "ids"
+  },
+  {
+   "qid": "o2072-10",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "10",
+   "text": "Explain the disaster recovery planning in cloud system.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071b-1",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1",
+   "text": "How can you define cloud service? Describe the characteristics of a cloud service.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "characteristics"
+  },
+  {
+   "qid": "o2071b-2",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "2",
+   "text": "Differentiate between each of private, public and hybrid cloud models with suitable examples.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "deployment"
+  },
+  {
+   "qid": "o2071b-3",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "3",
+   "text": "What is the role of Early Detection and Intelligent Log Centralization and Analysis services in Monitoring-as-a-Service (MaaS) Model?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "monitoring"
+  },
+  {
+   "qid": "o2071b-4",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "4",
+   "text": "What are the benefits of using Software-as-a-Service (SaaS) Model? Briefly discuss about the maturity levels of SaaS architecture.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "saas"
+  },
+  {
+   "qid": "o2071b-5",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "5",
+   "text": "What do you mean by Service Oriented Architecture (SOA)? How cloud services get benefited by SOA?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2071b-6",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "6",
+   "text": "What are the Managed Service Providers (MSP)? Discuss the evolution of MSP Model to Cloud Computing.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071b-7",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "7",
+   "text": "What is the need of data center virtualization? What are the benefits of data center virtualization?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "dc-virt"
+  },
+  {
+   "qid": "o2071b-8",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "8",
+   "text": "Explain the different approaches for enforcing host security in a cloud environment.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "host-sec"
+  },
+  {
+   "qid": "o2071b-9",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "9",
+   "text": "What do you mean by disaster recovery? How recovery point objective differs from recovery time objective?",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071b-10a",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10a",
+   "text": "Data Segmentation and Credential Management",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    5
+   ],
+   "cluster": "data-seg"
+  },
+  {
+   "qid": "o2071b-10b",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10b",
+   "text": "Role of open source software in cloud computing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071b-10c",
+   "paper": "old-2071b",
+   "paper_title": "2071-II (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10c",
+   "text": "Grid Computing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    1
+   ],
+   "cluster": "grid"
+  },
+  {
+   "qid": "o2071-1",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "1",
+   "text": "How grid computing differs from cloud computing? Justify what the self-service provisioning and multitenancy properties of cloud computing means?",
+   "marks": "1+3",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "grid"
+  },
+  {
+   "qid": "o2071-2",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "2",
+   "text": "Describe the possible services that can be achieved through Infrastructure-as-a-Service (IaaS).",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "iaas"
+  },
+  {
+   "qid": "o2071-3",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "3",
+   "text": "What do you mean by Elastic IP Addressing? Describe how Elastic IPs work in cloud services.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-4",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "4",
+   "text": "Discuss about the planning needed for building the Service Oriented Architecture.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2071-5",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "5",
+   "text": "What are the Managed Service Providers (MSP)? Discuss the evolution of MSP Model to Cloud Computing.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-6",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "6",
+   "text": "\"Virtualization is the key to cloud computing\". Justify this statement with proper arguments. How hypervisors are used in cloud computing services?",
+   "marks": "4+2",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "virt-role"
+  },
+  {
+   "qid": "o2071-7",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "7",
+   "text": "Explain the different types of implementing Network Intrusion Detection Systems in cloud.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "ids"
+  },
+  {
+   "qid": "o2071-8",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "8",
+   "text": "What can be the impact of disasters in cloud? How geographic redundancy and organizational redundancy ensures disaster recovery in cloud services.",
+   "marks": "2+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-9",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "9",
+   "text": "Discuss how security architecture and trust architecture ensure security of cloud service networks.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "sec-arch"
+  },
+  {
+   "qid": "o2071-10a",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10a",
+   "text": "Jericho Cube Model",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-10b",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10b",
+   "text": "Role of open source software in cloud computing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2071-10c",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions.",
+   "num": "10c",
+   "text": "Utility Computing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    1
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-1",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "1",
+   "text": "Explain the cloud computing model and its benefits.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "benefits"
+  },
+  {
+   "qid": "o2069-2",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "2",
+   "text": "Explain the cloud deployment models.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1,
+    2
+   ],
+   "cluster": "deployment"
+  },
+  {
+   "qid": "o2069-3",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "3",
+   "text": "What are the differences between public clouds and private clouds?",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "public-private"
+  },
+  {
+   "qid": "o2069-4",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "4",
+   "text": "What are the implementation issues on SaaS? Explain.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "saas"
+  },
+  {
+   "qid": "o2069-5",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "5",
+   "text": "Explain the platform as a service and its challenges.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "paas"
+  },
+  {
+   "qid": "o2069-6",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "6",
+   "text": "Explain the data center virtualization.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "dc-virt"
+  },
+  {
+   "qid": "o2069-7",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "7",
+   "text": "What do you mean by service oriented architecture (SOA)? Explain with example.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "soa"
+  },
+  {
+   "qid": "o2069-8",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "8",
+   "text": "How can you design the security architecture in cloud? Explain.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "sec-arch"
+  },
+  {
+   "qid": "o2069-9",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "9",
+   "text": "Explain the process of implementation of Network Intrusion detection.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "ids"
+  },
+  {
+   "qid": "o2069-10",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt all questions. (10 × 6 = 60)",
+   "num": "10",
+   "text": "Explain the disaster recovery planning of cloud computing.",
+   "marks": "6",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  }
+ ],
+ "units": {
+  "1": {
+   "primary": [
+    {
+     "text": "Grid computing: what it is and how it differs from cloud computing (short note).",
+     "count": 7,
+     "new": false,
+     "cluster": "grid",
+     "members": [
+      {
+       "qid": "o2081-10a",
+       "paper": "old-2081",
+       "paper_title": "2081 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write short notes on (any two): Grid Computing"
+      },
+      {
+       "qid": "o2078-3",
+       "paper": "old-2078",
+       "paper_title": "2078 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1
+       ],
+       "text": "How is grid computing architecture different than cloud computing architecture?"
+      },
+      {
+       "qid": "o2076-10b",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write short notes on: Grid Computing"
+      },
+      {
+       "qid": "o2075-3",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        1
+       ],
+       "text": "What is the use of grid computing? How computing in grid architecture differs from cloud architecture? Explain."
+      },
+      {
+       "qid": "o2073-10c",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write short notes on (any two): Grid Computing"
+      },
+      {
+       "qid": "o2071-1",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+3",
+       "units": [
+        1
+       ],
+       "text": "How grid computing differs from cloud computing? Justify what the self-service provisioning and multitenancy properties of cloud computing means?"
+      },
+      {
+       "qid": "o2071b-10c",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write short notes on (any two): Grid Computing"
+      }
+     ]
+    },
+    {
+     "text": "Define cloud / cloud computing and discuss the cloud deployment models (types of cloud) with their usages.",
+     "count": 6,
+     "new": true,
+     "cluster": "deployment",
+     "members": [
+      {
+       "qid": "36939",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+8",
+       "units": [
+        1,
+        2
+       ],
+       "text": "Define cloud computing. Discuss various cloud deployment models."
+      },
+      {
+       "qid": "73616",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+6+4",
+       "units": [
+        1,
+        2
+       ],
+       "text": "What is cloud? Discuss different types of clouds with their usages? What are the cloud service requirements?"
+      },
+      {
+       "qid": "o2081-1",
+       "paper": "old-2081",
+       "paper_title": "2081 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1,
+        2
+       ],
+       "text": "Explain about cloud computing deployment models and compare them."
+      },
+      {
+       "qid": "o2073-2",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1,
+        2
+       ],
+       "text": "What type of deployment models can be adopted in cloud computing? Describe each of them with suitable example."
+      },
+      {
+       "qid": "o2071b-2",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1,
+        2
+       ],
+       "text": "Differentiate between each of private, public and hybrid cloud models with suitable examples."
+      },
+      {
+       "qid": "o2069-2",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1,
+        2
+       ],
+       "text": "Explain the cloud deployment models."
+      }
+     ]
+    },
+    {
+     "text": "Explain the characteristics / properties of cloud computing (on-demand self-service, elasticity...).",
+     "count": 4,
+     "new": true,
+     "cluster": "characteristics",
+     "members": [
+      {
+       "qid": "60644",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "Explain the properties of cloud computing."
+      },
+      {
+       "qid": "o2073-1",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+5",
+       "units": [
+        1
+       ],
+       "text": "What do you mean by cloud? Describe about the basic characteristics of cloud."
+      },
+      {
+       "qid": "o2071b-1",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        1
+       ],
+       "text": "How can you define cloud service? Describe the characteristics of a cloud service."
+      },
+      {
+       "qid": "o2074-1",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        1
+       ],
+       "text": "Define the term cloud in cloud computing. Conceptualize self-provisioning and de-provisioning capability in cloud computing?"
+      }
+     ]
+    },
+    {
+     "text": "What are the advantages / benefits of cloud computing?",
+     "count": 3,
+     "new": true,
+     "cluster": "benefits",
+     "members": [
+      {
+       "qid": "37105",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "What are the major advantages of cloud computing?"
+      },
+      {
+       "qid": "o2076-1",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        1
+       ],
+       "text": "How the term cloud has been instantiated in cloud computing? Discuss the benefits of adapting cloud computing environments."
+      },
+      {
+       "qid": "o2069-1",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1
+       ],
+       "text": "Explain the cloud computing model and its benefits."
+      }
+     ]
+    },
+    {
+     "text": "When should hybrid (and community) cloud be adopted? How does hybrid differ from public and private cloud?",
+     "count": 3,
+     "new": true,
+     "cluster": "hybrid",
+     "members": [
+      {
+       "qid": "60651",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1,
+        2
+       ],
+       "text": "When do organizations have to adapt hybrid and community cloud deployment models?"
+      },
+      {
+       "qid": "o2076-2",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        1,
+        2
+       ],
+       "text": "What is the need for adapting hybrid cloud deployment model? How this model differs from public and private deployment models?"
+      },
+      {
+       "qid": "o2075-2",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+3+2",
+       "units": [
+        1,
+        2
+       ],
+       "text": "How cloud services can be deployed? In which scenario hybrid cloud model is better to deploy? How it can be used in cloud?"
+      }
+     ]
+    },
+    {
+     "text": "What is cloud adoption (migration)? What factors lead organizations to adopt the cloud?",
+     "count": 2,
+     "new": true,
+     "cluster": "adoption",
+     "members": [
+      {
+       "qid": "36945",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        1
+       ],
+       "text": "What is cloud adoption? What factor lead organization to adopt cloud?"
+      },
+      {
+       "qid": "o2074-3",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1
+       ],
+       "text": "Define cloud migration. What are the reasons for the companies to migrate from traditional computing environment to cloud computing environments?"
+      }
+     ]
+    },
+    {
+     "text": "What are the challenges of cloud computing / of adapting to the cloud environment?",
+     "count": 2,
+     "new": true,
+     "cluster": "challenges",
+     "members": [
+      {
+       "qid": "60649",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "What are the challenges while adapting to the cloud computing environment?"
+      },
+      {
+       "qid": "o2078-1",
+       "paper": "old-2078",
+       "paper_title": "2078 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        1
+       ],
+       "text": "Define cloud computing. Discuss the challenges in cloud computing environments."
+      }
+     ]
+    },
+    {
+     "text": "Define cloud and explain the evolution of cloud computing (+ advantages).",
+     "count": 2,
+     "new": true,
+     "cluster": "evolution",
+     "members": [
+      {
+       "qid": "73552",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "Explain the evolution of cloud computing."
+      },
+      {
+       "qid": "61314",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Define cloud. Describe the evolution of cloud. Mention the advantages of using cloud computing."
+      }
+     ]
+    },
+    {
+     "text": "How is cloud computing different from / better than traditional on-premise computing?",
+     "count": 2,
+     "new": false,
+     "cluster": "on-premise",
+     "members": [
+      {
+       "qid": "o2078-2",
+       "paper": "old-2078",
+       "paper_title": "2078 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1
+       ],
+       "text": "Discuss the features that make cloud computing better than traditional on-premise computing."
+      },
+      {
+       "qid": "o2075-1",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "3+3",
+       "units": [
+        1
+       ],
+       "text": "How cloud computing is different than traditional on premise computing? How properties like elasticity and scalability influence cloud computing?"
+      }
+     ]
+    },
+    {
+     "text": "Describe cloud service requirements.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "61333",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Describe cloud service requirements."
+      }
+     ]
+    },
+    {
+     "text": "Write short notes on (any two): Utility Computing",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2071-10c",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write short notes on (any two): Utility Computing"
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "Define cloud services. Describe IaaS, PaaS and SaaS with examples (differentiate them).",
+     "count": 2,
+     "new": true,
+     "cluster": "service-models",
+     "members": [
+      {
+       "qid": "37056",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        2,
+        1
+       ],
+       "text": "What is cloud computing? Describe cloud service models?"
+      },
+      {
+       "qid": "60331",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+8",
+       "units": [
+        2,
+        1
+       ],
+       "text": "Define cloud computing service. Describe each of PaaS, SaaS and IaaS with suitable examples."
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "primary": [
+    {
+     "text": "What is SOA? Why and how are cloud applications designed with SOA (loosely coupled components)?",
+     "count": 13,
+     "new": true,
+     "cluster": "soa",
+     "members": [
+      {
+       "qid": "37106",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Explain the role of SOA while developing cloud applications."
+      },
+      {
+       "qid": "60653",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        2
+       ],
+       "text": "How and why cloud applications are designed using loosely coupled components?"
+      },
+      {
+       "qid": "73553",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "1+4",
+       "units": [
+        2
+       ],
+       "text": "What is SOA? Discuss why adoption of SOA is good while developing cloud applications."
+      },
+      {
+       "qid": "o2081-4",
+       "paper": "old-2081",
+       "paper_title": "2081 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "What do you mean by service oriented architecture? Explain with example."
+      },
+      {
+       "qid": "o2078-7",
+       "paper": "old-2078",
+       "paper_title": "2078 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        2
+       ],
+       "text": "Define service-oriented architecture. Why is it defined as a black box and loosely coupled architecture?"
+      },
+      {
+       "qid": "o2076-7",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "3+3",
+       "units": [
+        2
+       ],
+       "text": "What is service oriented architecture? Mention its role in building cloud systems."
+      },
+      {
+       "qid": "o2075-8",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Define SOA. How cloud services can be benefited by using the concepts of Service Oriented Architecture?"
+      },
+      {
+       "qid": "o2074-7",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "3+3",
+       "units": [
+        2
+       ],
+       "text": "Why cloud services are designed based on the loosely coupled component principle of Service Oriented Architecture? How SOA is used in designing cloud services?"
+      },
+      {
+       "qid": "o2073-5",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        2
+       ],
+       "text": "What do you mean by Service Oriented Architecture? How can you characterize Service Oriented Architecture?"
+      },
+      {
+       "qid": "o2072-6",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Explain the service oriented architecture (SOA) and its characteristics."
+      },
+      {
+       "qid": "o2071-4",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Discuss about the planning needed for building the Service Oriented Architecture."
+      },
+      {
+       "qid": "o2071b-5",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        2
+       ],
+       "text": "What do you mean by Service Oriented Architecture (SOA)? How cloud services get benefited by SOA?"
+      },
+      {
+       "qid": "o2069-7",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "What do you mean by service oriented architecture (SOA)? Explain with example."
+      }
+     ]
+    },
+    {
+     "text": "Describe the services / capabilities and characteristics of Platform-as-a-Service.",
+     "count": 5,
+     "new": true,
+     "cluster": "paas",
+     "members": [
+      {
+       "qid": "36946",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        2
+       ],
+       "text": "Describe the services provided under Platform-as-a-service?"
+      },
+      {
+       "qid": "o2075-5",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+5",
+       "units": [
+        2
+       ],
+       "text": "What computing services are provided under PaaS? Discuss, with example, the concepts of perimeterized and deperimeterized dimensions in Jericho Cube Model."
+      },
+      {
+       "qid": "o2073-3",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "3+3",
+       "units": [
+        2
+       ],
+       "text": "Discuss the capabilities that the cloud users can get through Platform-as-a-Service (PaaS). Also mention the key characteristics of PaaS."
+      },
+      {
+       "qid": "o2072-2",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Explain the platform as a service (PaaS) and its characteristics."
+      },
+      {
+       "qid": "o2069-5",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Explain the platform as a service and its challenges."
+      }
+     ]
+    },
+    {
+     "text": "Explain Software-as-a-Service: its characteristics, benefits and implementation issues.",
+     "count": 5,
+     "new": false,
+     "cluster": "saas",
+     "members": [
+      {
+       "qid": "o2081-2",
+       "paper": "old-2081",
+       "paper_title": "2081 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Discuss about software as a service and its characteristics."
+      },
+      {
+       "qid": "o2075-4",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        2
+       ],
+       "text": "Mention the characteristics of Software-as-a-Service (SaaS). What implementation issues should be considered in SaaS?"
+      },
+      {
+       "qid": "o2072-4",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Explain the software as a service and its characteristics."
+      },
+      {
+       "qid": "o2071b-4",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        2
+       ],
+       "text": "What are the benefits of using Software-as-a-Service (SaaS) Model? Briefly discuss about the maturity levels of SaaS architecture."
+      },
+      {
+       "qid": "o2069-4",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "What are the implementation issues on SaaS? Explain."
+      }
+     ]
+    },
+    {
+     "text": "Define cloud services. Describe IaaS, PaaS and SaaS with examples (differentiate them).",
+     "count": 4,
+     "new": true,
+     "cluster": "service-models",
+     "members": [
+      {
+       "qid": "37056",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        2,
+        1
+       ],
+       "text": "What is cloud computing? Describe cloud service models?"
+      },
+      {
+       "qid": "60331",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+8",
+       "units": [
+        2,
+        1
+       ],
+       "text": "Define cloud computing service. Describe each of PaaS, SaaS and IaaS with suitable examples."
+      },
+      {
+       "qid": "61321",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        2,
+        3
+       ],
+       "text": "Describe the services provided under cloud computing. What are the benefits of virtualization?"
+      },
+      {
+       "qid": "o2078-5",
+       "paper": "old-2078",
+       "paper_title": "2078 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Differentiate platform as a service, infrastructure as a service and software as a service with each other."
+      }
+     ]
+    },
+    {
+     "text": "Differentiate public cloud from private cloud.",
+     "count": 2,
+     "new": true,
+     "cluster": "public-private",
+     "members": [
+      {
+       "qid": "61334",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Differentiate public cloud from private cloud."
+      },
+      {
+       "qid": "o2069-3",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "What are the differences between public clouds and private clouds?"
+      }
+     ]
+    },
+    {
+     "text": "Discuss the services provided under Infrastructure-as-a-Service (IaaS).",
+     "count": 2,
+     "new": false,
+     "cluster": "iaas",
+     "members": [
+      {
+       "qid": "o2074-10",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Discuss the various services provided under Infrastructure-as-a-Service (IaaS)."
+      },
+      {
+       "qid": "o2071-2",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Describe the possible services that can be achieved through Infrastructure-as-a-Service (IaaS)."
+      }
+     ]
+    },
+    {
+     "text": "Differentiate infrastructure as a service from platform as a service with examples.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "73559",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        2
+       ],
+       "text": "Differentiate infrastructure as a service from platform as a service with examples."
+      }
+     ]
+    },
+    {
+     "text": "Explain the components of cloud computing.",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2072-1",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        2
+       ],
+       "text": "Explain the components of cloud computing."
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "Define cloud / cloud computing and discuss the cloud deployment models (types of cloud) with their usages.",
+     "count": 6,
+     "new": true,
+     "cluster": "deployment",
+     "members": [
+      {
+       "qid": "36939",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+8",
+       "units": [
+        1,
+        2
+       ],
+       "text": "Define cloud computing. Discuss various cloud deployment models."
+      },
+      {
+       "qid": "73616",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+6+4",
+       "units": [
+        1,
+        2
+       ],
+       "text": "What is cloud? Discuss different types of clouds with their usages? What are the cloud service requirements?"
+      },
+      {
+       "qid": "o2081-1",
+       "paper": "old-2081",
+       "paper_title": "2081 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1,
+        2
+       ],
+       "text": "Explain about cloud computing deployment models and compare them."
+      },
+      {
+       "qid": "o2073-2",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1,
+        2
+       ],
+       "text": "What type of deployment models can be adopted in cloud computing? Describe each of them with suitable example."
+      },
+      {
+       "qid": "o2071b-2",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1,
+        2
+       ],
+       "text": "Differentiate between each of private, public and hybrid cloud models with suitable examples."
+      },
+      {
+       "qid": "o2069-2",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        1,
+        2
+       ],
+       "text": "Explain the cloud deployment models."
+      }
+     ]
+    },
+    {
+     "text": "When should hybrid (and community) cloud be adopted? How does hybrid differ from public and private cloud?",
+     "count": 3,
+     "new": true,
+     "cluster": "hybrid",
+     "members": [
+      {
+       "qid": "60651",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1,
+        2
+       ],
+       "text": "When do organizations have to adapt hybrid and community cloud deployment models?"
+      },
+      {
+       "qid": "o2076-2",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        1,
+        2
+       ],
+       "text": "What is the need for adapting hybrid cloud deployment model? How this model differs from public and private deployment models?"
+      },
+      {
+       "qid": "o2075-2",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+3+2",
+       "units": [
+        1,
+        2
+       ],
+       "text": "How cloud services can be deployed? In which scenario hybrid cloud model is better to deploy? How it can be used in cloud?"
+      }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "primary": [
+    {
+     "text": "What is the role of virtualization in cloud computing (\"virtualization is the key to cloud\")?",
+     "count": 5,
+     "new": false,
+     "cluster": "virt-role",
+     "members": [
+      {
+       "qid": "o2081-7",
+       "paper": "old-2081",
+       "paper_title": "2081 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        3
+       ],
+       "text": "Explain the role of virtualization in cloud computing with practical example."
+      },
+      {
+       "qid": "o2078-4",
+       "paper": "old-2078",
+       "paper_title": "2078 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        3
+       ],
+       "text": "What is virtualization? How are cloud services based on the concept of virtualization?"
+      },
+      {
+       "qid": "o2074-2",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        3
+       ],
+       "text": "What is para-virtualization? How virtualization is used to enforce cloud computing services?"
+      },
+      {
+       "qid": "o2073-7",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        3
+       ],
+       "text": "Define virtualization. What is the role of virtualization in cloud computing?"
+      },
+      {
+       "qid": "o2071-6",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "4+2",
+       "units": [
+        3
+       ],
+       "text": "\"Virtualization is the key to cloud computing\". Justify this statement with proper arguments. How hypervisors are used in cloud computing services?"
+      }
+     ]
+    },
+    {
+     "text": "What is data center virtualization? Its need, benefits and building blocks.",
+     "count": 4,
+     "new": false,
+     "cluster": "dc-virt",
+     "members": [
+      {
+       "qid": "o2076-6",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        3
+       ],
+       "text": "What is data center virtualization? Discuss the building blocks of data centers."
+      },
+      {
+       "qid": "o2075-7",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        3
+       ],
+       "text": "How data center virtualization is done? Discuss the various building blocks of data center."
+      },
+      {
+       "qid": "o2071b-7",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        3
+       ],
+       "text": "What is the need of data center virtualization? What are the benefits of data center virtualization?"
+      },
+      {
+       "qid": "o2069-6",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        3
+       ],
+       "text": "Explain the data center virtualization."
+      }
+     ]
+    },
+    {
+     "text": "What is virtualization? Discuss the different types of virtualization.",
+     "count": 2,
+     "new": true,
+     "cluster": "virt-types",
+     "members": [
+      {
+       "qid": "36944",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+2+6",
+       "units": [
+        3
+       ],
+       "text": "What is virtualization? Why is virtualization perefect of cloud computing? Discuss different types of virtualization."
+      },
+      {
+       "qid": "60664",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        3
+       ],
+       "text": "Discuss the various types of virtualizations."
+      }
+     ]
+    },
+    {
+     "text": "What is load balancing? How is load balancing done?",
+     "count": 2,
+     "new": true,
+     "cluster": "load-balancing",
+     "members": [
+      {
+       "qid": "36947",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        3
+       ],
+       "text": "What is load balancing? How is load balancing done?"
+      },
+      {
+       "qid": "36947@2080",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What is load balancing? How is load balancing done?"
+      }
+     ]
+    },
+    {
+     "text": "Discuss the implementation levels of virtualization structures (+ significance, benefits, infrastructure requirements).",
+     "count": 2,
+     "new": true,
+     "cluster": "impl-levels",
+     "members": [
+      {
+       "qid": "37066",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Discuss different implementation levels of virtualization. What are the benefits of virtualization?"
+      },
+      {
+       "qid": "73622",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+5+3",
+       "units": [
+        3
+       ],
+       "text": "What is the significance of virtualization in cloud computing? Discuss the implementation levels of virtualization structures. What are the infrastructure requirements for virtualization?"
+      }
+     ]
+    },
+    {
+     "text": "Explain the different types of hypervisors.",
+     "count": 2,
+     "new": true,
+     "cluster": "hypervisor",
+     "members": [
+      {
+       "qid": "73554",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        3
+       ],
+       "text": "Explain different types of hypervisors."
+      },
+      {
+       "qid": "61335",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Discuss the different types of hypervisors."
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "Describe the services provided under cloud computing. What are the benefits of virtualization?",
+     "count": 1,
+     "new": true,
+     "cluster": "service-models",
+     "members": [
+      {
+       "qid": "61321",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        2,
+        3
+       ],
+       "text": "Describe the services provided under cloud computing. What are the benefits of virtualization?"
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "primary": [
+    {
+     "text": "What is MapReduce? Explain map, shuffle & sort and reduce with an example (+ enterprise batch processing).",
+     "count": 3,
+     "new": true,
+     "cluster": "mapreduce",
+     "members": [
+      {
+       "qid": "60622",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+8",
+       "units": [
+        4
+       ],
+       "text": "What is Map Reduce? Using an example, discuss how Map function, shuffling, and sorting, and Reduce function work in Map Reduce."
+      },
+      {
+       "qid": "73551",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "3+7",
+       "units": [
+        4
+       ],
+       "text": "Differentiate task from thread. How the operations like map, shuffle & sort and reduce are executed in map reduce approach for solving problems? Illustrate with example."
+      },
+      {
+       "qid": "61326",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "What is Map-Reduce Programming? Describe how enterprise batch processing is done using map-reduce."
+      }
+     ]
+    },
+    {
+     "text": "What is a thread? How is thread programming done, and how does a thread differ from a task?",
+     "count": 2,
+     "new": true,
+     "cluster": "thread",
+     "members": [
+      {
+       "qid": "37062",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "A",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "What is thread? Why multi-threading is used ? Describe how thread programming is done in cloud ."
+      },
+      {
+       "qid": "61336",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "How is a thread different from a task? How is thread programming done?"
+      }
+     ]
+    },
+    {
+     "text": "What is parallel efficiency of map-reduce means? Compare between thread, task and map-reduce.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "36940",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "A",
+       "marks": "4+6",
+       "units": [
+        4
+       ],
+       "text": "What is parallel efficiency of map-reduce means? Compare between thread, task and map-reduce."
+      }
+     ]
+    }
+   ],
+   "cross": []
+  },
+  "5": {
+   "primary": [
+    {
+     "text": "Network intrusion detection in the cloud: how intrusions are detected (anomaly vs signature based).",
+     "count": 7,
+     "new": false,
+     "cluster": "ids",
+     "members": [
+      {
+       "qid": "o2081-10b",
+       "paper": "old-2081",
+       "paper_title": "2081 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write short notes on (any two): Network Intrusion detection"
+      },
+      {
+       "qid": "o2078-8",
+       "paper": "old-2078",
+       "paper_title": "2078 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "1+5",
+       "units": [
+        5
+       ],
+       "text": "What is intrusion detection? How are network intrusion detection systems implemented in cloud networks?"
+      },
+      {
+       "qid": "o2075-9",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "3+3",
+       "units": [
+        5
+       ],
+       "text": "Why intrusion detection systems are implemented in cloud networks? How anomaly based intrusion detection system differs from signature based?"
+      },
+      {
+       "qid": "o2073-8",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4",
+       "units": [
+        5
+       ],
+       "text": "What do you mean by an intrusion in a cloud network? How intrusions in cloud networks are detected?"
+      },
+      {
+       "qid": "o2072-9",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "What do you mean by network intrusion detection?"
+      },
+      {
+       "qid": "o2071-7",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Explain the different types of implementing Network Intrusion Detection Systems in cloud."
+      },
+      {
+       "qid": "o2069-9",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Explain the process of implementation of Network Intrusion detection."
+      }
+     ]
+    },
+    {
+     "text": "Describe the security architecture design in cloud (guidelines and principles).",
+     "count": 5,
+     "new": true,
+     "cluster": "sec-arch",
+     "members": [
+      {
+       "qid": "37019",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "Describe the guidelines and principles to be followed while designing cloud security architecture ?"
+      },
+      {
+       "qid": "73556",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "Describe the security architecture design in cloud."
+      },
+      {
+       "qid": "o2076-8",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Discuss the security architecture, trust architecture and governance framework for ensuring cloud security controls."
+      },
+      {
+       "qid": "o2071-9",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Discuss how security architecture and trust architecture ensure security of cloud service networks."
+      },
+      {
+       "qid": "o2069-8",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "How can you design the security architecture in cloud? Explain."
+      }
+     ]
+    },
+    {
+     "text": "Discuss the cloud security issues / threats / challenges and risks.",
+     "count": 5,
+     "new": true,
+     "cluster": "sec-issues",
+     "members": [
+      {
+       "qid": "37114",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "What are the challenges and risk in cloud security?"
+      },
+      {
+       "qid": "60669",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "Describe the cloud security threat issues."
+      },
+      {
+       "qid": "61337",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Discuss the cloud security issues."
+      },
+      {
+       "qid": "o2081-10c",
+       "paper": "old-2081",
+       "paper_title": "2081 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write short notes on (any two): Security threats in cloud"
+      },
+      {
+       "qid": "o2072-8",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Explain the cloud security challenges."
+      }
+     ]
+    },
+    {
+     "text": "How is security monitoring done in the cloud (Monitoring-as-a-Service: early detection, log centralization)?",
+     "count": 4,
+     "new": true,
+     "cluster": "monitoring",
+     "members": [
+      {
+       "qid": "60672",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "How is security monitoring done in the cloud?"
+      },
+      {
+       "qid": "o2076-4",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Describe the cloud services provided under Monitoring-as-a-Service."
+      },
+      {
+       "qid": "o2074-5",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Explain how services like early detection, log centralization and continuous system patching are provided under Monitoring-as-a-Service?"
+      },
+      {
+       "qid": "o2071b-3",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "What is the role of Early Detection and Intelligent Log Centralization and Analysis services in Monitoring-as-a-Service (MaaS) Model?"
+      }
+     ]
+    },
+    {
+     "text": "How is virtual machine (host) security enforced in the cloud?",
+     "count": 4,
+     "new": true,
+     "cluster": "host-sec",
+     "members": [
+      {
+       "qid": "61342",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "How is virtual machine security enforced ?"
+      },
+      {
+       "qid": "o2076-9",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Discuss different approaches used for ensuring host security in cloud networks."
+      },
+      {
+       "qid": "o2074-8",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "What is host security? Discuss various approaches for ensuring host security in cloud networks."
+      },
+      {
+       "qid": "o2071b-8",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "Explain the different approaches for enforcing host security in a cloud environment."
+      }
+     ]
+    },
+    {
+     "text": "What security mechanisms are implemented to secure a cloud environment?",
+     "count": 2,
+     "new": true,
+     "cluster": "sec-mech",
+     "members": [
+      {
+       "qid": "60677",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "What are the various security mechanisms adapted to secure cloud environment?"
+      },
+      {
+       "qid": "73558",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "Discuss the various security mechanisms that are implemented to secure a cloud."
+      }
+     ]
+    },
+    {
+     "text": "Data segmentation and credential management for host security.",
+     "count": 2,
+     "new": false,
+     "cluster": "data-seg",
+     "members": [
+      {
+       "qid": "o2073-9",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        5
+       ],
+       "text": "How data segmentation and credential management ensures host security in a cloud? Explain with suitable example."
+      },
+      {
+       "qid": "o2071b-10a",
+       "paper": "old-2071b",
+       "paper_title": "2071-II (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write short notes on (any two): Data Segmentation and Credential Management"
+      }
+     ]
+    },
+    {
+     "text": "Discuss the features provided under Security-as-a-service in the cloud?",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "36949",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "Discuss the features provided under Security-as-a-service in the cloud?"
+      }
+     ]
+    },
+    {
+     "text": "How data and application security is enforced in cloud?",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "37023",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "How data and application security is enforced in cloud?"
+      }
+     ]
+    },
+    {
+     "text": "Write short notes on (any two): Risk Assessment in Cloud",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2073-10a",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write short notes on (any two): Risk Assessment in Cloud"
+      }
+     ]
+    }
+   ],
+   "cross": []
+  },
+  "6": {
+   "primary": [
+    {
+     "text": "Explain the services of the Azure platform (storage services, Azure shell, monitoring).",
+     "count": 3,
+     "new": true,
+     "cluster": "azure",
+     "members": [
+      {
+       "qid": "37016",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        6
+       ],
+       "text": "Explain the various services provided under Azure platform?"
+      },
+      {
+       "qid": "37030",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Explain the storage services provided by Windows Azure."
+      },
+      {
+       "qid": "73605",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "1+4",
+       "units": [
+        6
+       ],
+       "text": "What is azure shell? Explain about azure monitoring services."
+      }
+     ]
+    },
+    {
+     "text": "Amazon Web Services / Amazon EC2 and its features.",
+     "count": 3,
+     "new": true,
+     "cluster": "aws-ec2",
+     "members": [
+      {
+       "qid": "37026",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Describe Amazon EC2 and its features."
+      },
+      {
+       "qid": "o2076-10a",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Write short notes on: Amazon Web Services"
+      },
+      {
+       "qid": "o2072-5",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "6",
+       "units": [
+        6
+       ],
+       "text": "Explain the service provided by the Amazon EC2 service from user perspective."
+      }
+     ]
+    },
+    {
+     "text": "How are cloud platforms used in business and consumer applications?",
+     "count": 3,
+     "new": true,
+     "cluster": "biz-apps",
+     "members": [
+      {
+       "qid": "73617",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        6
+       ],
+       "text": "How are cloud platforms used in business and consumer applications?"
+      },
+      {
+       "qid": "61339",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Describe how cloud computing is used in business and consumer applications."
+      },
+      {
+       "qid": "37031",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Mention how business and scientific applications can be benefited from cloud computing."
+      }
+     ]
+    },
+    {
+     "text": "Aneka: architecture, the Aneka container and the services hosted in it.",
+     "count": 3,
+     "new": true,
+     "cluster": "aneka",
+     "members": [
+      {
+       "qid": "60637",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "5+5",
+       "units": [
+        6
+       ],
+       "text": "Describe the architecture of Aneka. Discuss how application services, foundation services, and fabric services are organized in Aneka."
+      },
+      {
+       "qid": "73560",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "1+4",
+       "units": [
+        6
+       ],
+       "text": "What is Aneka container? Explain the components of Aneka Framework."
+      },
+      {
+       "qid": "61346",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Describe the types of services hosted in Aneka container."
+      }
+     ]
+    },
+    {
+     "text": "What is a bucket in Amazon S3? How is a bucket created / addressed?",
+     "count": 2,
+     "new": true,
+     "cluster": "bucket",
+     "members": [
+      {
+       "qid": "36950",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "3+2",
+       "units": [
+        6
+       ],
+       "text": "What is bucket in Amazon Web Service (AWS). How bucket is created?"
+      },
+      {
+       "qid": "61338",
+       "paper": "model-set",
+       "paper_title": "Model Set",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "What is a bucket in Amazon Simple Storage Service (S3)? How is addressing of a bucket done?"
+      }
+     ]
+    },
+    {
+     "text": "Google App Engine: how developers use it, and its core components.",
+     "count": 2,
+     "new": true,
+     "cluster": "appengine",
+     "members": [
+      {
+       "qid": "37014",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        6
+       ],
+       "text": "How developers can use Google AppEngine for development and hosting services?"
+      },
+      {
+       "qid": "37029",
+       "paper": "2080",
+       "paper_title": "2080",
+       "course": "new",
+       "group_short": "B",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Discuss the core components of AppEngine."
+      }
+     ]
+    },
+    {
+     "text": "Describe the scientific applications of cloud computing (e.g. remote ECG monitoring).",
+     "count": 2,
+     "new": true,
+     "cluster": "sci-apps",
+     "members": [
+      {
+       "qid": "37017",
+       "paper": "2079",
+       "paper_title": "2079",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        6
+       ],
+       "text": "Describe how cloud computing technology can be applied to support remote ECG monitoring as part of scientific application?"
+      },
+      {
+       "qid": "60684",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        6
+       ],
+       "text": "Describe the various scientific applications of cloud computing."
+      }
+     ]
+    }
+   ],
+   "cross": []
+  }
+ }
+}

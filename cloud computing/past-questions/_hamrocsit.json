@@ -1,0 +1,632 @@
+{
+ "2079": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO question.",
+    [
+     "36939",
+     "36940",
+     "36944"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT question",
+    [
+     "36945",
+     "36946",
+     "36947",
+     "36949",
+     "37019",
+     "36950",
+     "37014",
+     "37016",
+     "37017"
+    ]
+   ]
+  ],
+  "data": {
+   "36939": {
+    "rawtitle": "Define cloud computing. Discuss various cloud deployment models.",
+    "title": "<p>Define cloud computing. Discuss various cloud deployment models.</p>\n<p>&nbsp;</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36939/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "36940": {
+    "rawtitle": "What is parallel efficiency of map-reduce means? Compare between thread, task and map-reduce.",
+    "title": "<p>What is parallel efficiency of map-reduce means? Compare between thread, task and map-reduce.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36940/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "36944": {
+    "rawtitle": "What is virtualization? Why is virtualization perefect of cloud computing? Discuss different types of virtualization.",
+    "title": "<p>What is virtualization? Why is virtualization perefect of cloud computing? Discuss different types of virtualization.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36944/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "36945": {
+    "rawtitle": "What is cloud adoption? What factor lead organization to adopt cloud?",
+    "title": "<p>What is cloud adoption? What factor lead organization to adopt cloud?</p>\n<p>&nbsp;</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36945/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "36946": {
+    "rawtitle": "Describe the services provided under Platform-as-a-service?",
+    "title": "<p>Describe the services provided under Platform-as-a-service?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36946/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "36947": {
+    "rawtitle": "What is load balancing? How is load balancing done?",
+    "title": "<p>What is load balancing? How is load balancing done?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36947/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "36949": {
+    "rawtitle": "Discuss the features provided under Security-as-a-service in the cloud?",
+    "title": "<p>Discuss the features provided under Security-as-a-service in the cloud?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36949/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37019": {
+    "rawtitle": "Describe the guidelines and principles to be followed while designing cloud security architecture ?",
+    "title": "<p>Describe the guidelines and principles to be followed while designing cloud security architecture ?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37019/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "36950": {
+    "rawtitle": "What is bucket in Amazon Web Service (AWS). How bucket is created?",
+    "title": "<p>What is bucket in Amazon Web Service (AWS). How bucket is created?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36950/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37014": {
+    "rawtitle": "How developers can use Google AppEngine for development and hosting services?",
+    "title": "<p>How developers can use Google AppEngine for development and hosting services?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37014/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37016": {
+    "rawtitle": "Explain the various services provided under Azure platform?",
+    "title": "<p>Explain the various services provided under Azure platform?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37016/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37017": {
+    "rawtitle": "Describe how cloud computing technology can be applied to support remote ECG monitoring as part of scientific application?",
+    "title": "<p>Describe how cloud computing technology can be applied to support remote ECG monitoring as part of scientific application?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37017/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ },
+ "2080": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO question.",
+    [
+     "37056",
+     "37062",
+     "37066"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT question.",
+    [
+     "37105",
+     "37106",
+     "36947",
+     "37114",
+     "37023",
+     "37026",
+     "37029",
+     "37030",
+     "37031"
+    ]
+   ]
+  ],
+  "data": {
+   "37056": {
+    "rawtitle": "What is cloud computing? Describe cloud service models?",
+    "title": "<p>What is cloud computing? Describe cloud service models?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37056/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37062": {
+    "rawtitle": "What is thread? Why multi-threading is used ? Describe how thread programming is done in cloud .",
+    "title": "<p>What is thread? Why multi-threading is used ? Describe how thread programming is done in cloud .</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37062/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37066": {
+    "rawtitle": "Discuss different implementation levels of virtualization. What are the benefits of virtualization?",
+    "title": "<p>Discuss different implementation levels of virtualization. What are the benefits of virtualization?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37066/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37105": {
+    "rawtitle": "What are the major advantages of cloud computing?",
+    "title": "<p>What are the major advantages of cloud computing?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37105/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37106": {
+    "rawtitle": "Explain the role of SOA while developing cloud applications.",
+    "title": "<p>Explain the role of SOA while developing cloud applications.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37106/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "36947": {
+    "rawtitle": "What is load balancing? How is load balancing done?",
+    "title": "<p>What is load balancing? How is load balancing done?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/36947/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37114": {
+    "rawtitle": "What are the challenges and risk in cloud security?",
+    "title": "<p>What are the challenges and risk in cloud security?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37114/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37023": {
+    "rawtitle": "How data and application security is enforced in cloud? ",
+    "title": "<p>How data and application security is enforced in cloud?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37023/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37026": {
+    "rawtitle": "Describe Amazon EC2 and its features. ",
+    "title": "<p>Describe Amazon EC2 and its features.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37026/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37029": {
+    "rawtitle": "Discuss the core components of AppEngine. ",
+    "title": "<p>Discuss the core components of AppEngine.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37029/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37030": {
+    "rawtitle": "Explain the storage services provided by Windows Azure.",
+    "title": "<p>Explain the storage services provided by Windows Azure.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37030/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "37031": {
+    "rawtitle": "Mention how business and scientific applications can be benefited from cloud computing.",
+    "title": "<p>Mention how business and scientific applications can be benefited from cloud<br />\ncomputing.</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/37031/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ },
+ "2081": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO questions.",
+    [
+     "60331",
+     "60622",
+     "60637"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT questions.",
+    [
+     "60644",
+     "60649",
+     "60651",
+     "60653",
+     "60664",
+     "60669",
+     "60672",
+     "60677",
+     "60684"
+    ]
+   ]
+  ],
+  "data": {
+   "60331": {
+    "rawtitle": "Define cloud computing service. Describe each of PaaS, SaaS and IaaS with suitable examples.",
+    "title": "<p><span style=\"font-weight: 400;\">Define cloud computing service. Describe each of PaaS, SaaS and IaaS with suitable examples.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60331/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60622": {
+    "rawtitle": "What is Map Reduce? Using an example, discuss how Map function, shuffling, and sorting, and Reduce function work in Map Reduce.",
+    "title": "<p><span style=\"font-weight: 400;\">What is Map Reduce? Using an example, discuss how Map function, shuffling, and sorting, and Reduce function work in Map Reduce.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60622/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60637": {
+    "rawtitle": "Describe the architecture of Aneka. Discuss how application services, foundation services, and fabric services are organized in Aneka.",
+    "title": "<p><span style=\"font-weight: 400;\">Describe the architecture of Aneka. Discuss how application services, foundation services, and fabric services are organized in Aneka.</span><span style=\"font-weight: 400;\"><br />\n</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60637/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60644": {
+    "rawtitle": "Explain the properties of cloud computing.",
+    "title": "<p><span style=\"font-weight: 400;\">Explain the properties of cloud computing.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60644/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60649": {
+    "rawtitle": "What are the challenges while adapting to the cloud computing environment?",
+    "title": "<p><span style=\"font-weight: 400;\">What are the challenges while adapting to the cloud computing environment?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60649/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60651": {
+    "rawtitle": "When do organizations have to adapt hybrid and community cloud deployment models?",
+    "title": "<p><span style=\"font-weight: 400;\">When do organizations have to adapt hybrid and community cloud deployment models?</span><span style=\"font-weight: 400;\"><br />\n</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60651/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60653": {
+    "rawtitle": "How and why cloud applications are designed using loosely coupled components?",
+    "title": "<p><span style=\"font-weight: 400;\">How and why cloud applications are designed using loosely coupled components?</span><span style=\"font-weight: 400;\"><br />\n</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60653/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60664": {
+    "rawtitle": "Discuss the various types of virtualizations.",
+    "title": "<p><span style=\"font-weight: 400;\">Discuss the various types of virtualizations.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60664/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60669": {
+    "rawtitle": "Describe the cloud security threat issues.",
+    "title": "<p><span style=\"font-weight: 400;\">Describe the cloud security threat issues.</span><span style=\"font-weight: 400;\"><br />\n</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60669/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60672": {
+    "rawtitle": "How is security monitoring done in the cloud?",
+    "title": "<p><span style=\"font-weight: 400;\">How is security monitoring done in the cloud?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60672/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60677": {
+    "rawtitle": "What are the various security mechanisms adapted to secure cloud environment?",
+    "title": "<p>What are the various security mechanisms adapted to secure cloud environment?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60677/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "60684": {
+    "rawtitle": "Describe the various scientific applications of cloud computing.",
+    "title": "<p><span style=\"font-weight: 400;\">Describe the various scientific applications of cloud computing.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/60684/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ },
+ "2082": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO questions",
+    [
+     "73616",
+     "73622",
+     "73551"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT questions",
+    [
+     "73552",
+     "73553",
+     "73554",
+     "73556",
+     "73558",
+     "73559",
+     "73560",
+     "73605",
+     "73617"
+    ]
+   ]
+  ],
+  "data": {
+   "73616": {
+    "rawtitle": "What is cloud? Discuss different types of clouds with their usages? What are the cloud service requirements?",
+    "title": "<p><span style=\"font-weight: 400;\">What is cloud? Discuss different types of clouds with their usages? What are the cloud service requirements?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73616/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73622": {
+    "rawtitle": "What is the significance of virtualization in cloud computing? Discuss the implementation levels of virtualization structures. What are the infrastructure requirements for virtualization?",
+    "title": "<p><span style=\"font-weight: 400;\">What is the significance of virtualization in cloud computing? Discuss the implementation levels of virtualization structures. What are the infrastructure requirements for virtualization?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73622/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73551": {
+    "rawtitle": "Differentiate task from thread. How the operations like map, shuffle & sort and reduce are executed in map reduce approach for solving problems? Illustrate with example.",
+    "title": "<p><span style=\"font-weight: 400;\">Differentiate task from thread. How the operations like map, shuffle &amp; sort and reduce are executed in map reduce approach for solving problems? Illustrate with example.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73551/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73552": {
+    "rawtitle": "Explain the evolution of cloud computing.",
+    "title": "<p><span style=\"font-weight: 400;\">Explain the evolution of cloud computing.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73552/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73553": {
+    "rawtitle": "What is SOA? Discuss why adoption of SOA is good while developing cloud applications.",
+    "title": "<p><span style=\"font-weight: 400;\">What is SOA? Discuss why adoption of SOA is good while developing cloud applications.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73553/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73554": {
+    "rawtitle": "Explain different types of hypervisors.",
+    "title": "<p><span style=\"font-weight: 400;\">Explain different types of hypervisors.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73554/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73556": {
+    "rawtitle": "Describe the security architecture design in cloud.",
+    "title": "<p><span style=\"font-weight: 400;\">Describe the security architecture design in cloud.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73556/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73558": {
+    "rawtitle": "Discuss the various security mechanisms that are implemented to secure a cloud.",
+    "title": "<p><span style=\"font-weight: 400;\">Discuss the various security mechanisms that are implemented to secure a cloud.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73558/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73559": {
+    "rawtitle": "Differentiate infrastructure as a service from platform as a service with examples.",
+    "title": "<p><span style=\"font-weight: 400;\">Differentiate infrastructure as a service from platform as a service with examples.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73559/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73560": {
+    "rawtitle": "What is Aneka container? Explain the components of Aneka Framework.",
+    "title": "<p><span style=\"font-weight: 400;\">What is Aneka container? Explain the components of Aneka Framework.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73560/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73605": {
+    "rawtitle": "What is azure shell? Explain about azure monitoring services.",
+    "title": "<p><span style=\"font-weight: 400;\">What is azure shell? Explain about azure monitoring services.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73605/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "73617": {
+    "rawtitle": "How are cloud platforms used in business and consumer applications?",
+    "title": "<p><span style=\"font-weight: 400;\">How are cloud platforms used in business and consumer applications?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/73617/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ },
+ "model-set": {
+  "groups": [
+   [
+    "Section A",
+    "Attempt any TWO questions.",
+    [
+     "61314",
+     "61321",
+     "61326"
+    ]
+   ],
+   [
+    "Section B",
+    "Attempt any EIGHT questions.",
+    [
+     "61333",
+     "61334",
+     "61335",
+     "61336",
+     "61337",
+     "61338",
+     "61339",
+     "61346",
+     "61342"
+    ]
+   ]
+  ],
+  "data": {
+   "61314": {
+    "rawtitle": "Define cloud. Describe the evolution of cloud. Mention the advantages of using cloud computing.",
+    "title": "<p><span style=\"font-weight: 400;\">Define cloud. Describe the evolution of cloud. Mention the advantages of using cloud computing.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61314/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61321": {
+    "rawtitle": "Describe the services provided under cloud computing. What are the benefits of virtualization?",
+    "title": "<p><span style=\"font-weight: 400;\">Describe the services provided under cloud computing. What are the benefits of virtualization?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61321/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61326": {
+    "rawtitle": "What is Map-Reduce Programming? Describe how enterprise batch processing is done using map-reduce.",
+    "title": "<p><span style=\"font-weight: 400;\">What is Map-Reduce Programming? Describe how enterprise batch processing is done using map-reduce.</span><span style=\"font-weight: 400;\"><br />\n</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61326/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61333": {
+    "rawtitle": "Describe cloud service requirements.",
+    "title": "<p><span style=\"font-weight: 400;\">Describe cloud service requirements.</span><span style=\"font-weight: 400;\"><br />\n</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61333/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61334": {
+    "rawtitle": "Differentiate public cloud from private cloud.",
+    "title": "<p><span style=\"font-weight: 400;\">Differentiate public cloud from private cloud.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61334/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61335": {
+    "rawtitle": "Discuss the different types of hypervisors.",
+    "title": "<p><span style=\"font-weight: 400;\">Discuss the different types of hypervisors.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61335/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61336": {
+    "rawtitle": "How is a thread different from a task? How is thread programming done?",
+    "title": "<p><span style=\"font-weight: 400;\">How is a thread different from a task? How is thread programming done?</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61336/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61337": {
+    "rawtitle": "Discuss the cloud security issues.",
+    "title": "<p><span style=\"font-weight: 400;\">Discuss the cloud security issues.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61337/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61338": {
+    "rawtitle": "What is a bucket in Amazon Simple Storage Service (S3)? How is addressing of a bucket done?",
+    "title": "<p><span style=\"font-weight: 400;\">What is a bucket in Amazon Simple Storage Service (S3)? How is addressing of a bucket done?</span><span style=\"font-weight: 400;\"><br />\n</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61338/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61339": {
+    "rawtitle": "Describe how cloud computing is used in business and consumer applications.",
+    "title": "<p><span style=\"font-weight: 400;\">Describe how cloud computing is used in business and consumer applications.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61339/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61346": {
+    "rawtitle": "Describe the types of services hosted in Aneka container.",
+    "title": "<p><span style=\"font-weight: 400;\">Describe the types of services hosted in Aneka container.</span></p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61346/",
+    "limit": false,
+    "youtube_embed_url": ""
+   },
+   "61342": {
+    "rawtitle": "How is virtual machine security enforced ?",
+    "title": "<p>How is virtual machine security enforced ?</p>\n",
+    "answer": "",
+    "link": "https://hamrocsit.com/question/61342/",
+    "limit": false,
+    "youtube_embed_url": ""
+   }
+  }
+ }
+}

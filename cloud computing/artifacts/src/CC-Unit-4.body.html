@@ -1,0 +1,406 @@
+<!-- title: Cloud Unit 4 · Programming Models -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Introduction to Cloud Computing · CSC481 · Unit 4 of 6</span></div>
+  <h1>Cloud Programming Models</h1>
+  <p class="lead">Three ways to make a program use many processors at once: threads, tasks and MapReduce. What each is, how it is done, a fully worked MapReduce example, its parallel efficiency, and batch processing with Hadoop.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 12 hrs</span>
+    <span class="chip hot">MapReduce: 10-mark question in 2081, 2082, Model Set</span>
+    <span class="chip hot">Every Group A in 2079–2082 has a Unit 4 question</span>
+    <span class="chip">Notes: CC-Unit-4.pdf (6 pages)</span>
+  </div>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+    <span><span class="st s0">no star</span> background</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#thread"><span>1. Thread programming (+ why multithreading)</span><span class="st">★★★</span></a></li>
+    <li><a href="#task"><span>2. Task programming + thread vs task</span><span class="st">★★</span></a></li>
+    <li><a href="#mapreduce"><span>3. MapReduce: map → shuffle &amp; sort → reduce</span><span class="st">★★★</span></a></li>
+    <li><a href="#example"><span>4. Worked example: word count</span><span class="st">★★★</span></a></li>
+    <li><a href="#efficiency"><span>5. Parallel efficiency of MapReduce</span><span class="st">★</span></a></li>
+    <li><a href="#batch"><span>6. Enterprise batch processing with MapReduce</span><span class="st">★★</span></a></li>
+    <li><a href="#compare"><span>7. Thread vs task vs MapReduce</span><span class="st">★★★</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic t3" id="thread">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>Thread programming</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2080 A ("What is a thread? Why multithreading? How is thread programming done in cloud?") · Model Set B · 2082 A (thread vs task)</span></div>
+  </header>
+  <p>A program (a <b>process</b>) is like a kitchen. A <b>thread</b> is one cook. With one cook, dishes are made one after another. With four cooks in the same kitchen (sharing the same fridge and stove = the same memory), four dishes are made at once. But the cooks must not grab the same pan at the same time: that is <b>synchronization</b>.</p>
+  <div class="def">A <b>thread</b> is a <b>lightweight unit of execution within a process</b>: a sequence of instructions the CPU can execute independently. A <b>process</b> is an instance of a running program with its own memory and resources. <b>Threads of the same process share its memory space and resources.</b></div>
+  <div class="def"><b>Thread programming</b> is the technique of running <b>multiple threads concurrently within a single process</b>. In the cloud it means using threads to achieve concurrency and parallelism, so different parts of an application run at the same time. This improves <b>performance, scalability and responsiveness</b> and uses computing resources efficiently.</div>
+  <h3>Why is multithreading used?</h3>
+  <ol>
+    <li><b>Parallelism / speed:</b> on multi-core CPUs (and many cloud nodes) threads truly run at the same time, so the job finishes faster.</li>
+    <li><b>Responsiveness:</b> one thread serves the user while others do slow work (I/O, network) in the background.</li>
+    <li><b>Resource sharing:</b> threads share the process's memory, so communication is cheap.</li>
+    <li><b>Economy:</b> creating and switching threads is much cheaper than creating processes.</li>
+    <li><b>Better utilization and scalability:</b> idle CPU time during I/O waits is used by other threads; a server can handle many clients (one thread per request).</li>
+  </ol>
+  <h3>How is thread programming done? (your notes) <small>(also asked as "life cycle of a thread")</small></h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 200" role="img" aria-label="Thread life cycle. New, after start becomes Runnable (ready). The scheduler moves it to Running. Running can go to Waiting or Blocked on a lock, I/O or sleep, then back to Runnable. Running goes to Terminated when finished.">
+      <defs><marker id="u4t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <rect class="boxs" x="10" y="40" width="100" height="44" rx="22"/><text x="60" y="67" font-weight="700">New</text>
+        <rect class="boxs" x="165" y="40" width="120" height="44" rx="22"/><text x="225" y="62" font-weight="700">Runnable</text><text x="225" y="76" font-size="10">(ready)</text>
+        <rect class="hl" x="345" y="40" width="120" height="44" rx="22"/><text x="405" y="67" font-weight="700">Running</text>
+        <rect class="boxs" x="530" y="40" width="120" height="44" rx="22"/><text x="590" y="67" font-weight="700">Terminated</text>
+        <rect class="boxs" x="255" y="140" width="140" height="44" rx="22"/><text x="325" y="160" font-weight="700">Waiting / Blocked</text><text x="325" y="175" font-size="10">lock · I/O · sleep</text>
+        <line class="ln" x1="110" y1="62" x2="163" y2="62" marker-end="url(#u4t)"/><text x="137" y="54" font-size="10.5">start()</text>
+        <line class="ln" x1="285" y1="56" x2="343" y2="56" marker-end="url(#u4t)"/><text x="314" y="48" font-size="10.5">scheduled</text>
+        <line class="ln" x1="343" y1="72" x2="287" y2="72" marker-end="url(#u4t)"/><text x="314" y="96" font-size="10.5">time slice over</text>
+        <line class="ln" x1="465" y1="62" x2="528" y2="62" marker-end="url(#u4t)"/><text x="497" y="54" font-size="10.5">done</text>
+        <line class="ln" x1="420" y1="84" x2="370" y2="138" marker-end="url(#u4t)"/><text x="440" y="120" font-size="10.5" text-anchor="start">wait for lock / I/O</text>
+        <line class="ln" x1="290" y1="138" x2="225" y2="86" marker-end="url(#u4t)"/><text x="200" y="125" font-size="10.5" text-anchor="end">notified / I/O done</text>
+      </g>
+    </svg></div>
+    <figcaption>Life cycle of a thread. The five steps below map onto it: create (New), execute (Runnable ↔ Running), synchronize and communicate (Waiting), terminate.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Thread creation:</b> threads are created by the OS or by the language's thread library (e.g. <code>new Thread(...)</code> in Java, <code>threading.Thread</code> in Python).</li>
+    <li><b>Thread synchronization:</b> threads access shared resources, so <b>locks, mutexes, semaphores and condition variables</b> prevent conflicts (race conditions) and keep data consistent.</li>
+    <li><b>Thread execution:</b> the scheduler decides the order and duration of each thread's run using <b>priority, time slicing</b> and resource availability.</li>
+    <li><b>Thread communication:</b> through <b>shared memory</b> or <b>message passing</b>.</li>
+    <li><b>Thread termination:</b> explicitly by the program, or automatically by the OS when the thread finishes.</li>
+  </ol>
+  <h3>Thread programming in the cloud</h3>
+  <p>In a cloud, the "threads" can be spread across many machines. For example, the <b>Aneka</b> platform (Unit 6) offers a <b>thread programming model</b>: the developer writes ordinary-looking threads, and Aneka runs each one on a different cloud node and collects the results. It suits <b>embarrassingly parallel</b> jobs such as rendering frames or running independent simulations.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Steps: <b>"Create, Synchronize, Execute, Communicate, Terminate"</b> = <b>"Cats Sleep Every Calm Tuesday"</b>.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (2080 A: thread + why multithreading + how in cloud)</span>
+    <ol>
+      <li>Define thread and process (2 marks).</li>
+      <li>Why multithreading: 4–5 points (3 marks).</li>
+      <li>How it is done: life-cycle figure + the five steps + one line on cloud (Aneka threads on many nodes) (5 marks).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="task">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Task programming, and thread vs task</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 A [3 marks] "Differentiate task from thread" · Model Set B "How is a thread different from a task?"</span></div>
+  </header>
+  <p>With threads, <i>you</i> manage the cooks. With tasks, you only write a list of dishes and which dish needs which (dependencies). A <b>head chef (task scheduler)</b> decides which cook makes which dish and when. You never touch the cooks directly.</p>
+  <div class="def"><b>Task programming</b> is a parallel-programming approach in which <b>tasks, not threads, are the basic unit of work</b>. A task is an independent unit of work. The programmer defines tasks and their dependencies, and a <b>task scheduler</b> decides the order of execution and maps tasks onto available threads / processors.</div>
+  <h3>Key concepts (your notes)</h3>
+  <ol>
+    <li><b>Task definition:</b> tasks are discrete units of work defined with language constructs or libraries (e.g. Java <code>ExecutorService</code>, .NET Task Parallel Library, Python <code>concurrent.futures</code>, Aneka tasks).</li>
+    <li><b>Task dependencies:</b> a task may need another task's output before it can start.</li>
+    <li><b>Task scheduler:</b> analyses the dependencies and schedules ready tasks on available resources.</li>
+  </ol>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="Task graph: tasks A and B have no dependencies and run in parallel. Task C needs A. Task D needs both B and C. A task scheduler maps ready tasks onto a pool of worker threads.">
+      <defs><marker id="u4k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <circle class="boxs" cx="40" cy="45" r="22"/><text x="40" y="50" font-weight="700">A</text>
+        <circle class="boxs" cx="40" cy="125" r="22"/><text x="40" y="130" font-weight="700">B</text>
+        <circle class="boxs" cx="140" cy="45" r="22"/><text x="140" y="50" font-weight="700">C</text>
+        <circle class="hl" cx="230" cy="90" r="22"/><text x="230" y="95" font-weight="700">D</text>
+        <line class="ln" x1="62" y1="45" x2="116" y2="45" marker-end="url(#u4k)"/>
+        <line class="ln" x1="160" y1="56" x2="208" y2="81" marker-end="url(#u4k)"/>
+        <line class="ln" x1="62" y1="121" x2="208" y2="96" marker-end="url(#u4k)"/>
+        <text x="135" y="160" font-size="10.5" class="muted">task graph (arrows = "needs output of")</text>
+        <rect class="hl" x="300" y="62" width="130" height="56" rx="8"/><text x="365" y="86" font-weight="700">Task scheduler</text><text x="365" y="103" font-size="10.5">runs ready tasks</text>
+        <line class="ln" x1="258" y1="90" x2="298" y2="90" marker-end="url(#u4k)"/>
+        <rect class="box" x="480" y="15" width="150" height="140" rx="8"/><text x="555" y="35" font-size="11" class="muted">thread pool / processors</text>
+        <rect class="boxs" x="495" y="45" width="120" height="28" rx="5"/><text x="555" y="64">Worker 1</text>
+        <rect class="boxs" x="495" y="80" width="120" height="28" rx="5"/><text x="555" y="99">Worker 2</text>
+        <rect class="boxs" x="495" y="115" width="120" height="28" rx="5"/><text x="555" y="134">Worker 3</text>
+        <line class="ln" x1="430" y1="90" x2="478" y2="90" marker-end="url(#u4k)"/>
+      </g>
+    </svg></div>
+    <figcaption>A and B start at once; C waits for A; D waits for B and C. The scheduler, not the programmer, assigns tasks to threads.</figcaption>
+  </figure>
+  <h3>Advantages of task programming (your notes)</h3>
+  <ul>
+    <li><b>No explicit threading:</b> tasks are created, not threads.</li>
+    <li>Tasks are scheduled onto processors so the code <b>scales to the number of available processors</b>.</li>
+    <li>Many algorithms written as tasks can run at the same time without much performance loss.</li>
+    <li>Complex problems are solved <b>without traditional synchronization tools</b> (mutexes, condition variables).</li>
+    <li>Task functions are simple.</li>
+  </ul>
+  <h3>Thread vs task <small>(the 3-mark comparison)</small></h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>Thread</th><th>Task</th></tr></thead>
+    <tbody>
+      <tr><th>What it is</th><td>An OS-level unit of execution (a path of instructions)</td><td>A logical unit of work (what to do)</td></tr>
+      <tr><th>Who manages it</th><td>The programmer creates, starts, joins and stops threads</td><td>A task scheduler / runtime maps tasks onto a pool of threads</td></tr>
+      <tr><th>Level</th><td>Low-level</td><td>High-level abstraction (built on threads)</td></tr>
+      <tr><th>Synchronization</th><td>Explicit: locks, mutexes, semaphores</td><td>Implicit: through declared dependencies</td></tr>
+      <tr><th>Communication</th><td>Shared memory</td><td>Message passing / task results (futures)</td></tr>
+      <tr><th>Scaling</th><td>Fixed number chosen by programmer; limited</td><td>Automatically scales to available processors</td></tr>
+      <tr><th>Cost</th><td>Creating many threads is expensive</td><td>Thousands of tasks are cheap (threads are reused)</td></tr>
+      <tr><th>Return value</th><td>Usually none directly</td><td>A task can return a result</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Thread = the worker. Task = the job.</b> You hire and manage workers yourself; you just hand jobs to a scheduler.</p></div>
+</section>
+
+<!-- 3 -->
+<section class="topic t3" id="mapreduce">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>MapReduce programming</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked as 10-mark questions: 2081 A [2+8] · 2082 A [3+7] · Model Set A</span></div>
+  </header>
+  <p>You must count how often every word appears in a billion web pages. One computer would take months. MapReduce gives each of 1,000 machines a slice of pages. Each machine writes down "word, 1" for every word it sees (<b>map</b>). The system then gathers all the slips for the same word together (<b>shuffle &amp; sort</b>). Finally, one machine per group of words adds up the slips (<b>reduce</b>). The programmer writes only two small functions; the framework handles distribution, failures and data movement.</p>
+  <div class="def"><b>MapReduce</b> is a <b>programming model and framework for processing and analysing large data sets in parallel on a distributed cluster</b> (typically in the cloud). It was introduced by <b>Google</b> (2004). A computation is written as two functions: <b>map</b>, which turns input records into intermediate <b>key-value pairs</b>, and <b>reduce</b>, which combines all values that share a key. Implementations: <b>Apache Hadoop</b>, Apache Spark.</div>
+  <h3>The phases</h3>
+  <ol>
+    <li><b>Input split:</b> the input (in a distributed file system such as HDFS) is divided into chunks (e.g. 128 MB blocks). Each chunk goes to one map task.</li>
+    <li><b>Map phase:</b> each map task applies the <b>map function</b> to every record of its chunk and emits <b>intermediate key-value pairs</b>: <code>map(k1, v1) → list(k2, v2)</code>. Map tasks run in parallel and independently. Output is written to the mapper's local disk.</li>
+    <li><b>(Optional) combine:</b> a mini-reduce on the mapper's own output to cut network traffic (e.g. add up local counts).</li>
+    <li><b>Shuffle:</b> intermediate pairs are <b>partitioned by key</b> (e.g. <code>hash(key) mod R</code>) and transferred over the network so that <b>all pairs with the same key go to the same reducer</b>.</li>
+    <li><b>Sort:</b> each reducer sorts its incoming pairs by key and <b>groups the values</b> of each key into a list: <code>(k2, [v2, v2, …])</code>.</li>
+    <li><b>Reduce phase:</b> each reduce task applies the <b>reduce function</b> to every key and its value list, performing aggregation or summarization: <code>reduce(k2, list(v2)) → list(v3)</code>.</li>
+    <li><b>Output:</b> reducers write the final results to the distributed file system.</li>
+  </ol>
+  <h3>How a MapReduce job runs (master and workers)</h3>
+  <p>A <b>master</b> node (Hadoop: JobTracker / YARN ResourceManager) splits the job into M map tasks and R reduce tasks and assigns them to idle <b>worker</b> nodes, preferring a worker that already stores the data chunk (<b>data locality</b>: move the computation to the data). Workers send regular <b>status updates (heartbeats)</b> to the master. If a worker fails, the master <b>re-runs its tasks on another worker</b>; this is how MapReduce is fault tolerant.</p>
+  <h3>Advantages (your notes + more)</h3>
+  <ul>
+    <li><b>Fault tolerant:</b> handles node failure by re-executing tasks; each node reports status to the master regularly.</li>
+    <li>Processes GBs–TBs of <b>unstructured</b> data in minutes.</li>
+    <li><b>Scalable:</b> add more nodes to process more data.</li>
+    <li><b>Simple:</b> programmer writes only map and reduce; parallelism, distribution and recovery are automatic.</li>
+    <li><b>Cheap:</b> runs on clusters of commodity machines; data locality saves network bandwidth.</li>
+  </ul>
+  <p><b>Uses:</b> batch processing, log analysis, web indexing (Google's original use), data transformation (ETL), counting and statistics, inverted indexes, recommendation preprocessing.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Split → Map → Shuffle → Sort → Reduce"</b> = <b>"Some Monkeys Steal Sweet Rambutans"</b>. Map = <i>tag each item</i>, shuffle &amp; sort = <i>group the tags</i>, reduce = <i>total each group</i>.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="topic t3" id="example">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Worked example: word count with MapReduce</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">"Using an example, discuss how map, shuffling and sorting, and reduce work" (2081 A) · "Illustrate with example" (2082 A)</span></div>
+  </header>
+  <p>⚠ Your notes have no worked example, but both 10-mark questions demand one. Learn this one and draw it every time.</p>
+  <p><b>Problem:</b> count how many times each word occurs in this input of three lines:<br><code>Deer Bear River</code> · <code>Car Car River</code> · <code>Deer Car Bear</code></p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 860 330" role="img" aria-label="Word count. Input of three lines is split into three chunks. Each map task emits word,1 pairs. Shuffle and sort groups them by key: Bear 1,1; Car 1,1,1; Deer 1,1; River 1,1. Reduce tasks sum each list: Bear 2, Car 3, Deer 2, River 2. Final output is these four counts.">
+      <defs><marker id="u4m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle" font-weight="700">
+        <text x="55" y="16">Input</text><text x="185" y="16">Split</text><text x="335" y="16">Map</text><text x="520" y="16">Shuffle &amp; sort</text><text x="690" y="16">Reduce</text><text x="805" y="16">Output</text>
+      </g>
+      <g font-size="11.5" text-anchor="middle">
+        <rect class="box" x="8" y="110" width="95" height="90" rx="6"/>
+        <text x="55" y="140">Deer Bear River</text><text x="55" y="160">Car Car River</text><text x="55" y="180">Deer Car Bear</text>
+
+        <rect class="boxs" x="130" y="40" width="110" height="34" rx="5"/><text x="185" y="62">Deer Bear River</text>
+        <rect class="boxs" x="130" y="138" width="110" height="34" rx="5"/><text x="185" y="160">Car Car River</text>
+        <rect class="boxs" x="130" y="236" width="110" height="34" rx="5"/><text x="185" y="258">Deer Car Bear</text>
+        <line class="ln" x1="103" y1="140" x2="128" y2="60" marker-end="url(#u4m)"/>
+        <line class="ln" x1="103" y1="155" x2="128" y2="155" marker-end="url(#u4m)"/>
+        <line class="ln" x1="103" y1="170" x2="128" y2="250" marker-end="url(#u4m)"/>
+
+        <rect class="hl" x="280" y="26" width="110" height="64" rx="5"/><text x="335" y="44">(Deer, 1)</text><text x="335" y="61">(Bear, 1)</text><text x="335" y="78">(River, 1)</text>
+        <rect class="hl" x="280" y="124" width="110" height="64" rx="5"/><text x="335" y="142">(Car, 1)</text><text x="335" y="159">(Car, 1)</text><text x="335" y="176">(River, 1)</text>
+        <rect class="hl" x="280" y="222" width="110" height="64" rx="5"/><text x="335" y="240">(Deer, 1)</text><text x="335" y="257">(Car, 1)</text><text x="335" y="274">(Bear, 1)</text>
+        <line class="ln" x1="240" y1="57" x2="278" y2="57" marker-end="url(#u4m)"/>
+        <line class="ln" x1="240" y1="155" x2="278" y2="155" marker-end="url(#u4m)"/>
+        <line class="ln" x1="240" y1="253" x2="278" y2="253" marker-end="url(#u4m)"/>
+
+        <rect class="boxs" x="455" y="30" width="130" height="34" rx="5"/><text x="520" y="52">Bear → [1, 1]</text>
+        <rect class="boxs" x="455" y="100" width="130" height="34" rx="5"/><text x="520" y="122">Car → [1, 1, 1]</text>
+        <rect class="boxs" x="455" y="170" width="130" height="34" rx="5"/><text x="520" y="192">Deer → [1, 1]</text>
+        <rect class="boxs" x="455" y="240" width="130" height="34" rx="5"/><text x="520" y="262">River → [1, 1]</text>
+        <g class="muted">
+          <line class="ln dash" x1="390" y1="61" x2="453" y2="47"/><line class="ln dash" x1="390" y1="274" x2="453" y2="51"/>
+          <line class="ln dash" x1="390" y1="142" x2="453" y2="114"/><line class="ln dash" x1="390" y1="159" x2="453" y2="117"/><line class="ln dash" x1="390" y1="257" x2="453" y2="121"/>
+          <line class="ln dash" x1="390" y1="44" x2="453" y2="184"/><line class="ln dash" x1="390" y1="240" x2="453" y2="190"/>
+          <line class="ln dash" x1="390" y1="78" x2="453" y2="254"/><line class="ln dash" x1="390" y1="176" x2="453" y2="258"/>
+        </g>
+
+        <rect class="hl" x="630" y="30" width="120" height="34" rx="5"/><text x="690" y="52">(Bear, 2)</text>
+        <rect class="hl" x="630" y="100" width="120" height="34" rx="5"/><text x="690" y="122">(Car, 3)</text>
+        <rect class="hl" x="630" y="170" width="120" height="34" rx="5"/><text x="690" y="192">(Deer, 2)</text>
+        <rect class="hl" x="630" y="240" width="120" height="34" rx="5"/><text x="690" y="262">(River, 2)</text>
+        <line class="ln" x1="585" y1="47" x2="628" y2="47" marker-end="url(#u4m)"/>
+        <line class="ln" x1="585" y1="117" x2="628" y2="117" marker-end="url(#u4m)"/>
+        <line class="ln" x1="585" y1="187" x2="628" y2="187" marker-end="url(#u4m)"/>
+        <line class="ln" x1="585" y1="257" x2="628" y2="257" marker-end="url(#u4m)"/>
+
+        <rect class="box" x="770" y="100" width="82" height="104" rx="6"/>
+        <text x="811" y="125">Bear 2</text><text x="811" y="147">Car 3</text><text x="811" y="169">Deer 2</text><text x="811" y="191">River 2</text>
+        <line class="ln" x1="750" y1="47" x2="780" y2="98" marker-end="url(#u4m)"/>
+        <line class="ln" x1="750" y1="257" x2="780" y2="206" marker-end="url(#u4m)"/>
+        <line class="ln" x1="750" y1="117" x2="768" y2="130"/><line class="ln" x1="750" y1="187" x2="768" y2="175"/>
+        <text x="430" y="318" font-size="11" class="muted">dashed lines: every (word, 1) pair travels to the reducer that owns its key</text>
+      </g>
+    </svg></div>
+    <figcaption>The whole MapReduce word-count flow. Draw this figure in the exam; it earns most of the marks by itself.</figcaption>
+  </figure>
+  <h3>Step by step</h3>
+  <ol>
+    <li><b>Split:</b> the input is divided into three splits, one line each, and given to three map tasks.</li>
+    <li><b>Map:</b> each mapper reads its line and, for each word, emits <code>(word, 1)</code>. Mapper 2 emits (Car,1), (Car,1), (River,1).</li>
+    <li><b>Shuffle:</b> pairs are sent across the network so that all pairs with the same key reach the same reducer (e.g. reducer 1 gets Bear and Car, reducer 2 gets Deer and River).</li>
+    <li><b>Sort:</b> each reducer sorts by key and groups values: <code>Bear → [1,1]</code>, <code>Car → [1,1,1]</code>, <code>Deer → [1,1]</code>, <code>River → [1,1]</code>.</li>
+    <li><b>Reduce:</b> each reducer sums the list: <code>(Bear,2) (Car,3) (Deer,2) (River,2)</code>.</li>
+    <li><b>Output:</b> results are written to HDFS.</li>
+  </ol>
+  <h3>The two functions (pseudo-code)</h3>
+<pre><code>map(String key, String line):        // key = line offset, value = line text
+    for each word w in line:
+        emit(w, 1)
+
+reduce(String word, Iterator counts): // counts = [1, 1, 1, ...]
+    sum = 0
+    for each c in counts:
+        sum = sum + c
+    emit(word, sum)</code></pre>
+  <p><b>Another quick example</b> (if asked for a "real" one): <i>maximum temperature per year</i> from weather logs. Map emits <code>(year, temperature)</code> for each reading; shuffle &amp; sort groups <code>1950 → [22, 31, 18]</code>; reduce emits <code>(1950, 31)</code> by taking the maximum.</p>
+  <div class="exam"><span class="lbl">How to write it in the exam (2081 A [2+8], 2082 A [7])</span>
+    <ol>
+      <li>Definition of MapReduce (2): Google, large data, parallel, key-value, map + reduce, Hadoop.</li>
+      <li>Explain each phase in 2–3 lines: split, map, shuffle, sort, reduce (Topic 3).</li>
+      <li>Draw the word-count figure and walk through it (4–5 marks).</li>
+      <li>Add the pseudo-code and one line on fault tolerance (master re-runs failed tasks).</li>
+      <li>In 2082 the first 3 marks are "thread vs task": use the table in Topic 2.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="efficiency">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>Parallel efficiency of MapReduce</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Asked: 2079 A ("What does parallel efficiency of map-reduce mean?" ~4 marks)</span></div>
+  </header>
+  <div class="def"><b>Parallel efficiency</b> of MapReduce is how <b>effectively the computational resources are used and how much speed-up is achieved</b> when a MapReduce job runs on a distributed system. It measures how well the job scales with more processors.<br><b>Parallel efficiency = (actual speed-up ÷ number of processors) × 100%</b>, where speed-up = time on one processor ÷ time on P processors. 100% means every processor is fully used, which is hard to reach in practice.</div>
+  <h3>Derivation (your notes)</h3>
+  <p><b>Assume:</b> input data size <b>D</b>; the map output is <b>σ times</b> the input (σD); <b>P</b> processors, each acting as mapper and then reducer; useful work <b>wD</b>; <b>c</b> = cost constant for reading/writing a unit of data.</p>
+  <ol>
+    <li>Useful work per processor: <b>wD / P</b>.</li>
+    <li>After map, each mapper <b>writes σD / P</b> to its local disk. Overhead: c·σD/P.</li>
+    <li>Each reducer needs one P-th of every mapper's output: σD/P² from each of P mappers, so it <b>reads (σD/P²) × P = σD/P</b>. Overhead: c·σD/P.</li>
+    <li>Total overhead per processor = <b>2c·σD / P</b>.</li>
+  </ol>
+  <div class="def" style="text-align:center">
+    E<sub>MR</sub> = wD ÷ [ P · ( wD/P + 2cσD/P ) ] = <b>1 ÷ ( 1 + 2cσ / w )</b>
+  </div>
+  <p><b>Meaning:</b> E<sub>MR</sub> does <b>not depend on P</b>, so MapReduce is <b>scalable</b>: adding processors does not lower efficiency. It approaches 1 when the useful work per data item w is large compared to the data-movement cost cσ.</p>
+  <h3>Word-count case</h3>
+  <p><b>n</b> documents, <b>m</b> distinct words, each occurring <b>f</b> times per document on average, so D = nmf. Each of the P mappers produces at most m partial counts, so map output = mP and σ = mP / nmf = <b>P / nf</b>.</p>
+  <div class="def" style="text-align:center">E<sub>MR</sub> = 1 ÷ ( 1 + 2cP / (w·nf) ) ≈ <b>1 ÷ ( 1 + 2P / nf )</b> (taking c ≈ w)</div>
+  <p><b>Conclusion:</b> efficiency is high when <b>n/P is very large</b>, i.e. many documents per processor, as expected for a parallel algorithm.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Write once, read once"</b>: each processor writes σD/P and reads σD/P, giving the <b>2</b> in 2cσ/w.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="batch">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Enterprise batch processing using MapReduce</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: Model Set A ("Describe how enterprise batch processing is done using map-reduce")</span></div>
+  </header>
+  <p>Enterprise data grows exponentially: bioinformatics databases hold terabytes; an e-commerce site records millions of transactions a month. The data is mined not only for billing but also for events, trends and patterns. A single server cannot handle that volume.</p>
+  <div class="def"><b>Batch processing</b> is an automated job that runs <b>periodically</b> (end of day, week or month) on a <b>group of accumulated records (a batch)</b>. It reads batch data, usually from a database or file system, processes it, and saves the results to the same or another database. Once started, it needs <b>no user participation</b>.</div>
+  <p><b>MapReduce</b> lets developers write code that runs on numerous nodes <b>without worrying about fault tolerance, reliability, synchronization or availability</b>. <b>Apache Hadoop MapReduce is the most widely used batch-processing framework.</b></p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 190" role="img" aria-label="Day-wise batch processing. Input data collected on day 1 is processed by a MapReduce batch run on day 2; day 2's input is processed on day 3; and so on until day N. A time log triggers each run.">
+      <defs><marker id="u4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <text x="20" y="36" text-anchor="start" font-size="11" class="muted">batch runs</text>
+        <rect class="hl" x="150" y="45" width="110" height="44" rx="6"/><text x="205" y="63" font-weight="700">Process data</text><text x="205" y="79">Day 2 run</text>
+        <rect class="hl" x="290" y="45" width="110" height="44" rx="6"/><text x="345" y="63" font-weight="700">Process data</text><text x="345" y="79">Day 3 run</text>
+        <rect class="hl" x="520" y="45" width="110" height="44" rx="6"/><text x="575" y="63" font-weight="700">Process data</text><text x="575" y="79">Day N run</text>
+        <text x="460" y="72" font-size="14">· · ·</text>
+        <text x="20" y="128" text-anchor="start" font-size="11" class="muted">input collected</text>
+        <rect class="boxs" x="40" y="135" width="100" height="40" rx="6"/><text x="90" y="153">Input data</text><text x="90" y="168">Day 1</text>
+        <rect class="boxs" x="180" y="135" width="100" height="40" rx="6"/><text x="230" y="153">Input data</text><text x="230" y="168">Day 2</text>
+        <rect class="boxs" x="400" y="135" width="100" height="40" rx="6"/><text x="450" y="153">Input data</text><text x="450" y="168">Day N−1</text>
+        <text x="340" y="160" font-size="14">· · ·</text>
+        <line class="ln" x1="120" y1="135" x2="190" y2="91" marker-end="url(#u4b)"/>
+        <line class="ln" x1="260" y1="135" x2="330" y2="91" marker-end="url(#u4b)"/>
+        <line class="ln" x1="480" y1="135" x2="555" y2="91" marker-end="url(#u4b)"/>
+        <rect class="box dash" x="545" y="135" width="95" height="40" rx="6"/><text x="592" y="159">Time log</text>
+        <line class="ln" x1="600" y1="135" x2="590" y2="91" marker-end="url(#u4b)"/>
+      </g>
+    </svg></div>
+    <figcaption>Data processing with Hadoop MapReduce: each day's input is processed in the next scheduled batch run, triggered by a time log / scheduler.</figcaption>
+  </figure>
+  <h3>How it is done (steps)</h3>
+  <ol>
+    <li><b>Collect:</b> during the period, transactions, logs and records are accumulated and loaded into HDFS (the batch).</li>
+    <li><b>Schedule:</b> at the end of the period, a scheduler (time log, cron, Oozie) starts the MapReduce job automatically.</li>
+    <li><b>Map:</b> the batch is split across many nodes; mappers extract key-value pairs (e.g. <code>(productID, saleAmount)</code>).</li>
+    <li><b>Shuffle &amp; sort:</b> pairs are grouped by key.</li>
+    <li><b>Reduce:</b> reducers aggregate (e.g. total sales per product, bills per customer, error counts per server).</li>
+    <li><b>Store and report:</b> results go to a database / data warehouse for billing, reports and trend analysis. The framework re-runs failed tasks automatically.</li>
+  </ol>
+  <p><b>Example:</b> an e-commerce company runs a nightly job over the day's 5 million orders to compute sales per product and per region, flag fraud patterns, and generate customer bills.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Batch processing = <b>"collect all day, crunch all night"</b>: wait, then do everything periodically.</p></div>
+</section>
+
+<!-- 7 -->
+<section class="topic t3" id="compare">
+  <header>
+    <span class="eyebrow">Topic 7</span>
+    <h2>Comparison: thread vs task vs MapReduce</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2079 A ("compare between thread, task and map-reduce") · thread vs task in 2082 A and Model Set B</span></div>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th>Feature</th><th>Thread</th><th>Task</th><th>MapReduce</th></tr></thead>
+    <tbody>
+      <tr><th>Parallelism</th><td>Concurrent execution</td><td>Concurrent execution</td><td>Distributed execution</td></tr>
+      <tr><th>Unit of work</th><td>Thread</td><td>Task</td><td>Map and reduce functions on key-value pairs</td></tr>
+      <tr><th>Communication</th><td>Shared memory</td><td>Message passing</td><td>Message passing (files over network)</td></tr>
+      <tr><th>Synchronization</th><td>Explicit</td><td>Implicit</td><td>Implicit</td></tr>
+      <tr><th>Programming model</th><td>Low-level</td><td>High-level</td><td>High-level</td></tr>
+      <tr><th>Fault tolerance</th><td>None built in</td><td>None built in</td><td>Built in (re-runs failed tasks)</td></tr>
+      <tr><th>Scalability</th><td>Limited</td><td>Moderate</td><td>High</td></tr>
+      <tr><th>Data processing</th><td>Small-scale</td><td>Moderate-scale</td><td>Large-scale</td></tr>
+      <tr><th>Use cases</th><td>Multithreaded applications</td><td>Asynchronous programming</td><td>Big-data processing</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Small → medium → big: <b>Thread (one machine, shared memory) → Task (scheduler decides) → MapReduce (whole cluster, fault tolerant)</b>.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (2079 A: parallel efficiency + comparison)</span>
+    <ol><li>Parallel efficiency: definition + formula (speed-up / P × 100) + E<sub>MR</sub> = 1/(1 + 2cσ/w) with one line of meaning (4 marks). Comparison: the full table (6 marks).</li></ol>
+  </div>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Thread</b> = lightweight unit of execution in a process; threads share memory. Multithreading: speed, responsiveness, sharing, economy, utilization.</li>
+      <li>Thread programming: <b>create → synchronize (locks, mutexes, semaphores) → execute (scheduler) → communicate → terminate.</b></li>
+      <li><b>Task</b> = unit of work; a <b>task scheduler</b> maps tasks with dependencies onto threads. No explicit threading or locks; scales to processors.</li>
+      <li><b>MapReduce</b> (Google; Hadoop, Spark): split → <b>map</b> (key-value pairs) → <b>shuffle</b> (same key, same reducer) → <b>sort</b> (group values) → <b>reduce</b> (aggregate) → output.</li>
+      <li>Word count: (Deer,1)(Bear,1)… → Bear [1,1], Car [1,1,1]… → Bear 2, Car 3, Deer 2, River 2.</li>
+      <li>Master assigns tasks, uses data locality, re-runs failed tasks: <b>fault tolerant</b>.</li>
+      <li><b>Parallel efficiency</b> = speed-up / P. E<sub>MR</sub> = 1/(1 + 2cσ/w), independent of P. Word count: 1/(1 + 2P/nf), high when n/P is large.</li>
+      <li><b>Batch processing</b>: collect, then periodically process the batch with Hadoop MapReduce; no user participation.</li>
+      <li>Thread vs task vs MapReduce: shared memory / message passing; explicit / implicit sync; limited / moderate / high scalability; only MapReduce is fault tolerant.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>Input "a b a" and "b c". What does the shuffle &amp; sort phase produce?</summary><div class="ans"><p><code>a → [1,1]</code>, <code>b → [1,1]</code>, <code>c → [1]</code>. Reduce then gives (a,2) (b,2) (c,1).</p></div></details>
+    <details><summary>What guarantees that all counts of the same word reach the same reducer?</summary><div class="ans"><p>The <b>partitioner</b> in the shuffle phase: e.g. hash(key) mod R chooses the reducer, so equal keys always go to the same one.</p></div></details>
+    <details><summary>Why does E<sub>MR</sub> not fall as P grows?</summary><div class="ans"><p>Both the useful work (wD/P) and the overhead (2cσD/P) are divided by P, so P cancels: E<sub>MR</sub> = 1/(1 + 2cσ/w).</p></div></details>
+    <details><summary>Which needs explicit locks: threads or tasks?</summary><div class="ans"><p><b>Threads.</b> Tasks synchronize implicitly through declared dependencies handled by the scheduler.</p></div></details>
+    <details><summary>Name four synchronization mechanisms for threads.</summary><div class="ans"><p>Locks, mutexes, semaphores and condition variables.</p></div></details>
+    <details><summary>What does a combiner do?</summary><div class="ans"><p>A local mini-reduce on each mapper's output (e.g. turning (Car,1)(Car,1) into (Car,2)) so less data crosses the network during the shuffle.</p></div></details>
+  </div>
+</section>

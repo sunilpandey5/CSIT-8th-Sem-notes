@@ -1,0 +1,569 @@
+<!-- title: Cloud Unit 1 · Introduction -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Introduction to Cloud Computing · CSC481 · Unit 1 of 6</span></div>
+  <h1>Introduction to Cloud Computing</h1>
+  <p class="lead">What "the cloud" is, where it came from, what makes something a cloud, the four ways to deploy one, the three kinds of service it sells, and why organizations do or don't move to it.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 6 hrs</span>
+    <span class="chip hot">Deployment models: two 10-mark questions (2079, 2082)</span>
+    <span class="chip">Notes: CC-Unit-1.pdf (7 pages)</span>
+  </div>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+    <span><span class="st s0">no star</span> background</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#what"><span>1. What is cloud computing?</span><span class="st">★★</span></a></li>
+    <li><a href="#evolution"><span>2. Evolution (+ grid, utility computing)</span><span class="st">★★★</span></a></li>
+    <li><a href="#characteristics"><span>3. Characteristics / properties</span><span class="st">★★</span></a></li>
+    <li><a href="#deployment"><span>4. Types of cloud (deployment models)</span><span class="st">★★★</span></a></li>
+    <li><a href="#hybrid"><span>5. When to choose hybrid or community</span><span class="st">★★</span></a></li>
+    <li><a href="#services"><span>6. Cloud services: IaaS, PaaS, SaaS</span><span class="st">★★★</span></a></li>
+    <li><a href="#benefits"><span>7. Benefits / advantages</span><span class="st">★★</span></a></li>
+    <li><a href="#challenges"><span>8. Challenges + cloud vs on-premise</span><span class="st">★</span></a></li>
+    <li><a href="#applications"><span>9. Applications of cloud computing</span><span class="st s0">bg</span></a></li>
+    <li><a href="#storage"><span>10. Cloud storage</span><span class="st s0">bg</span></a></li>
+    <li><a href="#requirements"><span>11. Cloud services requirements</span><span class="st">★★</span></a></li>
+    <li><a href="#dynamic"><span>12. Cloud and dynamic infrastructure</span><span class="st s0">bg</span></a></li>
+    <li><a href="#adoption"><span>13. Cloud adoption</span><span class="st">★★</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic" id="what">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>What is cloud computing?</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">The opening 2 marks of: 2079 A · 2080 A · 2082 A · Model Set A · 2078, 2076, 2074, 2073 (old)</span></div>
+  </header>
+  <p>In simple words: instead of buying a server and installing software in your own room, you <b>rent computing over the internet</b> (storage, processing power, databases, ready-made software) from a company that runs huge data centres. You use it when you need it and pay for what you used, like electricity.</p>
+  <div class="def"><b>Cloud computing</b> is a model of computing that delivers <b>on-demand computing resources over the internet</b> (storage, processing power, software, databases) without the user needing local infrastructure or hardware. Applications run and data is stored on <b>remote servers</b> instead of a personal computer or local server.</div>
+  <p><b>NIST definition</b> (examiners like it): "a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g. networks, servers, storage, applications and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction."</p>
+  <div class="def"><b>The "cloud"</b> is the set of hardware, network, storage and interfaces that delivers computing <b>as a service</b>. The word is a <b>metaphor for the internet</b>: network diagrams drew the internet as a cloud. Using a cloud service really means connecting to a network of servers in data centres around the world.</div>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Cloud = computing on tap.</b> Open the tap (provision), use it, close it (release), pay the meter.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="topic t3" id="evolution">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Evolution of cloud computing</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2082 B · Model Set A · grid computing 7× in old papers (2081, 2078, 2076, 2075, 2073, 2071, 2071-II) · utility computing 2071 (old)</span></div>
+  </header>
+  <p>Cloud computing was not invented in one day. It is the result of older ideas (sharing a big computer, linking many computers, renting computing like a utility) meeting cheap fast internet and virtualization. Your notes give the <b>commercial milestones</b>. A full answer also gives the <b>technology roots</b> before them.</p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 210" role="img" aria-label="Timeline: 1960s mainframes and the utility-computing idea, 1980s cluster computing, 1990s grid computing, 1999 Salesforce, 2002 Amazon Web Services, 2006 Amazon EC2, 2009 Google Apps and Web 2.0, 2009 onward mature virtualization.">
+      <defs><marker id="u1t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <line class="ln" x1="20" y1="105" x2="665" y2="105" marker-end="url(#u1t)"/>
+      <g font-size="11.5" text-anchor="middle">
+        <circle cx="50" cy="105" r="6" class="boxs"/><line class="ln" x1="50" y1="99" x2="50" y2="72"/>
+        <text x="50" y="40" font-weight="700">1960s</text><text x="50" y="54">Mainframes,</text><text x="50" y="67">"utility" idea</text>
+        <circle cx="130" cy="105" r="6" class="boxs"/><line class="ln" x1="130" y1="111" x2="130" y2="135"/>
+        <text x="130" y="150" font-weight="700">1980s</text><text x="130" y="164">Cluster</text><text x="130" y="177">computing</text>
+        <circle cx="210" cy="105" r="6" class="boxs"/><line class="ln" x1="210" y1="99" x2="210" y2="72"/>
+        <text x="210" y="40" font-weight="700">1990s</text><text x="210" y="54">Grid</text><text x="210" y="67">computing</text>
+        <circle cx="295" cy="105" r="7" class="hl"/><line class="ln" x1="295" y1="112" x2="295" y2="135"/>
+        <text x="295" y="150" font-weight="700" class="tacc">1999</text><text x="295" y="164">Salesforce.com:</text><text x="295" y="177">apps via a website</text>
+        <circle cx="380" cy="105" r="7" class="hl"/><line class="ln" x1="380" y1="98" x2="380" y2="72"/>
+        <text x="380" y="40" font-weight="700" class="tacc">2002</text><text x="380" y="54">Amazon Web</text><text x="380" y="67">Services</text>
+        <circle cx="465" cy="105" r="7" class="hl"/><line class="ln" x1="465" y1="112" x2="465" y2="135"/>
+        <text x="465" y="150" font-weight="700" class="tacc">2006</text><text x="465" y="164">Amazon EC2:</text><text x="465" y="177">rent servers online</text>
+        <circle cx="550" cy="105" r="7" class="hl"/><line class="ln" x1="550" y1="98" x2="550" y2="72"/>
+        <text x="550" y="40" font-weight="700" class="tacc">2009</text><text x="550" y="54">Web 2.0,</text><text x="550" y="67">Google Apps</text>
+        <circle cx="630" cy="105" r="7" class="hl"/><line class="ln" x1="630" y1="112" x2="630" y2="135"/>
+        <text x="630" y="150" font-weight="700" class="tacc">2009 →</text><text x="630" y="164">Mature</text><text x="630" y="177">virtualization</text>
+      </g>
+      <text x="130" y="200" font-size="11" class="muted" text-anchor="middle">technology roots</text>
+      <text x="465" y="200" font-size="11" class="muted" text-anchor="middle">commercial cloud milestones (from your notes)</text>
+    </svg></div>
+    <figcaption>Grey dots are the ideas cloud grew from; coloured dots are the milestones in your notes.</figcaption>
+  </figure>
+  <h3>The roots (before the commercial cloud)</h3>
+  <ul>
+    <li><b>Mainframes (1950s–70s):</b> one powerful central computer shared by many users through terminals. This is the first "shared resource" idea. In 1961 John McCarthy suggested computing could one day be sold as a public utility.</li>
+    <li><b>Cluster computing (1980s):</b> many cheap computers on a fast local network work together as one, as a cheaper alternative to mainframes.</li>
+    <li><b>Grid computing (1990s):</b> computers owned by <i>different</i> organizations in different places are linked over the internet to solve one big (usually scientific) problem, the way a power grid links many power stations.</li>
+    <li><b>Utility computing:</b> computing resources are metered and paid for like electricity or water. Cloud adopted this pay-per-use idea.</li>
+    <li><b>Virtualization + Web 2.0 + SOA:</b> virtualization lets one physical machine safely serve many customers. Web 2.0 made rich applications in the browser possible. Service-oriented architecture packaged software as callable services.</li>
+  </ul>
+  <h3>The milestones (from your notes)</h3>
+  <ol>
+    <li><b>1999, Salesforce.com</b> delivered enterprise applications through a simple website: the start of SaaS.</li>
+    <li><b>2002, Amazon Web Services</b> offered a group of cloud services: storage, computation and even human intelligence (Mechanical Turk).</li>
+    <li><b>2006, Amazon EC2</b> (Elastic Compute Cloud), a commercial web service for renting computers to run your own applications: the start of IaaS.</li>
+    <li><b>2009, Web 2.0</b> hit its stride. Google and others offered browser-based enterprise applications such as <b>Google Apps</b>.</li>
+    <li><b>2009 to today:</b> mature <b>virtualization</b> technology changed the landscape of cloud computing.</li>
+  </ol>
+  <h3>Grid computing vs cloud computing <small>(old-course favourite)</small></h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Grid computing</th><th>Cloud computing</th></tr></thead>
+    <tbody>
+      <tr><th>Idea</th><td>Many organizations pool their computers to solve one huge task</td><td>One provider rents out its pooled resources to many customers</td></tr>
+      <tr><th>Ownership</th><td>Resources owned by different organizations (distributed, heterogeneous)</td><td>Resources owned and run by the cloud provider in its data centres</td></tr>
+      <tr><th>Typical use</th><td>Long batch jobs: scientific research, simulations</td><td>Any service: web apps, storage, databases, ready software</td></tr>
+      <tr><th>Resource delivery</th><td>Jobs are scheduled onto free machines</td><td>On-demand, self-service, virtualized</td></tr>
+      <tr><th>Scaling</th><td>Limited by the machines partners contribute</td><td>Elastic: scale up and down in minutes</td></tr>
+      <tr><th>Payment</th><td>Usually shared or free among partners</td><td>Pay-per-use (metered)</td></tr>
+      <tr><th>Example</th><td>SETI@home, CERN's Worldwide LHC Computing Grid</td><td>AWS, Microsoft Azure, Google Cloud</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"My Cat Grabs Unusual Clouds"</b> → <b>M</b>ainframe → <b>C</b>luster → <b>G</b>rid → <b>U</b>tility → <b>C</b>loud. Then the dates <b>99 · 02 · 06 · 09</b>: Salesforce, AWS, EC2, Google Apps.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (5 marks: "Explain the evolution of cloud computing")</span>
+    <ol>
+      <li>One-line definition of cloud computing.</li>
+      <li>Draw the timeline.</li>
+      <li>Roots: mainframe → cluster → grid → utility computing, one line each.</li>
+      <li>Milestones: 1999 Salesforce, 2002 AWS, 2006 EC2, 2009 Google Apps / Web 2.0, 2009→ virtualization.</li>
+      <li>End: "today: IaaS, PaaS and SaaS offered by AWS, Azure, Google Cloud."</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="characteristics">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Characteristics (properties) of cloud computing</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 4×: 2081 B ("properties") · 2073, 2071-II, 2074 (old; 2074 asked about "self-provisioning and de-provisioning")</span></div>
+  </header>
+  <p>These are what make a service a <i>cloud</i> service rather than ordinary hosting. Your notes list six. NIST lists five "essential characteristics". Write the notes' six and add <b>resource pooling (multi-tenancy)</b> and <b>rapid elasticity</b>, because those are exactly what old papers asked about.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Characteristic</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td><b>On-demand (self-)service</b></td><td>Users get processing power, storage or applications whenever they need them, <b>without human intervention</b> from the provider (click a button or call an API).</td></tr>
+      <tr><th>2</th><td><b>Broad network access</b></td><td>Services are reachable over the network (usually the internet) from any device: PC, phone, tablet.</td></tr>
+      <tr><th>3</th><td><b>Measured service</b></td><td>Usage (storage, bandwidth, processing time) is metered. Users <b>pay per use</b>, which gives cost optimization and transparency.</td></tr>
+      <tr><th>4</th><td><b>Scalable architecture</b></td><td>Hardware, storage and other resources can be scaled up as time and need require, so the service keeps performing under heavier load.</td></tr>
+      <tr><th>5</th><td><b>Location independent</b></td><td>Use it from anywhere with an internet connection. The user doesn't know or care where the data centre is.</td></tr>
+      <tr><th>6</th><td><b>Security and data protection</b></td><td>Providers use strong security measures to protect data and users' privacy.</td></tr>
+      <tr><th>+</th><td><b>Resource pooling (multi-tenancy)</b></td><td>The provider's resources are pooled and shared by many customers (tenants). Each tenant's data is kept separate and tenants are unaware of one another.</td></tr>
+      <tr><th>+</th><td><b>Rapid elasticity</b></td><td>Resources are added automatically when load rises (<b>self-provisioning</b>) and released when load falls (<b>de-provisioning</b>), so you never pay for idle capacity.</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <svg viewBox="0 0 560 210" role="img" aria-label="Elasticity graph: a wavy demand curve over time; provisioned capacity steps up just above demand when demand rises and steps down when it falls.">
+      <defs><marker id="u1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <line class="ln" x1="50" y1="175" x2="540" y2="175" marker-end="url(#u1e)"/>
+      <line class="ln" x1="50" y1="175" x2="50" y2="15" marker-end="url(#u1e)"/>
+      <text x="530" y="195" font-size="11.5" text-anchor="end" class="muted">time</text>
+      <text x="40" y="20" font-size="11.5" text-anchor="end" class="muted">load</text>
+      <path class="acc" stroke-width="2.2" d="M50,150 C100,148 120,120 160,110 S230,60 270,55 S330,90 360,120 S430,150 460,140 S510,100 530,95"/>
+      <path class="ln" stroke-width="2" d="M50,115 H120 V85 H190 V43 H330 V75 H390 V128 H440 V111 H490 V83 H530"/>
+      <text x="245" y="30" font-size="11.5" font-weight="700">capacity (provisioned)</text>
+      <text x="455" y="165" font-size="11.5" class="tacc" font-weight="700">demand</text>
+      <text x="160" y="62" font-size="11" class="muted" text-anchor="middle">scale up</text>
+      <text x="385" y="60" font-size="11" class="muted" text-anchor="middle">scale down</text>
+    </svg>
+    <figcaption><b>Self-provisioning / de-provisioning:</b> capacity follows demand automatically. On-premise capacity would be a flat line at the peak all the time: you pay for the peak even when nobody is using it.</figcaption>
+  </figure>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"On Broad Measured Scales, Location &amp; Security"</b> + <b>Pool &amp; Elastic</b>. Or NIST's five: <b>O-B-R-R-M</b> (On-demand, Broad access, Resource pooling, Rapid elasticity, Measured).</p></div>
+</section>
+
+<!-- 4 -->
+<section class="topic t3" id="deployment">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Types of cloud (cloud deployment models)</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked 6×: 2079 A [2+8] · 2082 A [2+6+4] · 2081, 2073, 2071-II, 2069 (old)</span></div>
+  </header>
+  <p>A <b>deployment model</b> answers: <i>who owns the cloud and who is allowed to use it?</i> There are four. Your notes mark this topic <b>V.Imp</b>, and it has been a 10-mark question twice in the new course.</p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 230" role="img" aria-label="Four deployment models. Public: one provider cloud used by many organizations over the internet. Private: a cloud inside one organization's boundary used by its departments. Hybrid: a private cloud and a public cloud connected, used by one organization. Community: one cloud shared by several organizations of the same sector.">
+      <defs><marker id="u1d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <!-- public -->
+        <text x="85" y="18" font-weight="700" font-size="13">Public</text>
+        <rect class="hl" x="20" y="30" width="130" height="50" rx="22"/><text x="85" y="52">Provider's cloud</text><text x="85" y="67" font-size="10.5">(AWS, Azure)</text>
+        <line class="ln" x1="45" y1="80" x2="35" y2="140"/><line class="ln" x1="85" y1="80" x2="85" y2="140"/><line class="ln" x1="125" y1="80" x2="135" y2="140"/>
+        <text x="106" y="114" font-size="10" class="muted">internet</text>
+        <rect class="box" x="15" y="140" width="40" height="24" rx="3"/><text x="35" y="156" font-size="10.5">Org A</text>
+        <rect class="box" x="65" y="140" width="40" height="24" rx="3"/><text x="85" y="156" font-size="10.5">Org B</text>
+        <rect class="box" x="115" y="140" width="40" height="24" rx="3"/><text x="135" y="156" font-size="10.5">You</text>
+        <text x="85" y="205" class="muted">anyone, pay-per-use</text>
+        <!-- private -->
+        <text x="255" y="18" font-weight="700" font-size="13">Private</text>
+        <rect class="box dash" x="180" y="26" width="150" height="150" rx="8"/>
+        <rect class="hl" x="195" y="38" width="120" height="50" rx="22"/><text x="255" y="60">Company's own</text><text x="255" y="75" font-size="10.5">cloud</text>
+        <line class="ln" x1="230" y1="88" x2="225" y2="140"/><line class="ln" x1="280" y1="88" x2="285" y2="140"/>
+        <rect class="box" x="200" y="140" width="50" height="24" rx="3"/><text x="225" y="156" font-size="10.5">Dept 1</text>
+        <rect class="box" x="260" y="140" width="50" height="24" rx="3"/><text x="285" y="156" font-size="10.5">Dept 2</text>
+        <text x="255" y="192" font-size="10.5" class="muted">org boundary</text>
+        <text x="255" y="212" class="muted">one organization only</text>
+        <!-- hybrid -->
+        <text x="425" y="18" font-weight="700" font-size="13">Hybrid</text>
+        <rect class="hl" x="348" y="34" width="62" height="44" rx="18"/><text x="379" y="60" font-size="11">Private</text>
+        <rect class="boxs" x="440" y="34" width="62" height="44" rx="18"/><text x="471" y="60" font-size="11">Public</text>
+        <line class="ln" x1="412" y1="56" x2="438" y2="56" marker-end="url(#u1d)" marker-start="url(#u1d)"/>
+        <line class="ln" x1="379" y1="78" x2="415" y2="140"/><line class="ln" x1="471" y1="78" x2="435" y2="140"/>
+        <text x="425" y="184" font-size="10.5" class="muted">↔ burst / move work</text>
+        <rect class="box" x="395" y="140" width="60" height="24" rx="3"/><text x="425" y="156" font-size="10.5">One org</text>
+        <text x="425" y="205" class="muted">private + public together</text>
+        <!-- community -->
+        <text x="595" y="18" font-weight="700" font-size="13">Community</text>
+        <rect class="hl" x="530" y="30" width="130" height="50" rx="22"/><text x="595" y="52">Shared cloud</text><text x="595" y="67" font-size="10.5">(sector-owned)</text>
+        <line class="ln" x1="555" y1="80" x2="545" y2="140"/><line class="ln" x1="595" y1="80" x2="595" y2="140"/><line class="ln" x1="635" y1="80" x2="645" y2="140"/>
+        <rect class="box" x="522" y="140" width="46" height="24" rx="3"/><text x="545" y="156" font-size="10.5">Bank A</text>
+        <rect class="box" x="572" y="140" width="46" height="24" rx="3"/><text x="595" y="156" font-size="10.5">Bank B</text>
+        <rect class="box" x="622" y="140" width="46" height="24" rx="3"/><text x="645" y="156" font-size="10.5">Bank C</text>
+        <text x="595" y="205" class="muted">orgs with shared concerns</text>
+      </g>
+    </svg></div>
+    <figcaption>Draw this (or the four separately) in a deployment-model answer. The key difference is <b>who may use the cloud</b>: everyone, one organization, one organization across both, or a group with common needs.</figcaption>
+  </figure>
+  <div class="cols">
+    <div class="card"><h4>1 · Public cloud</h4>
+      <p>Owned and run by an outsourced <b>cloud provider</b> and available to many enterprises on a <b>pay-per-use</b> basis over the internet. <i>Eg:</i> AWS, Google Cloud, Microsoft Azure.</p>
+      <p><b>Usage:</b> start-ups, websites, testing, any workload with changing demand.</p>
+      <p><b>Pros:</b> easily scalable; cost-effective (no hardware to buy).<br><b>Cons:</b> not the safest option; sensitive data sits on shared hardware.</p></div>
+    <div class="card"><h4>2 · Private cloud</h4>
+      <p>The cloud is <b>controlled by a single company</b>, either in its own data centre or hosted for it alone. IT resources are centralized, in a more regulated environment.</p>
+      <p><b>Usage:</b> banks, government, hospitals; anyone with sensitive data or strict rules.</p>
+      <p><b>Pros:</b> improved security; more control over servers.<br><b>Cons:</b> harder to access data remotely; needs IT expertise; high upfront cost.</p></div>
+    <div class="card"><h4>3 · Hybrid cloud</h4>
+      <p>A combination of <b>private and public</b> clouds connected together, for enterprises that want the benefits of both.</p>
+      <p><b>Usage:</b> keep sensitive data private and run public-facing or peak workloads on the public cloud.</p>
+      <p><b>Pros:</b> highly flexible and scalable; enhanced security.<br><b>Cons:</b> the two systems must communicate, which can conflict and is complex to manage.</p></div>
+    <div class="card"><h4>4 · Community cloud</h4>
+      <p>Like a private cloud, but <b>shared by several organizations with common concerns</b> (same rules, same mission). Maintained privately in a data centre or on premises.</p>
+      <p><b>Usage:</b> government agencies, healthcare organizations, financial corporations.</p>
+      <p><b>Pros:</b> scalable; flexible; cost is shared.<br><b>Cons:</b> shared storage and bandwidth; not widely used.</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Public</th><th>Private</th><th>Hybrid</th><th>Community</th></tr></thead>
+    <tbody>
+      <tr><th>Who uses it</th><td>General public, any organization</td><td>A single organization</td><td>One organization, across both</td><td>A group of organizations</td></tr>
+      <tr><th>Owned / run by</th><td>Cloud provider</td><td>The organization (or a host for it)</td><td>Both</td><td>The community or a third party</td></tr>
+      <tr><th>Cost</th><td>Lowest, pay-per-use</td><td>Highest</td><td>Medium</td><td>Shared among members</td></tr>
+      <tr><th>Security / control</th><td>Lowest</td><td>Highest</td><td>High for the private part</td><td>High</td></tr>
+      <tr><th>Scalability</th><td>Very high</td><td>Limited to own hardware</td><td>High (burst to public)</td><td>Medium</td></tr>
+      <tr><th>Example</th><td>AWS, Azure, Google Cloud</td><td>A bank's in-house OpenStack</td><td>Private DB + public web front end</td><td>A shared government cloud</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Public = bus</b> (anyone pays a fare). <b>Private = own car</b>. <b>Hybrid = own car + taxi when needed</b>. <b>Community = school van</b> shared by families with the same need.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (10 marks: "Define cloud computing. Discuss the deployment models")</span>
+    <ol>
+      <li>Definition of cloud computing (2 marks): Topic 1, plus the NIST line.</li>
+      <li>One sentence: "a deployment model tells who owns the cloud and who can access it; there are four."</li>
+      <li>Draw the four-panel figure.</li>
+      <li>For each model: definition, example, where it is used, 2 pros and 1–2 cons (about 1.5 marks each).</li>
+      <li>Finish with the comparison table (2 marks). For 2082's "types of clouds with their usages", stress the <b>Usage</b> lines.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="hybrid">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>When should an organization choose hybrid or community cloud?</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 3×: 2081 B · 2076, 2075 (old)</span></div>
+  </header>
+  <p>The question is about <b>situations</b>, so answer with scenarios, not only definitions.</p>
+  <div class="cols">
+    <div class="card"><h4>Adopt a hybrid cloud when…</h4>
+      <ul>
+        <li>some data is <b>sensitive or regulated</b> (customer records, medical data) and must stay private, but the rest can go public;</li>
+        <li>demand has <b>peaks</b>: run normally on the private cloud and <b>burst</b> to the public cloud at the peak (festival sales, exam results);</li>
+        <li>you have already invested in a private data centre but need extra capacity without buying more hardware;</li>
+        <li>you are <b>migrating step by step</b> and old systems must keep running in-house for a while;</li>
+        <li>you want <b>backup / disaster recovery</b> in the public cloud for the private systems.</li>
+      </ul></div>
+    <div class="card"><h4>Adopt a community cloud when…</h4>
+      <ul>
+        <li>several organizations share the <b>same concerns</b>: security level, compliance rules, mission (banks under one central bank, hospitals, government ministries);</li>
+        <li>each one alone can't afford a private cloud but a public cloud doesn't meet their rules, so they <b>share the cost</b>;</li>
+        <li>they need to <b>share data or applications</b> with each other (patient records between hospitals, research data between universities).</li>
+      </ul></div>
+  </div>
+  <p><b>How hybrid differs from public and private (2076):</b> public = shared with everyone, private = one owner only, hybrid = <i>both at once</i>, linked so data and applications can move between them. You get private-cloud control for sensitive work and public-cloud elasticity for everything else.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Hybrid = "Sensitive inside, Spikes outside."</b> Community = <b>"Same rules, shared bill."</b></p></div>
+</section>
+
+<!-- 6 -->
+<section class="topic t3" id="services">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Types of cloud services: IaaS, PaaS, SaaS</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2080 A · 2081 A · Model Set A · 2082 B (IaaS vs PaaS) · 2078 (old). Full detail (features, benefits) in Unit 2.</span></div>
+  </header>
+  <p>A <b>service model</b> answers: <i>what exactly are you renting, and how much do you still manage yourself?</i></p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 380" role="img" aria-label="Who manages what. Nine layers from Applications down to Networking. On-premise: you manage all nine. IaaS: you manage applications, data, runtime, middleware and OS; the provider manages virtualization, servers, storage, networking. PaaS: you manage applications and data only. SaaS: the provider manages everything.">
+      <g font-size="12" text-anchor="middle">
+        <text x="87" y="28" font-weight="700" font-size="13">On-premise</text>
+        <text x="242" y="28" font-weight="700" font-size="13">IaaS</text>
+        <text x="397" y="28" font-weight="700" font-size="13">PaaS</text>
+        <text x="552" y="28" font-weight="700" font-size="13">SaaS</text>
+        <g id="u1rows">
+          <!-- column 1: all you -->
+          <rect class="hl" x="20" y="40" width="135" height="28" rx="4"/><text x="87" y="59">Applications</text>
+          <rect class="hl" x="20" y="71" width="135" height="28" rx="4"/><text x="87" y="90">Data</text>
+          <rect class="hl" x="20" y="102" width="135" height="28" rx="4"/><text x="87" y="121">Runtime</text>
+          <rect class="hl" x="20" y="133" width="135" height="28" rx="4"/><text x="87" y="152">Middleware</text>
+          <rect class="hl" x="20" y="164" width="135" height="28" rx="4"/><text x="87" y="183">Operating system</text>
+          <rect class="hl" x="20" y="195" width="135" height="28" rx="4"/><text x="87" y="214">Virtualization</text>
+          <rect class="hl" x="20" y="226" width="135" height="28" rx="4"/><text x="87" y="245">Servers</text>
+          <rect class="hl" x="20" y="257" width="135" height="28" rx="4"/><text x="87" y="276">Storage</text>
+          <rect class="hl" x="20" y="288" width="135" height="28" rx="4"/><text x="87" y="307">Networking</text>
+        </g>
+        <!-- column 2: IaaS -->
+        <rect class="hl" x="175" y="40" width="135" height="28" rx="4"/><text x="242" y="59">Applications</text>
+        <rect class="hl" x="175" y="71" width="135" height="28" rx="4"/><text x="242" y="90">Data</text>
+        <rect class="hl" x="175" y="102" width="135" height="28" rx="4"/><text x="242" y="121">Runtime</text>
+        <rect class="hl" x="175" y="133" width="135" height="28" rx="4"/><text x="242" y="152">Middleware</text>
+        <rect class="hl" x="175" y="164" width="135" height="28" rx="4"/><text x="242" y="183">Operating system</text>
+        <rect class="boxs" x="175" y="195" width="135" height="28" rx="4"/><text x="242" y="214">Virtualization</text>
+        <rect class="boxs" x="175" y="226" width="135" height="28" rx="4"/><text x="242" y="245">Servers</text>
+        <rect class="boxs" x="175" y="257" width="135" height="28" rx="4"/><text x="242" y="276">Storage</text>
+        <rect class="boxs" x="175" y="288" width="135" height="28" rx="4"/><text x="242" y="307">Networking</text>
+        <!-- column 3: PaaS -->
+        <rect class="hl" x="330" y="40" width="135" height="28" rx="4"/><text x="397" y="59">Applications</text>
+        <rect class="hl" x="330" y="71" width="135" height="28" rx="4"/><text x="397" y="90">Data</text>
+        <rect class="boxs" x="330" y="102" width="135" height="28" rx="4"/><text x="397" y="121">Runtime</text>
+        <rect class="boxs" x="330" y="133" width="135" height="28" rx="4"/><text x="397" y="152">Middleware</text>
+        <rect class="boxs" x="330" y="164" width="135" height="28" rx="4"/><text x="397" y="183">Operating system</text>
+        <rect class="boxs" x="330" y="195" width="135" height="28" rx="4"/><text x="397" y="214">Virtualization</text>
+        <rect class="boxs" x="330" y="226" width="135" height="28" rx="4"/><text x="397" y="245">Servers</text>
+        <rect class="boxs" x="330" y="257" width="135" height="28" rx="4"/><text x="397" y="276">Storage</text>
+        <rect class="boxs" x="330" y="288" width="135" height="28" rx="4"/><text x="397" y="307">Networking</text>
+        <!-- column 4: SaaS -->
+        <rect class="boxs" x="485" y="40" width="135" height="28" rx="4"/><text x="552" y="59">Applications</text>
+        <rect class="boxs" x="485" y="71" width="135" height="28" rx="4"/><text x="552" y="90">Data</text>
+        <rect class="boxs" x="485" y="102" width="135" height="28" rx="4"/><text x="552" y="121">Runtime</text>
+        <rect class="boxs" x="485" y="133" width="135" height="28" rx="4"/><text x="552" y="152">Middleware</text>
+        <rect class="boxs" x="485" y="164" width="135" height="28" rx="4"/><text x="552" y="183">Operating system</text>
+        <rect class="boxs" x="485" y="195" width="135" height="28" rx="4"/><text x="552" y="214">Virtualization</text>
+        <rect class="boxs" x="485" y="226" width="135" height="28" rx="4"/><text x="552" y="245">Servers</text>
+        <rect class="boxs" x="485" y="257" width="135" height="28" rx="4"/><text x="552" y="276">Storage</text>
+        <rect class="boxs" x="485" y="288" width="135" height="28" rx="4"/><text x="552" y="307">Networking</text>
+        <!-- legend -->
+        <rect class="hl" x="170" y="342" width="22" height="16" rx="3"/><text x="245" y="355">You manage</text>
+        <rect class="boxs" x="350" y="342" width="22" height="16" rx="3"/><text x="440" y="355">Provider manages</text>
+      </g>
+    </svg></div>
+    <figcaption>The higher the model, the more the provider does for you. IaaS rents the <b>machine</b>, PaaS rents the <b>platform</b> to build on, SaaS rents the <b>finished software</b>.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+    <tbody>
+      <tr><th>You get</th><td>Virtual machines, storage, networks</td><td>A ready development and runtime platform (tools, libraries, frameworks)</td><td>A finished application through the browser or an app</td></tr>
+      <tr><th>You control</th><td>OS, applications, configuration</td><td>Only your code and data</td><td>Only your data and settings</td></tr>
+      <tr><th>Used by</th><td>System / network administrators</td><td>Developers</td><td>End users</td></tr>
+      <tr><th>Examples (notes)</th><td>Amazon Web Services (EC2), Microsoft Azure VMs</td><td>Heroku, Google App Engine, Azure App Service</td><td>Salesforce CRM, Google Workspace, Microsoft Office 365</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>IaaS</b> provides <b>virtualized computing resources</b> over the internet. Users rent and manage VMs, storage and networking, and control the OS, applications and configuration.</li>
+    <li><b>PaaS</b> provides a <b>platform for developing, testing and deploying applications</b> without managing the infrastructure. The provider handles infrastructure, scaling and maintenance, so developers just write code.</li>
+    <li><b>SaaS</b> delivers <b>software applications over the internet on a subscription basis</b>. Nothing to install, maintain or manage on your own devices.</li>
+  </ul>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Pizza:</b> IaaS = rent a kitchen, PaaS = order a pizza base and add your own toppings, SaaS = eat at the restaurant.</p></div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="benefits">
+  <header>
+    <span class="eyebrow">Topic 7</span>
+    <h2>Benefits / advantages of cloud computing</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 3×: 2080 B · 2076, 2069 (old) · also part of Model Set A</span></div>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th>Benefit</th><th>Why it is true</th></tr></thead>
+    <tbody>
+      <tr><th>High computing capability</th><td>You can use thousands of servers you could never buy yourself.</td></tr>
+      <tr><th>Reliability</th><td>Data is copied across <b>multiple redundant sites</b>, so one failure doesn't lose it.</td></tr>
+      <tr><th>Scalable and flexible</th><td>Grow or shrink resources in minutes as demand changes.</td></tr>
+      <tr><th>Pay only for what you use</th><td>No capital cost for hardware; usage is metered.</td></tr>
+      <tr><th>No maintenance worries</th><td>The provider patches, upgrades and repairs the hardware and software.</td></tr>
+      <tr><th>Access from many devices</th><td>PCs, mobiles, tablets: anything with a browser.</td></tr>
+      <tr><th>Broad network access, location independence</th><td>Work from anywhere with an internet connection.</td></tr>
+      <tr><th>Security and data protection</th><td>Providers invest in security that a small company could not afford.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Cheap, Big, Safe, Anywhere, Hands-off"</b>: pay-per-use, high capacity + scalable, reliable + secure, any device + location, no maintenance.</p></div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="challenges">
+  <header>
+    <span class="eyebrow">Topic 8</span>
+    <h2>Challenges / disadvantages, and cloud vs on-premise</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Asked 2×: 2081 B ("challenges while adapting to cloud") · 2078 (old) · cloud vs on-premise: 2078, 2075 (old)</span></div>
+  </header>
+  <ul>
+    <li><b>Internet connectivity is a must.</b> No internet means no access to your data or applications.</li>
+    <li><b>Vendor lock-in:</b> it is difficult to move data and applications from one provider to another (different formats and APIs).</li>
+    <li><b>Limited control</b> for users: the provider decides the hardware, the update schedule and the outage handling.</li>
+    <li><b>Security and privacy</b> are everyone's concern: your data sits on someone else's shared machines.</li>
+    <li><b>Higher ongoing operational cost</b> if a firm needs a large number of services for a long time.</li>
+    <li>For <i>adapting</i> to the cloud specifically (2081), also mention: migrating legacy applications, staff skills and training, compliance with data laws, and estimating and controlling cost.</li>
+  </ul>
+  <h3>Cloud vs traditional on-premise computing</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>On-premise</th><th>Cloud</th></tr></thead>
+    <tbody>
+      <tr><th>Where it runs</th><td>Your own servers in your building</td><td>The provider's data centres, over the internet</td></tr>
+      <tr><th>Cost</th><td>Large upfront (CapEx) for hardware and licences</td><td>Pay-per-use operating cost (OpEx)</td></tr>
+      <tr><th>Scaling</th><td>Buy and install new hardware: weeks</td><td>Elastic: minutes, up and down</td></tr>
+      <tr><th>Maintenance</th><td>Your IT team</td><td>The provider</td></tr>
+      <tr><th>Control and security</th><td>Full control, responsibility is yours</td><td>Shared with the provider</td></tr>
+      <tr><th>Access</th><td>Mostly inside the office network</td><td>Anywhere, any device</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Elasticity and scalability (2075):</b> on-premise capacity must be bought for the peak and sits idle the rest of the time. Cloud elasticity adds resources exactly when load rises and removes them when it falls (see the graph in Topic 3). This is the main reason cloud is cheaper for variable workloads.</p>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="applications">
+  <header>
+    <span class="eyebrow">Topic 9 · background</span>
+    <h2>Applications of cloud computing</h2>
+    <div class="row"><span class="st s0">background</span><span class="asked never">not asked as a Unit 1 question (business and scientific apps are asked in Unit 6)</span></div>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>How the cloud is used</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><th>Art</th><td>Quickly design cards, booklets and images</td><td>Moo, Vistaprint, Adobe Creative Cloud</td></tr>
+      <tr><th>Business</th><td>Business apps available 24×7 to users</td><td>MailChimp, Salesforce, Slack, PayPal</td></tr>
+      <tr><th>Data storage &amp; backup</th><td>Store information in the cloud, access it over the internet</td><td>Box.com, Google Workspace, Mozy</td></tr>
+      <tr><th>Education</th><td>Virtual classrooms, easy access, secure storage</td><td>Google Apps for Education, Chromebooks</td></tr>
+      <tr><th>Entertainment</th><td>Online games, video conferencing</td><td>Online games, video-call apps</td></tr>
+      <tr><th>Social</th><td>Serve millions of users</td><td>Facebook, Twitter, LinkedIn</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="storage">
+  <header>
+    <span class="eyebrow">Topic 10 · background</span>
+    <h2>Cloud storage</h2>
+    <div class="row"><span class="st s0">background</span><span class="asked never">not asked directly (the Amazon S3 bucket questions are in Unit 6)</span></div>
+  </header>
+  <div class="def"><b>Cloud storage</b> is a service that lets users and organizations <b>store and access data on remote servers over the internet</b>, kept by a third-party storage provider, instead of on local hard drives or servers.</div>
+  <ul>
+    <li>Delivered <b>on demand</b>, with just-in-time capacity and cost.</li>
+    <li>Removes the need to buy and manage your own storage infrastructure.</li>
+    <li>Gives <b>flexibility, scalability, durability</b> and <b>anywhere, anytime</b> access.</li>
+    <li>Examples: Google Drive, Dropbox, Box, Amazon S3.</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="requirements">
+  <header>
+    <span class="eyebrow">Topic 11</span>
+    <h2>Cloud services requirements</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: Model Set B · 2082 A (the last 4 marks of Q1)</span></div>
+  </header>
+  <p>Cloud computing is hardware and software made available on the internet as <b>managed third-party services</b>. These services give access to advanced software and to high-end networks of server computers. Providers build cloud systems to serve common business or research needs.</p>
+  <h3>What customers need from the cloud (the services, from your notes)</h3>
+  <ol>
+    <li><b>Virtual IT:</b> configure and use remote third-party servers as an <b>extension of the company's local IT network</b>.</li>
+    <li><b>Software:</b> use commercial software applications, or develop and remotely host custom-built applications.</li>
+    <li><b>Network storage:</b> back up or archive data across the internet to a provider, without needing to know the physical location of the storage.</li>
+  </ol>
+  <h3>What the cloud must provide to meet those needs</h3>
+  <ul>
+    <li><b>Scalability:</b> support a large number of customers and a sudden, significant increase in demand.</li>
+    <li><b>On-demand self-service</b> and <b>low management burden</b>: many customers choose the cloud precisely because it limits what they must manage.</li>
+    <li><b>Availability and reliability:</b> the service must be up when needed, backed by redundancy and an SLA (service-level agreement).</li>
+    <li><b>Security and privacy</b> of each customer's data, kept separate in a shared (multi-tenant) system.</li>
+    <li><b>Metering and billing</b>, so customers pay only for what they use.</li>
+    <li><b>Interoperability</b> with the customer's existing systems through standard interfaces.</li>
+  </ul>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Customers want <b>"IT, Software, Storage"</b>. The cloud must be <b>"Scalable, Self-service, Secure, Up, Metered"</b>.</p></div>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="dynamic">
+  <header>
+    <span class="eyebrow">Topic 12 · background</span>
+    <h2>Cloud and dynamic infrastructure</h2>
+    <div class="row"><span class="st s0">background</span><span class="asked never">never asked</span></div>
+  </header>
+  <p>Cloud lets organizations use computing infrastructure (VMs, storage, networking) without investing in and maintaining their own hardware. Its key ability is a <b>dynamic infrastructure</b>: resources can be <b>allocated, scaled and deallocated quickly</b> as the needs of an application or organization change. This gives better scalability, cost-effectiveness and flexibility.</p>
+  <ul>
+    <li>The infrastructure is <b>virtualized</b>: physical hardware is abstracted and handed out as virtual instances (Unit 3).</li>
+    <li>So the provider can share and redistribute resources across many customers and applications efficiently.</li>
+    <li>Businesses focus on their <b>core competencies</b> instead of managing infrastructure, and respond quickly to market demands.</li>
+  </ul>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="adoption">
+  <header>
+    <span class="eyebrow">Topic 13</span>
+    <h2>Cloud adoption</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked 2×: 2079 B [2+3] · 2074 (old, as "cloud migration … reasons")</span></div>
+  </header>
+  <div class="def"><b>Cloud adoption</b> is the process by which organizations or individuals <b>integrate cloud technologies and services into their existing IT infrastructure or workflows</b>: migrating data, applications and processes from on-premises systems to the cloud, or using cloud services in new projects. (Cloud <b>migration</b> is the moving part of adoption.)</div>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 90" role="img" aria-label="Four steps of cloud adoption: assess the existing environment, identify suitable cloud solutions, plan the migration strategy, execute the migration.">
+      <defs><marker id="u1s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <rect class="box" x="5" y="20" width="135" height="50" rx="8"/><text x="72" y="41" font-weight="700">1 · Assess</text><text x="72" y="58" font-size="11">existing environment</text>
+        <rect class="box" x="170" y="20" width="135" height="50" rx="8"/><text x="237" y="41" font-weight="700">2 · Identify</text><text x="237" y="58" font-size="11">suitable cloud solution</text>
+        <rect class="box" x="335" y="20" width="135" height="50" rx="8"/><text x="402" y="41" font-weight="700">3 · Plan</text><text x="402" y="58" font-size="11">migration strategy</text>
+        <rect class="hl" x="500" y="20" width="135" height="50" rx="8"/><text x="567" y="41" font-weight="700">4 · Execute</text><text x="567" y="58" font-size="11">migrate, then monitor</text>
+        <line class="ln" x1="140" y1="45" x2="168" y2="45" marker-end="url(#u1s)"/>
+        <line class="ln" x1="305" y1="45" x2="333" y2="45" marker-end="url(#u1s)"/>
+        <line class="ln" x1="470" y1="45" x2="498" y2="45" marker-end="url(#u1s)"/>
+      </g>
+    </svg></div>
+    <figcaption>Steps of cloud adoption. Successful adoption needs careful planning and collaboration between business and IT teams.</figcaption>
+  </figure>
+  <h3>Factors that lead organizations to adopt the cloud (= benefits of adoption)</h3>
+  <ol>
+    <li><b>Scalability and flexibility:</b> resources grow and shrink with the business.</li>
+    <li><b>Cost-effectiveness:</b> no hardware purchase; pay-per-use turns capital cost into operating cost.</li>
+    <li><b>Enhanced collaboration and accessibility:</b> teams work on the same data from anywhere.</li>
+    <li><b>Reliability and availability:</b> redundant data centres and SLAs keep services up.</li>
+    <li><b>Security and data protection:</b> the provider's security is often better than in-house.</li>
+    <li>Also: faster time to market (servers in minutes), focus on core business, access to new technology (AI, big data), and built-in backup and disaster recovery.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Steps: <b>"A-I-P-E"</b> (Assess, Identify, Plan, Execute). Factors: <b>"S-C-C-R-S"</b> (Scale, Cost, Collaboration, Reliability, Security).</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (5 marks: "What is cloud adoption? What factors lead organizations to adopt cloud?" [2+3])</span>
+    <ol>
+      <li>Definition (2 marks): integrate cloud into existing IT; migrate data, apps and processes.</li>
+      <li>Steps in one line, or the small figure.</li>
+      <li>Five factors with one line each (3 marks).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Cloud computing</b> = on-demand computing resources over the internet, pay-per-use. "Cloud" is a metaphor for the internet.</li>
+      <li><b>Evolution:</b> mainframe → cluster → grid → utility → cloud. 1999 Salesforce, 2002 AWS, 2006 EC2, 2009 Google Apps, then virtualization.</li>
+      <li><b>Grid</b> = many owners pool computers for one big job. <b>Cloud</b> = one provider rents pooled resources to many customers.</li>
+      <li><b>Characteristics:</b> on-demand self-service, broad network access, measured service, scalable, location independent, secure, + resource pooling and rapid elasticity.</li>
+      <li><b>Deployment models:</b> public (everyone), private (one org), hybrid (both), community (orgs with shared concerns).</li>
+      <li>Hybrid for <b>sensitive data + peaks</b>. Community for <b>same rules, shared cost</b>.</li>
+      <li><b>Service models:</b> IaaS (machine), PaaS (platform), SaaS (finished software). The higher the model, the more the provider manages.</li>
+      <li><b>Benefits:</b> pay-per-use, scalable, reliable, no maintenance, any device. <b>Challenges:</b> internet dependence, vendor lock-in, less control, security, ongoing cost.</li>
+      <li><b>Service requirements:</b> Virtual IT, software, network storage; the cloud must be scalable and low-burden.</li>
+      <li><b>Adoption:</b> Assess → Identify → Plan → Execute; driven by scale, cost, collaboration, reliability, security.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>A hospital wants patient records on its own servers but its appointment website on AWS. Which deployment model?</summary><div class="ans"><p><b>Hybrid</b>: sensitive data stays private, the public-facing part runs on the public cloud.</p></div></details>
+    <details><summary>Five government ministries share one cloud built to the same security rules. Which model?</summary><div class="ans"><p><b>Community cloud</b>: organizations with common concerns sharing the cost.</p></div></details>
+    <details><summary>What is "self-provisioning and de-provisioning"?</summary><div class="ans"><p>The user (or an automatic rule) adds resources when load rises and releases them when load falls, with no help from the provider. This is <b>rapid elasticity</b> plus <b>on-demand self-service</b>.</p></div></details>
+    <details><summary>In PaaS, who manages the operating system?</summary><div class="ans"><p>The <b>provider</b>. In PaaS you manage only your application and data.</p></div></details>
+    <details><summary>Give the four commercial milestones in your notes, with years.</summary><div class="ans"><p>1999 Salesforce.com · 2002 Amazon Web Services · 2006 Amazon EC2 · 2009 Google Apps / Web 2.0 (then mature virtualization from 2009).</p></div></details>
+    <details><summary>Name one way grid computing differs from cloud computing.</summary><div class="ans"><p>Grid resources are owned by <b>many different organizations</b> and pooled for one big job. Cloud resources are owned by <b>one provider</b> and rented on demand, pay-per-use, to many customers.</p></div></details>
+    <details><summary>What is vendor lock-in?</summary><div class="ans"><p>Difficulty moving data and applications from one cloud provider to another, because of different formats, APIs and services.</p></div></details>
+  </div>
+</section>

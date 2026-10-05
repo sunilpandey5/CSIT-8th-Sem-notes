@@ -118,6 +118,17 @@ Each PDF page is rendered and read visually (the handwriting has no text layer).
 - Keep `[Imp]` marks; translate the Nepali side notes.
 - Add *transcriber notes* where the original is wrong. In ADB: a natural-join table showing a NULL row, Cassandra listed as CP,
   a `stu_id = sub_id` join, "Subordinary"; and Unit-2 PDF pages 5 and 6 are the same scan.
+- In Cloud: "Discription"/"COBRA" in UDDI (Discovery, CORBA), "JUM" (JVM), and `CC-Unit-2.pdf` pages in the order 8, 9, 11, 10, 12, 13.
+
+### G9: Per-subject settings (added for Cloud)
+- `_config.py` may set `OLD_CODE`, `OLD_DESC`, `OLD_SPAN` and `NEW_CODE`. `build_pq.py` and `build_artifact.py` use them in the
+  old-paper headers and the "old course" labels. They default to the ADB wording, so ADB's output is unchanged.
+- **The same hamrocsit qid in two papers** (Cloud's load-balancing question 36947 is listed under both 2079 and 2080): the second
+  occurrence becomes `36947@2080`. Use that id in `CLASSIFY` and `CLUSTERS`.
+- **Two papers in one Samriddhi file** (Cloud's 2071): give the second its own key (`2071b`) with `title: '2071-II'`.
+- **Old-course-only topics are capped at ★★** in Cloud's `importance.md`, because the new syllabus does not name them.
+- To check SVG figures without screenshotting the whole page, extract every `<figure>` into one page with the template's
+  `<style>` and screenshot that (a scratch script did this for Cloud).
 
 ---
 
