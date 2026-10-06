@@ -51,15 +51,6 @@ Build plan: [artificats/plans/PLAN.md](artificats/plans/PLAN.md) · [plan artifa
 | 6 | Spatial Data Infrastructure | 3 | Metadata, clearinghouse | [GIS Unit 6](https://claude.ai/artifact/4wfb7CeR6NqGEZQXYCeZtD) |
 | 7 | Open GIS | 7 | Web-based GIS | [GIS Unit 7](https://claude.ai/artifact/VNRn5Ne78M6YaVx5eusrDV) |
 
----|---|---|---|---|
-| 1 | Introduction to GIS | 5 | (pending) | (pending) |
-| 2 | Digital Mapping & Visualization | 5 | (pending) | (pending) |
-| 3 | Spatial Data Structure & Database Design | 6 | (pending) | (pending) |
-| 4 | Data Acquisition, Quality & Management | 9 | (pending) | (pending) |
-| 5 | Spatial Analysis | 10 | (pending) | (pending) |
-| 6 | Spatial Data Infrastructure | 3 | (pending) | (pending) |
-| 7 | Open GIS | 7 | (pending) | (pending) |
-
 ---
 
 ## Repo layout
