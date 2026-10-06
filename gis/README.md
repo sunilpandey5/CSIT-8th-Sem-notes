@@ -8,7 +8,7 @@ Each artifact has starred topics, drawn diagrams, worked examples, memory hooks,
 
 ## Chapters
 
-| Unit | Topic | Hours | ★★★ topics | Chapter notes (artifact) |
+| Unit | Unit name | Hours | ★★★ topics | Chapter notes (artifact) |
 |---|---|---|---|---|
 | 1 | Introduction to GIS | 5 | Definition, concept, applications and benefits of GIS | [GIS Unit 1](https://claude.ai/artifact/Ne2ePJqC9cPxyDF42bUvJj) |
 | 2 | Digital Mapping Concepts and Visualization | 5 | Map projection (types, UTM), map elements and layout | [GIS Unit 2](https://claude.ai/artifact/EZQ95RF6Td9megnRSugz4V) |

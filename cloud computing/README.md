@@ -7,7 +7,7 @@ Handwritten class notes turned into clean Markdown, every past TU question tagge
 
 ## Chapters
 
-| Unit | Topic | Hours | ★★★ topics | Chapter notes (artifact) | MD notes |
+| Unit | Unit name | Hours | ★★★ topics | Chapter notes (artifact) | MD notes |
 |---|---|---|---|---|---|
 | 1 | Introduction to Cloud Computing | 6 | Deployment models, evolution (+ grid, utility computing) | [Cloud Unit 1](https://claude.ai/artifact/Tusxp1x5SLWhYU4g1Bjdmn) | [CC-Unit-1.md](CC-Unit-1.md) |
 | 2 | Cloud Computing Architecture | 6 | IaaS / PaaS / SaaS, SOA, PaaS services | [Cloud Unit 2](https://claude.ai/artifact/AiuohPrebBgxhHVErmCG98) | [CC-Unit-2.md](CC-Unit-2.md) |

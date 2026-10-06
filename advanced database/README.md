@@ -7,7 +7,7 @@ Handwritten class notes turned into clean Markdown, every past TU question tagge
 
 ## Chapters
 
-| Unit | Topic | Hours | ★★★ topics | Chapter notes (artifact) | MD notes |
+| Unit | Unit name | Hours | ★★★ topics | Chapter notes (artifact) | MD notes |
 |---|---|---|---|---|---|
 | 1 | Enhanced ER Model & Relational Model | 8 | EER features, spec vs gen, constraints, aggregation, EER → relational mapping | [ADB Unit 1](https://claude.ai/artifact/TRxHy9wCT3Q4uGv1woRSDh) | [ADB-Unit-1.md](ADB-Unit-1.md) |
 | 2 | Object & Object-Relational Databases | 10 | OODB concepts, ODMG object model, object extensions to SQL | [ADB Unit 2](https://claude.ai/artifact/9NJqL2GsMLUgLChASxQygD) | [ADB-Unit-2.md](ADB-Unit-2.md) |

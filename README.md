@@ -16,7 +16,7 @@ Build plan: [artificats/plans/PLAN.md](artificats/plans/PLAN.md) · [plan artifa
 
 **Hub:** https://claude.ai/artifact/66GhixVhMsnQJRGsgMZYdt · folder: [`advanced database/`](advanced%20database/README.md)
 
-| Unit | Topic | Hours | ★★★ topics | Chapter notes |
+| Unit | Unit name | Hours | ★★★ topics | Chapter notes |
 |---|---|---|---|---|
 | 1 | Enhanced ER Model & Relational Model | 8 | EER features, spec vs gen, constraints, aggregation, EER → relational | [ADB Unit 1](https://claude.ai/artifact/TRxHy9wCT3Q4uGv1woRSDh) |
 | 2 | Object & Object-Relational Databases | 10 | OODB concepts, ODMG object model, SQL object extensions | [ADB Unit 2](https://claude.ai/artifact/9NJqL2GsMLUgLChASxQygD) |
@@ -28,7 +28,7 @@ Build plan: [artificats/plans/PLAN.md](artificats/plans/PLAN.md) · [plan artifa
 
 **Hub:** https://claude.ai/artifact/Uj5ggXABXoyykS8ppJYvjT · folder: [`cloud computing/`](cloud%20computing/README.md)
 
-| Unit | Topic | Hours | ★★★ topics | Chapter notes |
+| Unit | Unit name | Hours | ★★★ topics | Chapter notes |
 |---|---|---|---|---|
 | 1 | Introduction | 6 | Deployment models, evolution (+ grid computing) | [Cloud Unit 1](https://claude.ai/artifact/Tusxp1x5SLWhYU4g1Bjdmn) |
 | 2 | Cloud Computing Architecture | 6 | IaaS / PaaS / SaaS, SOA, PaaS services | [Cloud Unit 2](https://claude.ai/artifact/AiuohPrebBgxhHVErmCG98) |
@@ -41,7 +41,7 @@ Build plan: [artificats/plans/PLAN.md](artificats/plans/PLAN.md) · [plan artifa
 
 **Hub:** https://claude.ai/artifact/NmqWYY9YmcPZesNAppK9t3 · folder: [`gis/`](gis/README.md) · there are no class notes, so the chapter pages are written from the syllabus, standard textbooks and past questions.
 
-| Unit | Topic | Hours | ★★★ topics | Chapter notes |
+| Unit | Unit name | Hours | ★★★ topics | Chapter notes |
 |---|---|---|---|---|
 | 1 | Introduction to GIS | 5 | Definition, applications and benefits of GIS | [GIS Unit 1](https://claude.ai/artifact/Ne2ePJqC9cPxyDF42bUvJj) |
 | 2 | Digital Mapping & Visualization | 5 | Map projection (UTM), map elements | [GIS Unit 2](https://claude.ai/artifact/EZQ95RF6Td9megnRSugz4V) |
