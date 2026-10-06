@@ -36,6 +36,7 @@ OLD_DESC = getattr(cfg, 'OLD_DESC', '7th-semester ADBMS syllabus')
 OLD_CODE = getattr(cfg, 'OLD_CODE', 'CSc.401, 7th-semester ADBMS')
 NEW_CODE = getattr(cfg, 'NEW_CODE', 'CSC475')
 OLD_SPAN = getattr(cfg, 'OLD_SPAN', '2069–2077')
+NEW_SPAN = getattr(cfg, 'NEW_SPAN', '2079–2082 + Model Set')
 NEW_ORDER = list(cfg.NEW_PAPERS)
 OLD_ORDER = sorted(cfg.OLD_PAPERS, reverse=True)
 
@@ -54,7 +55,9 @@ def short_group(g):
 
 # ---------------------------------------------------------------- collect
 questions = []   # flat list of dicts
-ham = json.loads((pq / '_hamrocsit.json').read_text(encoding='utf-8'))
+# New-course text normally comes from hamrocsit. A subject with no hamrocsit bank (GIS) defines
+# NEW_TEXT in _config.py instead, in the same shape: {paper: {'groups': [...], 'data': {qid: {'rawtitle': ...}}}}.
+ham = getattr(cfg, 'NEW_TEXT', None) or json.loads((pq / '_hamrocsit.json').read_text(encoding='utf-8'))
 
 used = set()
 for key in NEW_ORDER:
@@ -259,7 +262,7 @@ for u in cfg.UNIT_NAMES:
     prim, cross = entries_for_unit(u)
     unit_dump[u] = {'primary': prim, 'cross': cross}
     sec = [MARKER, '', '---', '', '## Past Exam Questions', '',
-           f'_Every past question (new course 2079–2082 + Model Set, and on-syllabus old-course {OLD_SPAN}) '
+           f'_Every past question (new course {NEW_SPAN}, and on-syllabus old-course {OLD_SPAN}) '
            f'that maps to Unit {u}: {cfg.UNIT_NAMES[u]}._  ',
            '_Repeated questions are listed once. Each ★ = one extra time it was asked. '
            '"(old)" = old-course paper. Exact wordings are listed under each one._', '']

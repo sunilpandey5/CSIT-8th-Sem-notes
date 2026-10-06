@@ -1,0 +1,328 @@
+<!-- title: GIS Unit 1 · Introduction -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Geographical Information System · CSC482 · Unit 1 of 7</span></div>
+  <h1>Introduction to Geographic Information System</h1>
+  <p class="lead">What a GIS is, what it is made of, where it came from, what it does, why it is worth having, where it is used (with Nepal examples), and how it differs from an ordinary database.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 5 hrs</span>
+    <span class="chip hot">"Define GIS + applications": opening question of 7 old papers</span>
+    <span class="chip">Functions of GIS: 2081 A, 2082 B</span>
+  </div>
+  <p class="banner">No class notes are available for GIS. This page is prepared from the TU syllabus, standard GIS textbooks (Chang; ITC <i>Principles of GIS</i>) and the past questions.</p>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+    <span><span class="st s0">no star</span> background</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#what"><span>1. What is GIS? (concept, GIS as an information system)</span><span class="st">★★★</span></a></li>
+    <li><a href="#components"><span>2. Components of GIS</span><span class="st">★★</span></a></li>
+    <li><a href="#history"><span>3. Origin and history of GIS and geospatial technology</span><span class="st">★</span></a></li>
+    <li><a href="#functions"><span>4. Functions of GIS</span><span class="st">★★</span></a></li>
+    <li><a href="#benefits"><span>5. Benefits of GIS</span><span class="st">★★★</span></a></li>
+    <li><a href="#applications"><span>6. Scope and applications (with Nepal)</span><span class="st">★★★</span></a></li>
+    <li><a href="#dbms"><span>7. DBMS, spatial vs attribute data, joining them</span><span class="st">★★</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic t3" id="what">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>What is GIS?</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">The opening part of: 2069, 2071 [2], 2073 ("GIS as an information system"), 2075, 2076 (concept), Model Q. (all old)</span></div>
+  </header>
+  <p>A normal map shows <i>where</i> things are. A spreadsheet tells you <i>what</i> they are (name, population, area). A <b>GIS joins the two</b>: every row of data is tied to a place on the earth, so you can ask questions like "which schools lie within 1 km of a river that floods?" and get the answer as a map. Google Maps, a municipality's land-use plan and a landslide-risk map are all products of GIS.</p>
+  <div class="def"><b>Geographic Information System (GIS)</b> is a computer-based system for <b>capturing, storing, checking, manipulating, analysing and displaying data that are related to positions on the earth's surface</b> (spatially referenced, or geographic, data). It combines <b>hardware, software, data, people and methods</b>.</div>
+  <p><b>Breaking the name down:</b> <b>Geographic</b> = the data has a location (coordinates); <b>Information</b> = data organised so it means something and answers questions; <b>System</b> = integrated parts (hardware, software, data, people, methods) working together.</p>
+  <h3>GIS as an information system <small>(2073 old)</small></h3>
+  <p>An information system turns <b>data → information → decisions</b> through input, storage, processing and output. A GIS is a special information system whose data are <b>georeferenced</b>. It answers five kinds of question: <b>location</b> (what is at…?), <b>condition</b> (where is…?), <b>trend</b> (what has changed?), <b>pattern</b> (what spatial pattern exists?) and <b>modelling</b> (what if…?).</p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 260" role="img" aria-label="The real world is represented in a GIS as a stack of thematic layers, all aligned on the same coordinates: roads, rivers, land use, elevation, and settlements. Each layer links map features to an attribute table.">
+      <g font-size="12" text-anchor="middle">
+        <text x="110" y="20" font-weight="700">Real world</text>
+        <rect class="box" x="20" y="30" width="180" height="200" rx="8"/>
+        <path class="ln" d="M30,190 C70,170 90,200 130,170 S180,150 195,160"/><text x="110" y="215" font-size="10.5" class="muted">rivers, roads, houses, forests, hills…</text>
+        <circle class="hl" cx="60" cy="70" r="6"/><circle class="hl" cx="150" cy="90" r="6"/><path class="ln" d="M40,120 L190,100"/>
+        <path class="ln dash" d="M215,130 L268,130"/><text x="241" y="122" font-size="10.5">model</text>
+        <g>
+          <path class="boxs" d="M300,40 L560,40 L610,70 L350,70 Z"/><text x="455" y="60">Settlements (points)</text>
+          <path class="boxs" d="M300,80 L560,80 L610,110 L350,110 Z"/><text x="455" y="100">Roads (lines)</text>
+          <path class="boxs" d="M300,120 L560,120 L610,150 L350,150 Z"/><text x="455" y="140">Rivers (lines)</text>
+          <path class="hl" d="M300,160 L560,160 L610,190 L350,190 Z"/><text x="455" y="180">Land use (polygons)</text>
+          <path class="boxs" d="M300,200 L560,200 L610,230 L350,230 Z"/><text x="455" y="220">Elevation (raster)</text>
+        </g>
+        <text x="455" y="252" font-size="10.5" class="muted">all layers share one coordinate system, so they line up</text>
+      </g>
+    </svg></div>
+    <figcaption>A GIS stores the world as thematic layers on a common coordinate system. Each feature is linked to its attributes.</figcaption>
+  </figure>
+  <div class="hook"><span class="lbl">Memory hook</span><p>GIS = <b>"map + database + analysis"</b>. Its verbs: <b>"Can Some Clever Monkeys Analyse Data?"</b> → Capture, Store, Check, Manipulate, Analyse, Display.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="components">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Components of GIS</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2076 (old, "various components of GIS") · 2073 (old, short note "functional components of GIS")</span></div>
+  </header>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 600 270" role="img" aria-label="Five components of GIS around a central GIS circle: hardware, software, data, people, and methods or procedures. A network connects them in modern GIS.">
+      <g font-size="12" text-anchor="middle">
+        <circle class="hl" cx="300" cy="135" r="52"/><text x="300" y="140" font-weight="700" font-size="15">GIS</text>
+        <rect class="boxs" x="235" y="8" width="130" height="50" rx="8"/><text x="300" y="30" font-weight="700">Hardware</text><text x="300" y="47" font-size="10.5">computers, GPS, scanners</text>
+        <rect class="boxs" x="430" y="78" width="150" height="50" rx="8"/><text x="505" y="100" font-weight="700">Software</text><text x="505" y="117" font-size="10.5">QGIS, ArcGIS, PostGIS</text>
+        <rect class="boxs" x="400" y="200" width="150" height="50" rx="8"/><text x="475" y="222" font-weight="700">Data</text><text x="475" y="239" font-size="10.5">spatial + attribute</text>
+        <rect class="boxs" x="50" y="200" width="150" height="50" rx="8"/><text x="125" y="222" font-weight="700">People</text><text x="125" y="239" font-size="10.5">users, analysts, developers</text>
+        <rect class="boxs" x="20" y="78" width="150" height="50" rx="8"/><text x="95" y="100" font-weight="700">Methods</text><text x="95" y="117" font-size="10.5">procedures, standards</text>
+        <g class="ln"><line x1="300" y1="58" x2="300" y2="83"/><line x1="430" y1="108" x2="350" y2="122"/><line x1="420" y1="200" x2="340" y2="168"/><line x1="180" y1="200" x2="260" y2="168"/><line x1="170" y1="108" x2="250" y2="122"/></g>
+      </g>
+    </svg></div>
+    <figcaption>The five components. Many books add a sixth: the <b>network</b> (internet) that links them in web and cloud GIS.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Component</th><th>What it includes</th></tr></thead>
+    <tbody>
+      <tr><th>1 · Hardware</th><td>Computers and servers, input devices (digitizer, scanner, GPS / GNSS receivers, drones), output devices (plotters, printers), storage, mobile devices.</td></tr>
+      <tr><th>2 · Software</th><td>Tools to input, store, query, analyse and display data: desktop GIS (QGIS, ArcGIS Pro), spatial DBMS (PostGIS), web map servers (GeoServer), image processing (ERDAS, SNAP), libraries (GDAL).</td></tr>
+      <tr><th>3 · Data</th><td>The most important and most expensive part. <b>Spatial</b> data (vector, raster) plus <b>attribute</b> data (tables), plus metadata.</td></tr>
+      <tr><th>4 · People</th><td>GIS specialists, analysts, technicians, developers, managers and end users who plan, run and use the system.</td></tr>
+      <tr><th>5 · Methods / procedures</th><td>Well-designed plans, standards, workflows and business rules: how data are collected, checked, analysed and published.</td></tr>
+      <tr><th>(6 · Network)</th><td>The internet / intranet that allows data sharing, web GIS and cloud GIS.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Functional components</b> (2073 short note) are the functions seen as subsystems: <b>data input → data storage and management → data manipulation and analysis → data output / visualization</b> (see Topic 4).</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Happy Students Do Practise Mapping"</b> → Hardware, Software, Data, People, Methods.</p></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="history">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Origin and history of GIS and geospatial technology</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Asked: 2072 (old, "history development of GIS")</span></div>
+  </header>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 700 200" role="img" aria-label="GIS timeline: 1854 John Snow's cholera map; 1963 Roger Tomlinson's Canada GIS; 1964 Harvard Lab for Computer Graphics; 1969 ESRI founded and McHarg's overlay method; 1982 ARC/INFO; 1995 GPS fully operational; 2002 QGIS; 2004 OpenStreetMap; 2005 Google Earth and Maps; 2010s cloud, mobile and web GIS.">
+      <defs><marker id="g1t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <line class="ln" x1="10" y1="100" x2="690" y2="100" marker-end="url(#g1t)"/>
+      <g font-size="11" text-anchor="middle">
+        <circle class="boxs" cx="40" cy="100" r="6"/><text x="40" y="60" font-weight="700">1854</text><text x="40" y="74">John Snow's</text><text x="40" y="87">cholera map</text>
+        <circle class="hl" cx="115" cy="100" r="6"/><text x="115" y="125" font-weight="700">1963</text><text x="115" y="139">Tomlinson:</text><text x="115" y="152">Canada GIS</text>
+        <circle class="boxs" cx="190" cy="100" r="6"/><text x="190" y="60" font-weight="700">1964</text><text x="190" y="74">Harvard Lab</text><text x="190" y="87">(SYMAP)</text>
+        <circle class="hl" cx="265" cy="100" r="6"/><text x="265" y="125" font-weight="700">1969</text><text x="265" y="139">ESRI founded;</text><text x="265" y="152">McHarg overlays</text>
+        <circle class="boxs" cx="340" cy="100" r="6"/><text x="340" y="60" font-weight="700">1982</text><text x="340" y="74">ARC/INFO:</text><text x="340" y="87">commercial GIS</text>
+        <circle class="hl" cx="415" cy="100" r="6"/><text x="415" y="125" font-weight="700">1995</text><text x="415" y="139">GPS fully</text><text x="415" y="152">operational</text>
+        <circle class="boxs" cx="490" cy="100" r="6"/><text x="490" y="60" font-weight="700">2002–04</text><text x="490" y="74">QGIS,</text><text x="490" y="87">OpenStreetMap</text>
+        <circle class="hl" cx="565" cy="100" r="6"/><text x="565" y="125" font-weight="700">2005</text><text x="565" y="139">Google Earth</text><text x="565" y="152">and Maps</text>
+        <circle class="boxs" cx="640" cy="100" r="6"/><text x="640" y="60" font-weight="700">2010s →</text><text x="640" y="74">web, mobile,</text><text x="640" y="87">cloud GIS</text>
+      </g>
+    </svg></div>
+    <figcaption>Key milestones. Tomlinson is called the "father of GIS".</figcaption>
+  </figure>
+  <ul>
+    <li><b>Origin (before computers):</b> overlaying maps by hand. In <b>1854 Dr John Snow</b> mapped cholera deaths in London and found they clustered around one water pump: the first famous spatial analysis.</li>
+    <li><b>1960s, the computer era begins:</b> <b>Roger Tomlinson</b> built the <b>Canada Geographic Information System (CGIS)</b> in 1963 for land inventory, and coined the term GIS. The Harvard Laboratory for Computer Graphics (1964) made SYMAP and later ODYSSEY. <b>Ian McHarg</b> (<i>Design with Nature</i>, 1969) formalised map overlay. <b>ESRI</b> was founded in 1969.</li>
+    <li><b>1970s–80s, commercialization:</b> US Census DIME files (topology), satellite remote sensing (<b>Landsat, 1972</b>), the first commercial GIS <b>ARC/INFO (1982)</b>, and cheaper PCs and workstations.</li>
+    <li><b>1990s, desktop GIS and GPS:</b> ArcView, MapInfo; <b>GPS fully operational (1995)</b>; OGC founded (1994) for open standards.</li>
+    <li><b>2000s, open and web GIS:</b> QGIS (2002), OpenStreetMap (2004), Google Earth and Google Maps (2005), PostGIS, web mapping services.</li>
+    <li><b>2010s–today:</b> mobile GIS, cloud GIS (ArcGIS Online), big geodata, drones, real-time sensors, AI on imagery.</li>
+  </ul>
+  <p><b>Geospatial technology</b> = the family of technologies that collect and use location data: <b>GIS</b> (store and analyse), <b>GNSS/GPS</b> (measure position), <b>remote sensing</b> (observe from a distance), plus web mapping and location-based services.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Snow → Tomlinson → ESRI → GPS → Google → Cloud</b>: pump map, Canada, company, satellites, everyone's phone, everywhere.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="functions">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Functions of GIS</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 B [5] ("different functions of GIS") · 2081 A [3] ("functions of a GIS") · 2073 (old, functional components)</span></div>
+  </header>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 130" role="img" aria-label="GIS functions as a flow: data capture and input, data storage and management, data manipulation and preprocessing, query and spatial analysis, visualization and output.">
+      <defs><marker id="g1f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <rect class="boxs" x="5" y="30" width="112" height="64" rx="8"/><text x="61" y="55" font-weight="700">1 · Capture</text><text x="61" y="72" font-size="10.5">&amp; input</text>
+        <rect class="boxs" x="140" y="30" width="112" height="64" rx="8"/><text x="196" y="55" font-weight="700">2 · Storage</text><text x="196" y="72" font-size="10.5">&amp; management</text>
+        <rect class="boxs" x="275" y="30" width="112" height="64" rx="8"/><text x="331" y="55" font-weight="700">3 · Manipulation</text><text x="331" y="72" font-size="10.5">&amp; preprocessing</text>
+        <rect class="hl" x="410" y="30" width="112" height="64" rx="8"/><text x="466" y="55" font-weight="700">4 · Query</text><text x="466" y="72" font-size="10.5">&amp; analysis</text>
+        <rect class="boxs" x="545" y="30" width="112" height="64" rx="8"/><text x="601" y="55" font-weight="700">5 · Output</text><text x="601" y="72" font-size="10.5">&amp; visualization</text>
+        <line class="ln" x1="117" y1="62" x2="138" y2="62" marker-end="url(#g1f)"/><line class="ln" x1="252" y1="62" x2="273" y2="62" marker-end="url(#g1f)"/><line class="ln" x1="387" y1="62" x2="408" y2="62" marker-end="url(#g1f)"/><line class="ln" x1="522" y1="62" x2="543" y2="62" marker-end="url(#g1f)"/>
+      </g>
+    </svg></div>
+    <figcaption>The five functions form a pipeline from raw data to a decision-ready map or report.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Data capture and input:</b> bringing data into the GIS: digitizing and scanning maps, GPS surveys, satellite images, importing tables and existing files, entering attributes.</li>
+    <li><b>Data storage and management:</b> organising spatial and attribute data in files or a spatial DBMS (geodatabase, PostGIS); indexing, security, updating, metadata.</li>
+    <li><b>Data manipulation / preprocessing:</b> editing and cleaning, projection and coordinate transformation, format conversion (raster ↔ vector), generalization, edge matching, building topology.</li>
+    <li><b>Query and spatial analysis:</b> attribute queries ("population &gt; 10,000"), spatial queries ("houses within 500 m of the road"), overlay, buffer, network, terrain and raster analysis, interpolation, modelling. This is what makes GIS more than a map.</li>
+    <li><b>Output and visualization:</b> maps (thematic, 3-D), charts, tables, reports and web maps that communicate the result.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"I Saw My Answer Out"</b> → Input, Storage, Manipulation, Analysis, Output.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (5 marks, 2082 B; 3 marks in 2081 A)</span>
+    <ol><li>One-line definition of GIS, the pipeline figure, then the five functions with 2 lines and an example each. For 3 marks: the figure + one line each.</li></ol>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="topic t3" id="benefits">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>Benefits of GIS</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked with applications: 2069 ("application and its benefits"), 2073 ("how Nepal can benefit"), Model Q. ("importance") (old)</span></div>
+  </header>
+  <ol>
+    <li><b>Better decision making:</b> location-based evidence for planning (where to build a school, hospital, road).</li>
+    <li><b>Cost savings and efficiency:</b> optimal routes, fewer field visits, better asset maintenance.</li>
+    <li><b>Improved communication:</b> maps explain complex data to the public and leaders quickly.</li>
+    <li><b>Better record keeping:</b> one authoritative database of land, utilities, population (e.g. land records, cadastre).</li>
+    <li><b>Integration of data:</b> combines data from many sources and departments by location.</li>
+    <li><b>Analysis and prediction:</b> find patterns and trends, model "what if" scenarios (flood, landslide, urban growth).</li>
+    <li><b>Managing geographically:</b> monitor resources and services by area (wards, districts).</li>
+    <li><b>Emergency response:</b> fast situation maps during disasters.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Decide, Save, Show, Store, Combine, Predict, Manage, Rescue"</b>.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="topic t3" id="applications">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Scope and application areas of GIS (with Nepal)</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked in 7 old papers: 2069, 2071 [8] (mountainous Nepal), 2072, 2073 (agriculture), 2075 (new municipalities), 2076 (transport and traffic), Model Q. (+ "GIS in Nepal: prospects and challenges")</span></div>
+  </header>
+  <p><b>Scope:</b> anything that happens <i>somewhere</i> can use GIS. About 80% of government data has a location component. GIS is used in natural resources, infrastructure, business, health, defence and disaster management.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>How GIS is used</th><th>Nepal example</th></tr></thead>
+    <tbody>
+      <tr><th>Disaster management</th><td>Hazard and risk mapping, early warning, damage assessment, relief logistics</td><td>2015 Gorkha earthquake damage maps (OpenStreetMap volunteers), landslide and flood susceptibility maps, GLOF risk of glacial lakes (Tsho Rolpa, Imja)</td></tr>
+      <tr><th>Agriculture</th><td>Crop mapping, land suitability, soil and irrigation planning, yield estimation from satellite images, precision farming</td><td>Paddy/wheat area estimation in the Terai, irrigation canal planning, land capability maps</td></tr>
+      <tr><th>Urban and municipal planning</th><td>Land-use zoning, building permits, property tax / cadastre, utility (water, sewer, electricity) mapping, waste collection routes, ward-level service planning</td><td>New municipalities (after 2072 federal restructuring) mapping ward boundaries, roads and services; Kathmandu Valley land-use plan</td></tr>
+      <tr><th>Transport and traffic</th><td>Road network design, shortest / optimal routes, accident hot-spots, traffic volume mapping, public transport planning</td><td>Strategic road network planning (DoR), Kathmandu Ring Road traffic and accident analysis</td></tr>
+      <tr><th>Forestry and environment</th><td>Forest cover change, community forest boundaries, biodiversity and protected areas, carbon (REDD+)</td><td>Community forest user group maps; forest fire monitoring; Chitwan National Park habitat mapping</td></tr>
+      <tr><th>Water resources and hydropower</th><td>Watershed delineation, site selection for dams, river and flood modelling</td><td>Hydropower site selection on steep Himalayan rivers using DEMs</td></tr>
+      <tr><th>Health</th><td>Disease mapping and spread (like John Snow), locating health posts, access analysis</td><td>Dengue / COVID-19 case maps, health-post coverage in remote districts</td></tr>
+      <tr><th>Census, elections, governance</th><td>Enumeration areas, constituency delimitation, service-delivery maps</td><td>CBS census mapping, election constituency maps</td></tr>
+      <tr><th>Business, tourism, others</th><td>Site selection, market analysis, delivery routing, trekking maps, telecom tower planning, military, mining</td><td>Trekking route maps, delivery apps (Pathao, Foodmandu)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Role of GIS in a mountainous country like Nepal <small>(2071, 10 marks)</small></h3>
+  <ul>
+    <li><b>Rugged terrain and poor access:</b> field surveys are slow and costly; GIS with satellite images and DEMs maps remote areas.</li>
+    <li><b>High hazard:</b> earthquakes, landslides, floods and GLOFs need hazard zonation, early warning and rapid damage mapping.</li>
+    <li><b>Infrastructure:</b> road alignment on steep slopes, hydropower and transmission-line routing use slope, aspect and land-cover analysis.</li>
+    <li><b>Resource management:</b> forests, water, agriculture land and tourism (trekking routes, mountains).</li>
+    <li><b>Planning for local governments:</b> 753 local units need ward maps, land use and service planning.</li>
+    <li><b>Example:</b> after the 2015 earthquake, volunteers mapped roads and buildings in OpenStreetMap, and GIS overlays of damaged houses, landslides and roads guided relief helicopters and trucks.</li>
+  </ul>
+  <h3>GIS in Nepal: prospects and challenges <small>(old Model Q. short note)</small></h3>
+  <div class="cols">
+    <div class="card"><h4>Prospects</h4><ul><li>Federal restructuring needs local maps.</li><li>Free satellite data (Sentinel, Landsat) and open software (QGIS).</li><li>Survey Department's national geoportal / NSDI work.</li><li>Growing use in disaster, hydropower, agriculture, telecom.</li></ul></div>
+    <div class="card"><h4>Challenges</h4><ul><li>Few trained GIS professionals.</li><li>Outdated or scattered base maps; poor data sharing between agencies.</li><li>Cost of software, hardware and high-resolution images.</li><li>Weak policy and standards; difficult terrain for ground truthing.</li></ul></div>
+  </div>
+  <div class="exam"><span class="lbl">How to write it in the exam (10 marks: "Define GIS. Explain its applications / role in Nepal")</span>
+    <ol>
+      <li>Definition + the layers figure (2 marks).</li>
+      <li>Components or functions in one line each (1–2 marks).</li>
+      <li>5–6 application areas, each with a Nepal example (5 marks). If a sector is named (agriculture, municipality, transport), give 5–6 specific uses in that sector.</li>
+      <li>Benefits in short and a one-line conclusion (1 mark).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="dbms">
+  <header>
+    <span class="eyebrow">Topic 7</span>
+    <h2>DBMS, and spatial vs attribute data</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2081 B [3+2] (spatial vs attribute, how to join) · 2074 (old, DBMS vs GIS)</span></div>
+  </header>
+  <div class="def">A <b>Database Management System (DBMS)</b> is software that <b>stores, organises, retrieves and secures data</b> in a database, letting many users query it with a language such as SQL (e.g. MySQL, PostgreSQL, Oracle). A GIS uses a DBMS to keep its attribute data, and a <b>spatial DBMS</b> (PostGIS, Oracle Spatial, geodatabase) also stores geometry and supports spatial queries.</div>
+  <h3>DBMS vs GIS <small>(2074 old)</small></h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>General DBMS</th><th>GIS</th></tr></thead>
+    <tbody>
+      <tr><th>Data</th><td>Non-spatial (text, numbers, dates)</td><td>Spatial (geometry, location) + attribute data</td></tr>
+      <tr><th>Queries</th><td>Attribute queries (SQL: =, &gt;, LIKE)</td><td>Attribute + spatial queries (within, intersects, distance, nearest)</td></tr>
+      <tr><th>Analysis</th><td>Sorting, aggregation, reports</td><td>Overlay, buffer, network, terrain, interpolation</td></tr>
+      <tr><th>Output</th><td>Tables, forms, reports</td><td>Maps, plus tables and charts</td></tr>
+      <tr><th>Indexing</th><td>B-tree, hash</td><td>Spatial indexes (R-tree, quadtree, grid)</td></tr>
+      <tr><th>Relationships</th><td>Keys (primary / foreign)</td><td>Keys + topology (adjacency, connectivity, containment)</td></tr>
+      <tr><th>Example</th><td>Student records in MySQL</td><td>School locations with student counts in QGIS / PostGIS</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Spatial vs attribute data</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>Spatial data</th><th>Attribute data</th></tr></thead>
+    <tbody>
+      <tr><th>Answers</th><td><b>Where</b> is it? (location, shape, size)</td><td><b>What</b> is it? (characteristics)</td></tr>
+      <tr><th>Form</th><td>Coordinates: points, lines, polygons (vector) or cells (raster)</td><td>Table columns: names, numbers, codes, dates</td></tr>
+      <tr><th>Also called</th><td>Geometric / locational / graphic data</td><td>Non-spatial / tabular / descriptive data</td></tr>
+      <tr><th>Stored in</th><td>Geometry column, shapefile .shp, raster file</td><td>Attribute table (.dbf, database table)</td></tr>
+      <tr><th>Example</th><td>Polygon outline of a district</td><td>District name, population, area, literacy rate</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How spatial data joins with attribute data</h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 180" role="img" aria-label="Attribute join: a district polygon layer with attribute table columns ID and Name is joined to a census table with ID and Population using the common key ID, producing a layer whose table has ID, Name and Population.">
+      <defs><marker id="g1j" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <text x="105" y="18" font-weight="700">Layer: districts</text>
+        <rect class="box" x="10" y="28" width="190" height="96" rx="6"/>
+        <text x="55" y="48" font-weight="700">ID</text><text x="140" y="48" font-weight="700">Name</text>
+        <text x="55" y="70">27</text><text x="140" y="70">Kathmandu</text><text x="55" y="92">25</text><text x="140" y="92">Lalitpur</text><text x="55" y="114">26</text><text x="140" y="114">Bhaktapur</text>
+        <text x="320" y="18" font-weight="700">Table: census</text>
+        <rect class="box" x="230" y="28" width="160" height="96" rx="6"/>
+        <text x="262" y="48" font-weight="700">ID</text><text x="338" y="48" font-weight="700">Population</text>
+        <text x="262" y="70">27</text><text x="338" y="70">2,041,587</text><text x="262" y="92">25</text><text x="338" y="92">551,667</text><text x="262" y="114">26</text><text x="338" y="114">430,408</text>
+        <line class="ln" x1="392" y1="76" x2="438" y2="76" marker-end="url(#g1j)"/><text x="414" y="66" font-size="10">on ID</text>
+        <text x="550" y="18" font-weight="700">Joined layer</text>
+        <rect class="hl" x="440" y="28" width="215" height="96" rx="6"/>
+        <text x="470" y="48" font-weight="700">ID</text><text x="535" y="48" font-weight="700">Name</text><text x="615" y="48" font-weight="700">Pop.</text>
+        <text x="470" y="70">27</text><text x="535" y="70">Kathmandu</text><text x="615" y="70">2.04 M</text><text x="470" y="92">25</text><text x="535" y="92">Lalitpur</text><text x="615" y="92">0.55 M</text><text x="470" y="114">26</text><text x="535" y="114">Bhaktapur</text><text x="615" y="114">0.43 M</text>
+        <text x="330" y="160" font-size="11" class="muted">now the districts can be coloured by population (a choropleth map)</text>
+      </g>
+    </svg></div>
+    <figcaption>Attribute (table) join: rows are matched through a common key field. (Census 2021 figures.)</figcaption>
+  </figure>
+  <ol>
+    <li><b>Feature ID link (georelational model):</b> every feature in the spatial file has a unique ID that is also the key of its row in the attribute table.</li>
+    <li><b>Attribute (table) join:</b> an external table is attached to a layer through a <b>common field</b> (district code, ward number). Types: one-to-one, many-to-one.</li>
+    <li><b>Spatial join:</b> when there is no common field, attributes are joined <b>by location</b>: e.g. each school point gets the name of the ward polygon it falls in, or the distance to the nearest road.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Spatial = WHERE, Attribute = WHAT, Key = the glue</b>. No common key? Use the location itself (spatial join).</p></div>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>GIS</b> = computer system to capture, store, check, manipulate, analyse and display georeferenced data.</li>
+      <li><b>Components:</b> hardware, software, data, people, methods (+ network).</li>
+      <li><b>History:</b> Snow 1854 → Tomlinson CGIS 1963 → ESRI 1969 → ARC/INFO 1982 → GPS 1995 → QGIS, OSM, Google Earth → cloud.</li>
+      <li><b>Functions:</b> input, storage/management, manipulation, query/analysis, output.</li>
+      <li><b>Benefits:</b> better decisions, cost saving, communication, records, data integration, prediction, emergency response.</li>
+      <li><b>Applications:</b> disaster, agriculture, urban/municipal planning, transport, forestry, water/hydropower, health, census, business. Nepal: earthquake, landslides, GLOF, new municipalities.</li>
+      <li><b>DBMS vs GIS:</b> GIS adds geometry, spatial queries, spatial indexes, topology and maps.</li>
+      <li><b>Spatial</b> = where; <b>attribute</b> = what. Join through a common key, or spatially by location.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>Who is called the father of GIS, and what did he build?</summary><div class="ans"><p><b>Roger Tomlinson</b>: the Canada Geographic Information System (CGIS), 1963.</p></div></details>
+    <details><summary>Which GIS component is usually the most expensive?</summary><div class="ans"><p><b>Data</b>: collecting and maintaining it costs more than hardware or software.</p></div></details>
+    <details><summary>A table of ward populations has a ward-number column; the ward map also has ward numbers. How do you combine them?</summary><div class="ans"><p>An <b>attribute join</b> on the common ward-number field.</p></div></details>
+    <details><summary>Points of schools and polygons of wards share no field. How do you give each school its ward name?</summary><div class="ans"><p>A <b>spatial join</b> (point-in-polygon): the school gets the attributes of the polygon it falls inside.</p></div></details>
+    <details><summary>Name the five functions of GIS in order.</summary><div class="ans"><p>Capture/input → storage/management → manipulation → query/analysis → output/visualization.</p></div></details>
+  </div>
+</section>

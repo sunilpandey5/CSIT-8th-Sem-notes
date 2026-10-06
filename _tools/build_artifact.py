@@ -105,7 +105,7 @@ all_members = [m for e in entries['primary'] for m in e['members']]
 n_new = sum(m['course'] == 'new' for m in all_members)
 n_old = len(all_members) - n_new
 papers_new = len({m['paper'] for m in all_members if m['course'] == 'new'})
-pq_intro = (f'{n_new} questions from {papers_new} new-course papers (2079–2082 + Model Set) and {n_old} on-syllabus '
+pq_intro = (f'{n_new} questions from {papers_new} new-course papers ({getattr(cfg, 'NEW_SPAN', '2079–2082 + Model Set')}) and {n_old} on-syllabus '
             f'questions from old-course papers. Repeated questions appear once; each ★ means it was asked one more time. '
             f'Dashed year chips are old-course papers.')
 
@@ -115,7 +115,7 @@ page = page.replace('{{BODY}}', re.sub(r'<!--\s*title:.*?-->\n?', '', body, coun
 page = page.replace('{{PQ_INTRO}}', pq_intro)
 page = page.replace('{{PAST_QUESTIONS}}', '\n'.join(blocks))
 page = page.replace('{{FOOTER}}', f'{cfg.SUBJECT} · Unit {unit}: {cfg.UNIT_NAMES[int(unit)]} · BSc CSIT 8th semester (TU). '
-                                  f'Written in plain language from the class notes and the TU syllabus.')
+                                  f"Written in plain language from {getattr(cfg, 'NOTES_SRC', 'the class notes and the TU syllabus')}.")
 page = page.replace('{{N_NEW}}', str(n_new)).replace('{{N_OLD}}', str(n_old))
 
 out = subject / 'artifacts' / f'{cfg.SHORT}-Unit-{unit}.html'

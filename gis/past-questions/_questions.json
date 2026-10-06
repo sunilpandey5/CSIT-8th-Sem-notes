@@ -1,0 +1,3749 @@
+{
+ "questions": [
+  {
+   "qid": "n2081-1",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "1",
+   "text": "Explain the functions of a GIS. Differentiate between raster and vector data models with illustrations.",
+   "marks": "3+7",
+   "link": "",
+   "units": [
+    3,
+    1
+   ],
+   "cluster": "raster-vector"
+  },
+  {
+   "qid": "n2081-2",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "2",
+   "text": "What is overlay operation? List application of overlay operation. How point in polygon, line in polygon and polygon on polygon are different from each other.",
+   "marks": "2+2+6",
+   "link": "",
+   "units": [
+    5
+   ],
+   "cluster": "overlay"
+  },
+  {
+   "qid": "n2081-3",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "3",
+   "text": "How GPS is different from Remote Sensing? Explain how GPS works with illustrations. Mention the different errors in GPS.",
+   "marks": "2+6+2",
+   "link": "",
+   "units": [
+    4
+   ],
+   "cluster": "gps"
+  },
+  {
+   "qid": "n2081-4",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "4",
+   "text": "What are the differences between spatial and attribute data? How can spatial data join with attribute data? Explain.",
+   "marks": "3+2",
+   "link": "",
+   "units": [
+    1
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "n2081-5",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "5",
+   "text": "Differentiate between the accuracy and precision of data. Use diagrams to illustrate your answer.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    4
+   ],
+   "cluster": "quality"
+  },
+  {
+   "qid": "n2081-6",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "6",
+   "text": "Differentiate between local and focal operations in raster data with suitable examples.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    5
+   ],
+   "cluster": "raster-ops"
+  },
+  {
+   "qid": "n2081-7",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "7",
+   "text": "Mention different types of map projection methods. Explain UTM projection system.",
+   "marks": "3+2",
+   "link": "",
+   "units": [
+    2
+   ],
+   "cluster": "projection"
+  },
+  {
+   "qid": "n2081-8",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "8",
+   "text": "Differentiate between spaghetti and topological vector data models with illustrations.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    3
+   ],
+   "cluster": "topology"
+  },
+  {
+   "qid": "n2081-9",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "9",
+   "text": "Explain different types of interpolation techniques in GIS.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    5
+   ],
+   "cluster": "interpolation"
+  },
+  {
+   "qid": "n2081-10",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "10",
+   "text": "Differentiate between active and passive sensor with examples.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    4
+   ],
+   "cluster": "rs"
+  },
+  {
+   "qid": "n2081-11",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "11",
+   "text": "Define the web based GIS. Explain the benefits of web based GIS.",
+   "marks": "3+2",
+   "link": "",
+   "units": [
+    7
+   ],
+   "cluster": "web-gis"
+  },
+  {
+   "qid": "n2081-12",
+   "paper": "2081",
+   "paper_title": "2081",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "12",
+   "text": "Write short notes on: (a) Map elements (b) Map scale and resolution",
+   "marks": "2×2.5",
+   "link": "",
+   "units": [
+    2
+   ],
+   "cluster": "map-elements"
+  },
+  {
+   "qid": "n2082-1",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "1",
+   "text": "Explain different operations that can be used to perform raster analysis.",
+   "marks": "10",
+   "link": "",
+   "units": [
+    5
+   ],
+   "cluster": "raster-ops"
+  },
+  {
+   "qid": "n2082-2",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "2",
+   "text": "Describe RS and GNSS. How RS and GNSS data can be integrated in GIS? What are its practical implications?",
+   "marks": "4+3+3",
+   "link": "",
+   "units": [
+    4
+   ],
+   "cluster": "rs"
+  },
+  {
+   "qid": "n2082-3",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section A",
+   "group_short": "A",
+   "attempt": "Attempt any TWO questions.",
+   "num": "3",
+   "text": "What is open concept in GIS? Explain web based GIS system. What are its uses?",
+   "marks": "3+4+3",
+   "link": "",
+   "units": [
+    7
+   ],
+   "cluster": "web-gis"
+  },
+  {
+   "qid": "n2082-4",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "4",
+   "text": "How does open source GIS data and open source software play a significant role in spatial data analysis? Explain.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    7
+   ],
+   "cluster": "open-source"
+  },
+  {
+   "qid": "n2082-5",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "5",
+   "text": "Explain the major components of SDI.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    6
+   ],
+   "cluster": "sdi"
+  },
+  {
+   "qid": "n2082-6",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "6",
+   "text": "Explain spatial interpolation techniques.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    5
+   ],
+   "cluster": "interpolation"
+  },
+  {
+   "qid": "n2082-7",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "7",
+   "text": "How geo-referencing is carried out? How is it different from digitization?",
+   "marks": "3+2",
+   "link": "",
+   "units": [
+    4
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "n2082-8",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "8",
+   "text": "Explain the concept of geographic phenomena and data modeling.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    3
+   ],
+   "cluster": "phenomena"
+  },
+  {
+   "qid": "n2082-9",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "9",
+   "text": "What is map projection? Explain how it works in GIS.",
+   "marks": "2+3",
+   "link": "",
+   "units": [
+    2
+   ],
+   "cluster": "projection"
+  },
+  {
+   "qid": "n2082-10",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "10",
+   "text": "Explain different functions of GIS.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    1
+   ],
+   "cluster": "functions"
+  },
+  {
+   "qid": "n2082-11",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "11",
+   "text": "How python script tools can be used in GIS? Explain with an example.",
+   "marks": "5",
+   "link": "",
+   "units": [
+    5
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "n2082-12",
+   "paper": "2082",
+   "paper_title": "2082",
+   "course": "new",
+   "group": "Section B",
+   "group_short": "B",
+   "attempt": "Attempt any EIGHT questions.",
+   "num": "12",
+   "text": "Write short notes on: (a) Metadata (b) Thematic map",
+   "marks": "2×2.5",
+   "link": "",
+   "units": [
+    6,
+    2
+   ],
+   "cluster": "clearinghouse"
+  },
+  {
+   "qid": "omodel-1",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "1",
+   "text": "Explain the importance and applications of GIS. What will be your sound role in GIS development for Nepal?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "gis-apps"
+  },
+  {
+   "qid": "omodel-2",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "2",
+   "text": "What is your definition of geographic phenomena? Explain the phenomena types relating with boundaries.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "phenomena"
+  },
+  {
+   "qid": "omodel-3",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "3",
+   "text": "Differentiate between vector and raster data structure. How do you implement irregular tessellation to form region quad tree? Explain with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "raster-vector"
+  },
+  {
+   "qid": "omodel-4",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "4",
+   "text": "How do you capture data for GIS? Briefly describe the operation of GPS system.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "capture"
+  },
+  {
+   "qid": "omodel-5",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "5",
+   "text": "What is spatial overlay operator? Explain neighborhood functions that are being implemented in GIS software for analysis.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "overlay"
+  },
+  {
+   "qid": "omodel-6",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "6",
+   "text": "Explain cartographic communication process with its diagram. What are the components that make a map output attractive?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "map-elements"
+  },
+  {
+   "qid": "omodel-7",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "7",
+   "text": "Explain how does a clearinghouse work? What problems do you face during the spatial data sharing?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    6
+   ],
+   "cluster": "clearinghouse"
+  },
+  {
+   "qid": "omodel-8a",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8a",
+   "text": "ITRS/ITRF for geo-referencing",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write notes on (any two):",
+   "units": [
+    2
+   ],
+   "cluster": "coord-datum"
+  },
+  {
+   "qid": "omodel-8b",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8b",
+   "text": "Spatial data quality",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write notes on (any two):",
+   "units": [
+    4
+   ],
+   "cluster": "quality"
+  },
+  {
+   "qid": "omodel-8c",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8c",
+   "text": "GIS in Nepal: prospects and challenges",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write notes on (any two):",
+   "units": [
+    1
+   ],
+   "cluster": "gis-apps"
+  },
+  {
+   "qid": "omodel-8d",
+   "paper": "old-model",
+   "paper_title": "Model Q. (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8d",
+   "text": "Buffer zone generation",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write notes on (any two):",
+   "units": [
+    5
+   ],
+   "cluster": "buffer"
+  },
+  {
+   "qid": "o2076-1",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "1",
+   "text": "Briefly explain the concept of GIS. What are the various components of GIS? How can GIS help for transport planning and traffic management?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "gis-apps"
+  },
+  {
+   "qid": "o2076-2",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "2",
+   "text": "Why do we need map in GIS? Explain the elements of map in brief.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "map-elements"
+  },
+  {
+   "qid": "o2076-3",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "3",
+   "text": "What do you understand by earth features? What are the different data models of representing the earth features?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "phenomena"
+  },
+  {
+   "qid": "o2076-4",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "4",
+   "text": "What do you mean by spatial data modelling? Explain spatial data types. What is geocoding? Explain spatial analysis with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3,
+    5
+   ],
+   "cluster": "phenomena"
+  },
+  {
+   "qid": "o2076-5",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "5",
+   "text": "What is remote sensing? Explain the components of remote sensing with diagram.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "rs"
+  },
+  {
+   "qid": "o2076-6",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "6",
+   "text": "Explain web based GIS system with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    7
+   ],
+   "cluster": "web-gis"
+  },
+  {
+   "qid": "o2076-7",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "7",
+   "text": "What is scale factor? What are different types of distortion in projections?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "projection"
+  },
+  {
+   "qid": "o2076-8a",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8a",
+   "text": "Spatial data model vs GIS topology",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    3
+   ],
+   "cluster": "topology"
+  },
+  {
+   "qid": "o2076-8b",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8b",
+   "text": "Buffer and overlaying",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    5
+   ],
+   "cluster": "overlay"
+  },
+  {
+   "qid": "o2076-8c",
+   "paper": "old-2076",
+   "paper_title": "2076 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8c",
+   "text": "Datum vs projection",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    2
+   ],
+   "cluster": "coord-datum"
+  },
+  {
+   "qid": "o2075-1",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "1",
+   "text": "What is GIS? Explain the use of GIS in a newly formed Municipality/Rural municipality under the new federal system in Nepal. How do you suggest to use it for their planning work?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "gis-apps"
+  },
+  {
+   "qid": "o2075-2",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "2",
+   "text": "What do you understand by spatial data model? Differentiate between coordinate system and projection system.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3,
+    2
+   ],
+   "cluster": "phenomena"
+  },
+  {
+   "qid": "o2075-3",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "3",
+   "text": "What do you understand by earth features? What are the different data models of representing the earth features?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "phenomena"
+  },
+  {
+   "qid": "o2075-4",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "4",
+   "text": "What is projection? How is it different from a map? Explain scale factor.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "projection"
+  },
+  {
+   "qid": "o2075-5",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "5",
+   "text": "What is geocoding? Explain spatial analysis with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5,
+    4
+   ],
+   "cluster": "spatial-analysis"
+  },
+  {
+   "qid": "o2075-6",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "6",
+   "text": "What is geospatial metadata? Explain the various components of metadata.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    6
+   ],
+   "cluster": "clearinghouse"
+  },
+  {
+   "qid": "o2075-7",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "7",
+   "text": "What is distortion in projection? What are different types of distortion in projections?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "projection"
+  },
+  {
+   "qid": "o2075-8a",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8a",
+   "text": "Precision vs accuracy",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    4
+   ],
+   "cluster": "quality"
+  },
+  {
+   "qid": "o2075-8b",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8b",
+   "text": "Buffer and overlaying",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    5
+   ],
+   "cluster": "overlay"
+  },
+  {
+   "qid": "o2075-8c",
+   "paper": "old-2075",
+   "paper_title": "2075 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8c",
+   "text": "GPS vs GIS",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    4,
+    1
+   ],
+   "cluster": "gps"
+  },
+  {
+   "qid": "o2074-1",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "1",
+   "text": "Write down the major differences between general database management system and GIS.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-2",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "2",
+   "text": "Define datum. What does it mean that Nepal lies in UTM Zone 45N? Explain.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "coord-datum"
+  },
+  {
+   "qid": "o2074-3",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "3",
+   "text": "What do you mean by Digital Surface Model (DSM)? Explain with example its application.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "dtm"
+  },
+  {
+   "qid": "o2074-4",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "4",
+   "text": "List down the various sources of GIS data. Explain any three of them in brief.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "capture"
+  },
+  {
+   "qid": "o2074-5",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "5",
+   "text": "List and describe the major map components.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "map-elements"
+  },
+  {
+   "qid": "o2074-6",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "6",
+   "text": "What location based services have you noticed in your everyday life? Describe the role of GPS in the modern world.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "gps"
+  },
+  {
+   "qid": "o2074-7",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "7",
+   "text": "Write a few advantages and disadvantages of using free and open source GIS software tools with some examples.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    7
+   ],
+   "cluster": "open-source"
+  },
+  {
+   "qid": "o2074-8a",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8a",
+   "text": "Map resolution",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2074-8b",
+   "paper": "old-2074",
+   "paper_title": "2074 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8b",
+   "text": "SDI",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on:",
+   "units": [
+    6
+   ],
+   "cluster": "sdi"
+  },
+  {
+   "qid": "o2073-1",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "1",
+   "text": "Define GIS as an Information System. How a country like Nepal can benefit from GIS? Describe its application in agriculture.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "gis-apps"
+  },
+  {
+   "qid": "o2073-2",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "2",
+   "text": "What is distortion? Describe various types of map projection along with free hand drawing.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "projection"
+  },
+  {
+   "qid": "o2073-3",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "3",
+   "text": "What are raster and vector data? Differentiate between their properties with advantages and disadvantages.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "raster-vector"
+  },
+  {
+   "qid": "o2073-4",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "4",
+   "text": "What are various sources of GIS data? Describe methods of data capture.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "capture"
+  },
+  {
+   "qid": "o2073-5",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "5",
+   "text": "What is a spatial overlay operator? Explain neighborhood functions that are being implemented in GIS software for analysis.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "overlay"
+  },
+  {
+   "qid": "o2073-6",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "6",
+   "text": "Define geodatabase. Explain characteristics of a good database design.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "db-design"
+  },
+  {
+   "qid": "o2073-7",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "7",
+   "text": "Explain how does a clearing house work? What problems do you face during the spatial data sharing?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    6
+   ],
+   "cluster": "clearinghouse"
+  },
+  {
+   "qid": "o2073-8a",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8a",
+   "text": "Functional components of GIS",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    1
+   ],
+   "cluster": "functions"
+  },
+  {
+   "qid": "o2073-8b",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8b",
+   "text": "UTM",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    2
+   ],
+   "cluster": "projection"
+  },
+  {
+   "qid": "o2073-8c",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8c",
+   "text": "Map elements",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    2
+   ],
+   "cluster": "map-elements"
+  },
+  {
+   "qid": "o2073-8d",
+   "paper": "old-2073",
+   "paper_title": "2073 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8d",
+   "text": "Open GIS",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    7
+   ],
+   "cluster": "open-source"
+  },
+  {
+   "qid": "o2072-1",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "1",
+   "text": "Explain the history development of GIS. What are the applications of GIS?",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "gis-apps"
+  },
+  {
+   "qid": "o2072-2",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "2",
+   "text": "Explain the map projection with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "projection"
+  },
+  {
+   "qid": "o2072-3",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "3",
+   "text": "Explain the spatial modeling with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3,
+    5
+   ],
+   "cluster": "phenomena"
+  },
+  {
+   "qid": "o2072-4",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "4",
+   "text": "Explain the GPS and remote sensing with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "gps"
+  },
+  {
+   "qid": "o2072-5",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "5",
+   "text": "Why is spatial analysis important during the GIS implementation? Explain.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "spatial-analysis"
+  },
+  {
+   "qid": "o2072-6",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "6",
+   "text": "What do you mean by metadata? Explain the critical factors of spatial data infrastructure (SDI).",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    6
+   ],
+   "cluster": "sdi"
+  },
+  {
+   "qid": "o2072-7",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "7",
+   "text": "Explain the web based GIS system with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    7
+   ],
+   "cluster": "web-gis"
+  },
+  {
+   "qid": "o2072-8a",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8a",
+   "text": "Map layers",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    2
+   ],
+   "cluster": "layers"
+  },
+  {
+   "qid": "o2072-8b",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8b",
+   "text": "Digital terrain model",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    3
+   ],
+   "cluster": "dtm"
+  },
+  {
+   "qid": "o2072-8c",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8c",
+   "text": "ITRS",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    2
+   ],
+   "cluster": "coord-datum"
+  },
+  {
+   "qid": "o2072-8d",
+   "paper": "old-2072",
+   "paper_title": "2072 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8d",
+   "text": "Buffering",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    5
+   ],
+   "cluster": "buffer"
+  },
+  {
+   "qid": "o2071-1",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "1",
+   "text": "Define GIS. Describe the role of GIS in a mountainous country like Nepal. Support your answer with a reference of an application.",
+   "marks": "2+8",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "gis-apps"
+  },
+  {
+   "qid": "o2071-2",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "2",
+   "text": "What are various coordinate systems used in GIS applications? Describe them in brief.",
+   "marks": "2+8",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": "coord-datum"
+  },
+  {
+   "qid": "o2071-3",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "3",
+   "text": "What are raster and vector data? Differentiate between their properties with advantages and disadvantages.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "raster-vector"
+  },
+  {
+   "qid": "o2071-4",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "4",
+   "text": "What are the various sources of GIS data? Describe methods of data capture.",
+   "marks": "2+8",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "capture"
+  },
+  {
+   "qid": "o2071-5",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "5",
+   "text": "What do you mean by spatial analysis? How do you perform the raster overlay operations using relational operators? Explain with examples.",
+   "marks": "2+8",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    5
+   ],
+   "cluster": "overlay"
+  },
+  {
+   "qid": "o2071-6",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "6",
+   "text": "What is GPS? How does it work? What are various types of errors related to GPS data?",
+   "marks": "2+4+4",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4
+   ],
+   "cluster": "gps"
+  },
+  {
+   "qid": "o2071-7",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "7",
+   "text": "Explain how does a clearinghouse work? What problems do you face during the spatial data sharing?",
+   "marks": "5+5",
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    6
+   ],
+   "cluster": "clearinghouse"
+  },
+  {
+   "qid": "o2071-8a",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8a",
+   "text": "DTM",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    3
+   ],
+   "cluster": "dtm"
+  },
+  {
+   "qid": "o2071-8b",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8b",
+   "text": "Remote sensing data",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    4
+   ],
+   "cluster": "rs"
+  },
+  {
+   "qid": "o2071-8c",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8c",
+   "text": "Open GIS",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    7
+   ],
+   "cluster": "open-source"
+  },
+  {
+   "qid": "o2071-8d",
+   "paper": "old-2071",
+   "paper_title": "2071 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8d",
+   "text": "Layer",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    2
+   ],
+   "cluster": "layers"
+  },
+  {
+   "qid": "o2069-1",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "1",
+   "text": "Explain the GIS, application and its benefits.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    1
+   ],
+   "cluster": "gis-apps"
+  },
+  {
+   "qid": "o2069-2",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "2",
+   "text": "Why digital mapping is necessary in GIS? Explain with practical example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    2
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-3",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "3",
+   "text": "Differentiate between geographic phenomena and data modelling.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "phenomena"
+  },
+  {
+   "qid": "o2069-4",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "4",
+   "text": "Explain the spatial database design with example.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    3
+   ],
+   "cluster": "db-design"
+  },
+  {
+   "qid": "o2069-5",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "5",
+   "text": "What do you mean by spatial reference? Explain the quality aspects of spatial data.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    4,
+    2
+   ],
+   "cluster": "quality"
+  },
+  {
+   "qid": "o2069-6",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "6",
+   "text": "Explain with example of metadata and clearing house.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    6
+   ],
+   "cluster": "clearinghouse"
+  },
+  {
+   "qid": "o2069-7",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "7",
+   "text": "Explain the system analysis and design of GIS.",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": null,
+   "units": [
+    0
+   ],
+   "cluster": null
+  },
+  {
+   "qid": "o2069-8a",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8a",
+   "text": "Map elements",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    2
+   ],
+   "cluster": "map-elements"
+  },
+  {
+   "qid": "o2069-8b",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8b",
+   "text": "Spatial relationship",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    3
+   ],
+   "cluster": "topology"
+  },
+  {
+   "qid": "o2069-8c",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8c",
+   "text": "Geodatabase",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    3
+   ],
+   "cluster": "db-design"
+  },
+  {
+   "qid": "o2069-8d",
+   "paper": "old-2069",
+   "paper_title": "2069 (old)",
+   "course": "old",
+   "group": "",
+   "group_short": "",
+   "attempt": "Attempt any six questions. (6 × 10 = 60)",
+   "num": "8d",
+   "text": "SDI",
+   "marks": null,
+   "link": "",
+   "header_only": false,
+   "parent_text": "Write short notes on (any two):",
+   "units": [
+    6
+   ],
+   "cluster": "sdi"
+  }
+ ],
+ "units": {
+  "1": {
+   "primary": [
+    {
+     "text": "Define GIS. Explain its applications and benefits (with reference to Nepal: mountains, agriculture, municipalities, transport).",
+     "count": 7,
+     "new": false,
+     "cluster": "gis-apps",
+     "members": [
+      {
+       "qid": "o2069-1",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Explain the GIS, application and its benefits."
+      },
+      {
+       "qid": "o2071-1",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+8",
+       "units": [
+        1
+       ],
+       "text": "Define GIS. Describe the role of GIS in a mountainous country like Nepal. Support your answer with a reference of an application."
+      },
+      {
+       "qid": "o2072-1",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Explain the history development of GIS. What are the applications of GIS?"
+      },
+      {
+       "qid": "o2073-1",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Define GIS as an Information System. How a country like Nepal can benefit from GIS? Describe its application in agriculture."
+      },
+      {
+       "qid": "o2075-1",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "What is GIS? Explain the use of GIS in a newly formed Municipality/Rural municipality under the new federal system in Nepal. How do you suggest to use it for their planning work?"
+      },
+      {
+       "qid": "o2076-1",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Briefly explain the concept of GIS. What are the various components of GIS? How can GIS help for transport planning and traffic management?"
+      },
+      {
+       "qid": "omodel-1",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Explain the importance and applications of GIS. What will be your sound role in GIS development for Nepal?"
+      },
+      {
+       "qid": "omodel-8c",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write notes on (any two): GIS in Nepal: prospects and challenges"
+      }
+     ]
+    },
+    {
+     "text": "Explain the functions / functional components of GIS.",
+     "count": 2,
+     "new": true,
+     "cluster": "functions",
+     "members": [
+      {
+       "qid": "n2082-10",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        1
+       ],
+       "text": "Explain different functions of GIS."
+      },
+      {
+       "qid": "o2073-8a",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write short notes on (any two): Functional components of GIS"
+      }
+     ]
+    },
+    {
+     "text": "What are the differences between spatial and attribute data? How can spatial data join with attribute data? Explain.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "n2081-4",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "3+2",
+       "units": [
+        1
+       ],
+       "text": "What are the differences between spatial and attribute data? How can spatial data join with attribute data? Explain."
+      }
+     ]
+    },
+    {
+     "text": "Write down the major differences between general database management system and GIS.",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2074-1",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        1
+       ],
+       "text": "Write down the major differences between general database management system and GIS."
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "Explain the functions of a GIS. Differentiate between raster and vector data models with illustrations.",
+     "count": 1,
+     "new": true,
+     "cluster": "raster-vector",
+     "members": [
+      {
+       "qid": "n2081-1",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "3+7",
+       "units": [
+        3,
+        1
+       ],
+       "text": "Explain the functions of a GIS. Differentiate between raster and vector data models with illustrations."
+      }
+     ]
+    },
+    {
+     "text": "Write short notes on (any two): GPS vs GIS",
+     "count": 1,
+     "new": false,
+     "cluster": "gps",
+     "members": [
+      {
+       "qid": "o2075-8c",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4,
+        1
+       ],
+       "text": "Write short notes on (any two): GPS vs GIS"
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "primary": [
+    {
+     "text": "What is map projection? Types of projection, distortion, scale factor, UTM.",
+     "count": 6,
+     "new": true,
+     "cluster": "projection",
+     "members": [
+      {
+       "qid": "n2081-7",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "3+2",
+       "units": [
+        2
+       ],
+       "text": "Mention different types of map projection methods. Explain UTM projection system."
+      },
+      {
+       "qid": "n2082-9",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2+3",
+       "units": [
+        2
+       ],
+       "text": "What is map projection? Explain how it works in GIS."
+      },
+      {
+       "qid": "o2072-2",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Explain the map projection with example."
+      },
+      {
+       "qid": "o2073-2",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What is distortion? Describe various types of map projection along with free hand drawing."
+      },
+      {
+       "qid": "o2073-8b",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on (any two): UTM"
+      },
+      {
+       "qid": "o2075-4",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What is projection? How is it different from a map? Explain scale factor."
+      },
+      {
+       "qid": "o2075-7",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What is distortion in projection? What are different types of distortion in projections?"
+      },
+      {
+       "qid": "o2076-7",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "What is scale factor? What are different types of distortion in projections?"
+      }
+     ]
+    },
+    {
+     "text": "Explain map elements / map components (why maps are needed, map design and layout, cartographic communication).",
+     "count": 6,
+     "new": true,
+     "cluster": "map-elements",
+     "members": [
+      {
+       "qid": "n2081-12",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        2
+       ],
+       "text": "Write short notes on: (a) Map elements (b) Map scale and resolution"
+      },
+      {
+       "qid": "o2069-8a",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on (any two): Map elements"
+      },
+      {
+       "qid": "o2073-8c",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on (any two): Map elements"
+      },
+      {
+       "qid": "o2074-5",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "List and describe the major map components."
+      },
+      {
+       "qid": "o2076-2",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Why do we need map in GIS? Explain the elements of map in brief."
+      },
+      {
+       "qid": "omodel-6",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Explain cartographic communication process with its diagram. What are the components that make a map output attractive?"
+      }
+     ]
+    },
+    {
+     "text": "Coordinate systems, datum and reference systems (ITRS/ITRF); datum vs projection; Nepal in UTM zone 45N.",
+     "count": 5,
+     "new": false,
+     "cluster": "coord-datum",
+     "members": [
+      {
+       "qid": "o2071-2",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+8",
+       "units": [
+        2
+       ],
+       "text": "What are various coordinate systems used in GIS applications? Describe them in brief."
+      },
+      {
+       "qid": "o2074-2",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Define datum. What does it mean that Nepal lies in UTM Zone 45N? Explain."
+      },
+      {
+       "qid": "o2076-8c",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on (any two): Datum vs projection"
+      },
+      {
+       "qid": "o2072-8c",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on (any two): ITRS"
+      },
+      {
+       "qid": "omodel-8a",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write notes on (any two): ITRS/ITRF for geo-referencing"
+      }
+     ]
+    },
+    {
+     "text": "Write a short note on map layers.",
+     "count": 2,
+     "new": false,
+     "cluster": "layers",
+     "members": [
+      {
+       "qid": "o2071-8d",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on (any two): Layer"
+      },
+      {
+       "qid": "o2072-8a",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on (any two): Map layers"
+      }
+     ]
+    },
+    {
+     "text": "Write short notes on: Map resolution",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2074-8a",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Write short notes on: Map resolution"
+      }
+     ]
+    },
+    {
+     "text": "Why digital mapping is necessary in GIS? Explain with practical example.",
+     "count": 1,
+     "new": false,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "o2069-2",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        2
+       ],
+       "text": "Why digital mapping is necessary in GIS? Explain with practical example."
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "Write short notes on: (a) Metadata (b) Thematic map",
+     "count": 1,
+     "new": true,
+     "cluster": "clearinghouse",
+     "members": [
+      {
+       "qid": "n2082-12",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        6,
+        2
+       ],
+       "text": "Write short notes on: (a) Metadata (b) Thematic map"
+      }
+     ]
+    },
+    {
+     "text": "What do you understand by spatial data model? Differentiate between coordinate system and projection system.",
+     "count": 1,
+     "new": false,
+     "cluster": "phenomena",
+     "members": [
+      {
+       "qid": "o2075-2",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3,
+        2
+       ],
+       "text": "What do you understand by spatial data model? Differentiate between coordinate system and projection system."
+      }
+     ]
+    },
+    {
+     "text": "What do you mean by spatial reference? Explain the quality aspects of spatial data.",
+     "count": 1,
+     "new": false,
+     "cluster": "quality",
+     "members": [
+      {
+       "qid": "o2069-5",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4,
+        2
+       ],
+       "text": "What do you mean by spatial reference? Explain the quality aspects of spatial data."
+      }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "primary": [
+    {
+     "text": "Geographic phenomena and data modelling: earth features, spatial data models and data types.",
+     "count": 6,
+     "new": true,
+     "cluster": "phenomena",
+     "members": [
+      {
+       "qid": "n2082-8",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        3
+       ],
+       "text": "Explain the concept of geographic phenomena and data modeling."
+      },
+      {
+       "qid": "o2069-3",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Differentiate between geographic phenomena and data modelling."
+      },
+      {
+       "qid": "o2072-3",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3,
+        5
+       ],
+       "text": "Explain the spatial modeling with example."
+      },
+      {
+       "qid": "o2075-2",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3,
+        2
+       ],
+       "text": "What do you understand by spatial data model? Differentiate between coordinate system and projection system."
+      },
+      {
+       "qid": "o2075-3",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What do you understand by earth features? What are the different data models of representing the earth features?"
+      },
+      {
+       "qid": "o2076-3",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What do you understand by earth features? What are the different data models of representing the earth features?"
+      },
+      {
+       "qid": "o2076-4",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3,
+        5
+       ],
+       "text": "What do you mean by spatial data modelling? Explain spatial data types. What is geocoding? Explain spatial analysis with example."
+      },
+      {
+       "qid": "omodel-2",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What is your definition of geographic phenomena? Explain the phenomena types relating with boundaries."
+      }
+     ]
+    },
+    {
+     "text": "Differentiate raster and vector data models (properties, advantages, disadvantages; quadtree).",
+     "count": 4,
+     "new": true,
+     "cluster": "raster-vector",
+     "members": [
+      {
+       "qid": "n2081-1",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "3+7",
+       "units": [
+        3,
+        1
+       ],
+       "text": "Explain the functions of a GIS. Differentiate between raster and vector data models with illustrations."
+      },
+      {
+       "qid": "o2071-3",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What are raster and vector data? Differentiate between their properties with advantages and disadvantages."
+      },
+      {
+       "qid": "o2073-3",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What are raster and vector data? Differentiate between their properties with advantages and disadvantages."
+      },
+      {
+       "qid": "omodel-3",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Differentiate between vector and raster data structure. How do you implement irregular tessellation to form region quad tree? Explain with example."
+      }
+     ]
+    },
+    {
+     "text": "Spatial relationships and topology; spaghetti vs topological vector model.",
+     "count": 3,
+     "new": true,
+     "cluster": "topology",
+     "members": [
+      {
+       "qid": "n2081-8",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        3
+       ],
+       "text": "Differentiate between spaghetti and topological vector data models with illustrations."
+      },
+      {
+       "qid": "o2069-8b",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Write short notes on (any two): Spatial relationship"
+      },
+      {
+       "qid": "o2076-8a",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Write short notes on (any two): Spatial data model vs GIS topology"
+      }
+     ]
+    },
+    {
+     "text": "Digital terrain / surface model (DTM, DSM) and its applications.",
+     "count": 3,
+     "new": false,
+     "cluster": "dtm",
+     "members": [
+      {
+       "qid": "o2071-8a",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Write short notes on (any two): DTM"
+      },
+      {
+       "qid": "o2072-8b",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Write short notes on (any two): Digital terrain model"
+      },
+      {
+       "qid": "o2074-3",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "What do you mean by Digital Surface Model (DSM)? Explain with example its application."
+      }
+     ]
+    },
+    {
+     "text": "Spatial database design and the geodatabase (characteristics of good design).",
+     "count": 2,
+     "new": false,
+     "cluster": "db-design",
+     "members": [
+      {
+       "qid": "o2069-4",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Explain the spatial database design with example."
+      },
+      {
+       "qid": "o2069-8c",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Write short notes on (any two): Geodatabase"
+      },
+      {
+       "qid": "o2073-6",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3
+       ],
+       "text": "Define geodatabase. Explain characteristics of a good database design."
+      }
+     ]
+    }
+   ],
+   "cross": []
+  },
+  "4": {
+   "primary": [
+    {
+     "text": "What is GPS (GNSS)? How does it work? GPS errors; GPS vs remote sensing / GIS; role of GPS.",
+     "count": 5,
+     "new": true,
+     "cluster": "gps",
+     "members": [
+      {
+       "qid": "n2081-3",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+6+2",
+       "units": [
+        4
+       ],
+       "text": "How GPS is different from Remote Sensing? Explain how GPS works with illustrations. Mention the different errors in GPS."
+      },
+      {
+       "qid": "o2071-6",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+4+4",
+       "units": [
+        4
+       ],
+       "text": "What is GPS? How does it work? What are various types of errors related to GPS data?"
+      },
+      {
+       "qid": "o2072-4",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Explain the GPS and remote sensing with example."
+      },
+      {
+       "qid": "o2074-6",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "What location based services have you noticed in your everyday life? Describe the role of GPS in the modern world."
+      },
+      {
+       "qid": "o2075-8c",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4,
+        1
+       ],
+       "text": "Write short notes on (any two): GPS vs GIS"
+      }
+     ]
+    },
+    {
+     "text": "Spatial data quality; accuracy vs precision.",
+     "count": 4,
+     "new": true,
+     "cluster": "quality",
+     "members": [
+      {
+       "qid": "n2081-5",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        4
+       ],
+       "text": "Differentiate between the accuracy and precision of data. Use diagrams to illustrate your answer."
+      },
+      {
+       "qid": "o2069-5",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4,
+        2
+       ],
+       "text": "What do you mean by spatial reference? Explain the quality aspects of spatial data."
+      },
+      {
+       "qid": "o2075-8a",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Write short notes on (any two): Precision vs accuracy"
+      },
+      {
+       "qid": "omodel-8b",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Write notes on (any two): Spatial data quality"
+      }
+     ]
+    },
+    {
+     "text": "Remote sensing: components, active vs passive sensors, RS data; integrating RS and GNSS into GIS.",
+     "count": 4,
+     "new": true,
+     "cluster": "rs",
+     "members": [
+      {
+       "qid": "n2081-10",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        4
+       ],
+       "text": "Differentiate between active and passive sensor with examples."
+      },
+      {
+       "qid": "n2082-2",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "4+3+3",
+       "units": [
+        4
+       ],
+       "text": "Describe RS and GNSS. How RS and GNSS data can be integrated in GIS? What are its practical implications?"
+      },
+      {
+       "qid": "o2071-8b",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "Write short notes on (any two): Remote sensing data"
+      },
+      {
+       "qid": "o2076-5",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "What is remote sensing? Explain the components of remote sensing with diagram."
+      }
+     ]
+    },
+    {
+     "text": "Sources of GIS data and methods of data capture.",
+     "count": 4,
+     "new": false,
+     "cluster": "capture",
+     "members": [
+      {
+       "qid": "o2071-4",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+8",
+       "units": [
+        4
+       ],
+       "text": "What are the various sources of GIS data? Describe methods of data capture."
+      },
+      {
+       "qid": "o2073-4",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "What are various sources of GIS data? Describe methods of data capture."
+      },
+      {
+       "qid": "o2074-4",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "List down the various sources of GIS data. Explain any three of them in brief."
+      },
+      {
+       "qid": "omodel-4",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        4
+       ],
+       "text": "How do you capture data for GIS? Briefly describe the operation of GPS system."
+      }
+     ]
+    },
+    {
+     "text": "How geo-referencing is carried out? How is it different from digitization?",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "n2082-7",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "3+2",
+       "units": [
+        4
+       ],
+       "text": "How geo-referencing is carried out? How is it different from digitization?"
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "What is geocoding? Explain spatial analysis with example.",
+     "count": 1,
+     "new": false,
+     "cluster": "spatial-analysis",
+     "members": [
+      {
+       "qid": "o2075-5",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5,
+        4
+       ],
+       "text": "What is geocoding? Explain spatial analysis with example."
+      }
+     ]
+    }
+   ]
+  },
+  "5": {
+   "primary": [
+    {
+     "text": "Overlay operations (point/line/polygon in polygon, raster overlay with operators) and neighbourhood functions; buffer and overlay.",
+     "count": 6,
+     "new": true,
+     "cluster": "overlay",
+     "members": [
+      {
+       "qid": "n2081-2",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "A",
+       "marks": "2+2+6",
+       "units": [
+        5
+       ],
+       "text": "What is overlay operation? List application of overlay operation. How point in polygon, line in polygon and polygon on polygon are different from each other."
+      },
+      {
+       "qid": "o2071-5",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "2+8",
+       "units": [
+        5
+       ],
+       "text": "What do you mean by spatial analysis? How do you perform the raster overlay operations using relational operators? Explain with examples."
+      },
+      {
+       "qid": "o2073-5",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "What is a spatial overlay operator? Explain neighborhood functions that are being implemented in GIS software for analysis."
+      },
+      {
+       "qid": "o2075-8b",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write short notes on (any two): Buffer and overlaying"
+      },
+      {
+       "qid": "o2076-8b",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write short notes on (any two): Buffer and overlaying"
+      },
+      {
+       "qid": "omodel-5",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "What is spatial overlay operator? Explain neighborhood functions that are being implemented in GIS software for analysis."
+      }
+     ]
+    },
+    {
+     "text": "Raster analysis operations: local, focal, zonal and others.",
+     "count": 2,
+     "new": true,
+     "cluster": "raster-ops",
+     "members": [
+      {
+       "qid": "n2081-6",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "Differentiate between local and focal operations in raster data with suitable examples."
+      },
+      {
+       "qid": "n2082-1",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "10",
+       "units": [
+        5
+       ],
+       "text": "Explain different operations that can be used to perform raster analysis."
+      }
+     ]
+    },
+    {
+     "text": "Spatial interpolation techniques.",
+     "count": 2,
+     "new": true,
+     "cluster": "interpolation",
+     "members": [
+      {
+       "qid": "n2081-9",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "Explain different types of interpolation techniques in GIS."
+      },
+      {
+       "qid": "n2082-6",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "Explain spatial interpolation techniques."
+      }
+     ]
+    },
+    {
+     "text": "Buffering / buffer-zone generation.",
+     "count": 2,
+     "new": false,
+     "cluster": "buffer",
+     "members": [
+      {
+       "qid": "o2072-8d",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write short notes on (any two): Buffering"
+      },
+      {
+       "qid": "omodel-8d",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Write notes on (any two): Buffer zone generation"
+      }
+     ]
+    },
+    {
+     "text": "What is spatial analysis and why is it important? Geocoding.",
+     "count": 2,
+     "new": false,
+     "cluster": "spatial-analysis",
+     "members": [
+      {
+       "qid": "o2072-5",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5
+       ],
+       "text": "Why is spatial analysis important during the GIS implementation? Explain."
+      },
+      {
+       "qid": "o2075-5",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        5,
+        4
+       ],
+       "text": "What is geocoding? Explain spatial analysis with example."
+      }
+     ]
+    },
+    {
+     "text": "How python script tools can be used in GIS? Explain with an example.",
+     "count": 1,
+     "new": true,
+     "cluster": null,
+     "members": [
+      {
+       "qid": "n2082-11",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        5
+       ],
+       "text": "How python script tools can be used in GIS? Explain with an example."
+      }
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "text": "Geographic phenomena and data modelling: earth features, spatial data models and data types.",
+     "count": 2,
+     "new": false,
+     "cluster": "phenomena",
+     "members": [
+      {
+       "qid": "o2072-3",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3,
+        5
+       ],
+       "text": "Explain the spatial modeling with example."
+      },
+      {
+       "qid": "o2076-4",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        3,
+        5
+       ],
+       "text": "What do you mean by spatial data modelling? Explain spatial data types. What is geocoding? Explain spatial analysis with example."
+      }
+     ]
+    }
+   ]
+  },
+  "6": {
+   "primary": [
+    {
+     "text": "Metadata and clearinghouse: how a clearinghouse works, components of metadata, problems in spatial data sharing.",
+     "count": 6,
+     "new": true,
+     "cluster": "clearinghouse",
+     "members": [
+      {
+       "qid": "n2082-12",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "2×2.5",
+       "units": [
+        6,
+        2
+       ],
+       "text": "Write short notes on: (a) Metadata (b) Thematic map"
+      },
+      {
+       "qid": "o2069-6",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Explain with example of metadata and clearing house."
+      },
+      {
+       "qid": "o2071-7",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": "5+5",
+       "units": [
+        6
+       ],
+       "text": "Explain how does a clearinghouse work? What problems do you face during the spatial data sharing?"
+      },
+      {
+       "qid": "o2073-7",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Explain how does a clearing house work? What problems do you face during the spatial data sharing?"
+      },
+      {
+       "qid": "o2075-6",
+       "paper": "old-2075",
+       "paper_title": "2075 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "What is geospatial metadata? Explain the various components of metadata."
+      },
+      {
+       "qid": "omodel-7",
+       "paper": "old-model",
+       "paper_title": "Model Q. (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Explain how does a clearinghouse work? What problems do you face during the spatial data sharing?"
+      }
+     ]
+    },
+    {
+     "text": "Spatial data infrastructure (SDI): components and critical factors.",
+     "count": 4,
+     "new": true,
+     "cluster": "sdi",
+     "members": [
+      {
+       "qid": "n2082-5",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        6
+       ],
+       "text": "Explain the major components of SDI."
+      },
+      {
+       "qid": "o2069-8d",
+       "paper": "old-2069",
+       "paper_title": "2069 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Write short notes on (any two): SDI"
+      },
+      {
+       "qid": "o2072-6",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "What do you mean by metadata? Explain the critical factors of spatial data infrastructure (SDI)."
+      },
+      {
+       "qid": "o2074-8b",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        6
+       ],
+       "text": "Write short notes on: SDI"
+      }
+     ]
+    }
+   ],
+   "cross": []
+  },
+  "7": {
+   "primary": [
+    {
+     "text": "Web-based GIS: definition, working, benefits and uses.",
+     "count": 4,
+     "new": true,
+     "cluster": "web-gis",
+     "members": [
+      {
+       "qid": "n2081-11",
+       "paper": "2081",
+       "paper_title": "2081",
+       "course": "new",
+       "group_short": "B",
+       "marks": "3+2",
+       "units": [
+        7
+       ],
+       "text": "Define the web based GIS. Explain the benefits of web based GIS."
+      },
+      {
+       "qid": "n2082-3",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "A",
+       "marks": "3+4+3",
+       "units": [
+        7
+       ],
+       "text": "What is open concept in GIS? Explain web based GIS system. What are its uses?"
+      },
+      {
+       "qid": "o2072-7",
+       "paper": "old-2072",
+       "paper_title": "2072 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        7
+       ],
+       "text": "Explain the web based GIS system with example."
+      },
+      {
+       "qid": "o2076-6",
+       "paper": "old-2076",
+       "paper_title": "2076 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        7
+       ],
+       "text": "Explain web based GIS system with example."
+      }
+     ]
+    },
+    {
+     "text": "Open GIS / open-source GIS software and data: role, advantages and disadvantages.",
+     "count": 4,
+     "new": true,
+     "cluster": "open-source",
+     "members": [
+      {
+       "qid": "n2082-4",
+       "paper": "2082",
+       "paper_title": "2082",
+       "course": "new",
+       "group_short": "B",
+       "marks": "5",
+       "units": [
+        7
+       ],
+       "text": "How does open source GIS data and open source software play a significant role in spatial data analysis? Explain."
+      },
+      {
+       "qid": "o2071-8c",
+       "paper": "old-2071",
+       "paper_title": "2071 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        7
+       ],
+       "text": "Write short notes on (any two): Open GIS"
+      },
+      {
+       "qid": "o2073-8d",
+       "paper": "old-2073",
+       "paper_title": "2073 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        7
+       ],
+       "text": "Write short notes on (any two): Open GIS"
+      },
+      {
+       "qid": "o2074-7",
+       "paper": "old-2074",
+       "paper_title": "2074 (old)",
+       "course": "old",
+       "group_short": "",
+       "marks": null,
+       "units": [
+        7
+       ],
+       "text": "Write a few advantages and disadvantages of using free and open source GIS software tools with some examples."
+      }
+     ]
+    }
+   ],
+   "cross": []
+  }
+ }
+}

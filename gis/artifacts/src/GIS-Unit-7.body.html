@@ -1,0 +1,257 @@
+<!-- title: GIS Unit 7 · Open GIS -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Geographical Information System · CSC482 · Unit 7 of 7</span></div>
+  <h1>Open GIS</h1>
+  <p class="lead">The "open" movement in GIS: the open concept (open source, open standards, open data), free and open-source GIS software and its pros and cons, open data sources, web-based GIS (architecture, types, benefits, uses), and case studies of GIS in practice.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 7 hrs</span>
+    <span class="chip hot">Web GIS: both new papers (2082 A, 2081 B) + 2 old</span>
+    <span class="chip hot">Open concept + open source: 2082 A and B</span>
+  </div>
+  <p class="banner">No class notes are available for GIS. This page is prepared from the TU syllabus, standard GIS textbooks (Chang; ITC <i>Principles of GIS</i>) and the past questions.</p>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+    <span><span class="st s0">no star</span> background</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#open"><span>1. Open concept in GIS (Open GIS)</span><span class="st">★★</span></a></li>
+    <li><a href="#software"><span>2. Open-source GIS software: advantages and disadvantages</span><span class="st">★★</span></a></li>
+    <li><a href="#data"><span>3. Open-source GIS data and its role in analysis</span><span class="st">★★</span></a></li>
+    <li><a href="#webgis"><span>4. Web-based GIS</span><span class="st">★★★</span></a></li>
+    <li><a href="#cases"><span>5. GIS application case studies</span><span class="st">★</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic" id="open">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>Open concept in GIS (Open GIS)</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 A [3] ("What is open concept in GIS?") · old 2071 and 2073 (short note Open GIS)</span></div>
+  </header>
+  <p>Twenty years ago, a GIS file made in one company's software often could not be opened in another's, licences cost lakhs of rupees, and government data sat locked in offices. The "open" idea says: <b>software anyone can use and improve, standards anyone can implement, and data anyone can access</b>.</p>
+  <div class="def"><b>Open concept in GIS</b> means making GIS <b>software, standards and data freely available and interoperable</b>, so that anyone can use, study, modify and share them without vendor lock-in. <b>Open GIS</b> (OpenGIS) specifically refers to <b>transparent access to heterogeneous geodata and geoprocessing resources in a networked environment</b>, made possible by open, vendor-neutral standards from the <b>Open Geospatial Consortium (OGC)</b>.</div>
+  <h3>The three pillars of "open"</h3>
+  <div class="cols">
+    <div class="card"><h4>Open source software</h4><p>Source code is freely available; anyone can use, study, modify and redistribute it under an open licence (GPL, MIT…). <i>Eg:</i> QGIS, GRASS, PostGIS, GeoServer.</p></div>
+    <div class="card"><h4>Open standards</h4><p>Publicly available specifications so different software can exchange data and services. <i>Eg:</i> OGC WMS, WFS, WCS, GML, KML, GeoPackage, Simple Features.</p></div>
+    <div class="card"><h4>Open data</h4><p>Data free to use, reuse and redistribute, with at most attribution. <i>Eg:</i> OpenStreetMap, Landsat, Sentinel, SRTM.</p></div>
+  </div>
+  <h3>Open Geospatial Consortium (OGC)</h3>
+  <p>An international, non-profit consortium (founded 1994) of companies, governments and universities that develops <b>open standards for geospatial content and services</b> (OpenGIS specifications). Goals: interoperability between GIS software, sharing data across the web, and avoiding vendor lock-in. Key standards: <b>Simple Features</b>, <b>WMS, WFS, WCS, WMTS, WPS, CSW</b>, GML, KML, GeoPackage, SensorThings, OGC API (modern REST versions).</p>
+  <p><b>Benefits of Open GIS:</b> interoperability (any client can use any server), lower cost, no vendor lock-in, easier data sharing (supports SDI), transparency and community innovation, wider access for developing countries and education.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Open = <b>S S D</b>: <b>S</b>oftware you can see, <b>S</b>tandards you can follow, <b>D</b>ata you can download.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="software">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Free and open-source GIS software (FOSS4G)</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 B [5] ("role of open source GIS data and software in spatial analysis") · old 2074 ("advantages and disadvantages of free and open source GIS software tools with examples")</span></div>
+  </header>
+  <div class="def"><b>Free and open-source GIS software</b> is GIS software whose <b>source code is publicly available under an open licence</b>, allowing anyone to use it for free, study and modify the code, and redistribute it. Its community is called <b>FOSS4G</b> (Free and Open Source Software for Geospatial), supported by the <b>OSGeo</b> foundation.</div>
+  <h3>Examples</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Software</th><th>Type</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><th>QGIS</th><td>Desktop GIS</td><td>Viewing, editing, analysis and map making; plugins; Python (PyQGIS). The most popular free alternative to ArcGIS</td></tr>
+      <tr><th>GRASS GIS</th><td>Desktop / analysis</td><td>Powerful raster, vector, terrain, hydrology and image processing (since 1982)</td></tr>
+      <tr><th>SAGA GIS</th><td>Desktop / analysis</td><td>Terrain analysis, geostatistics</td></tr>
+      <tr><th>PostgreSQL + PostGIS</th><td>Spatial database</td><td>Stores and queries spatial data with SQL (ST_Buffer, ST_Intersects)</td></tr>
+      <tr><th>GeoServer, MapServer</th><td>Map servers</td><td>Publish data as OGC WMS / WFS / WCS on the web</td></tr>
+      <tr><th>GDAL / OGR, PROJ</th><td>Libraries</td><td>Read and convert 200+ raster / vector formats; reproject coordinates</td></tr>
+      <tr><th>OpenLayers, Leaflet</th><td>Web mapping libraries</td><td>Interactive maps in web pages (JavaScript)</td></tr>
+      <tr><th>GeoNetwork, uDig, gvSIG, WhiteboxTools</th><td>Catalogue / desktop / analysis</td><td>Metadata catalogues; other desktop and analysis tools</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Advantages and disadvantages</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead>
+    <tbody>
+      <tr><td><b>Free</b>: no licence cost, install on any number of computers (great for students, NGOs, local governments)</td><td><b>No formal support</b>: rely on forums and the community; paid support is limited</td></tr>
+      <tr><td><b>Source code available</b>: customize, extend, fix bugs; write plugins</td><td>Sometimes <b>less polished user interface</b> and steeper learning curve (e.g. GRASS)</td></tr>
+      <tr><td><b>Open standards</b> and many formats: high interoperability, no vendor lock-in</td><td><b>Documentation</b> may be incomplete or out of date</td></tr>
+      <tr><td><b>Active community</b>, frequent updates, fast bug fixes</td><td>Some <b>advanced or specialised tools</b> missing compared with commercial suites; plugin quality varies</td></tr>
+      <tr><td>Cross-platform (Windows, Linux, macOS)</td><td>Compatibility issues with proprietary formats (e.g. some ESRI geodatabase features)</td></tr>
+      <tr><td>Transparency: algorithms can be checked (reproducible science)</td><td>Possible instability in new versions; fewer certified training programmes</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="data">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Open-source GIS data and its role in spatial analysis</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 B [5] ("How does open source GIS data and open source software play a significant role in spatial data analysis?")</span></div>
+  </header>
+  <div class="def"><b>Open (source) GIS data</b> is spatial data that is <b>freely available to access, use, modify and share</b>, usually under an open licence (public domain, CC-BY, ODbL).</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>What it provides</th></tr></thead>
+    <tbody>
+      <tr><th>OpenStreetMap (OSM)</th><td>Crowd-sourced (volunteered) world map: roads, buildings, POIs, land use (ODbL licence)</td></tr>
+      <tr><th>Landsat (USGS / NASA)</th><td>30 m multispectral satellite imagery since 1972: land cover, change detection</td></tr>
+      <tr><th>Sentinel (ESA Copernicus)</th><td>10 m optical (Sentinel-2) and radar (Sentinel-1) imagery, every few days</td></tr>
+      <tr><th>SRTM, ASTER GDEM, Copernicus DEM</th><td>Global elevation models (30 m)</td></tr>
+      <tr><th>Natural Earth, GADM</th><td>Country and administrative boundaries</td></tr>
+      <tr><th>HDX, WorldPop, OpenAQ, MODIS</th><td>Humanitarian, population, air quality, climate data</td></tr>
+      <tr><th>Nepal sources</th><td>Survey Department geoportal, Open Data Nepal, Nepal in Data, DHM rainfall data, ICIMOD Regional Database System</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Role of open data + open software in spatial analysis</h3>
+  <ol>
+    <li><b>Lower cost and wider access:</b> anyone (students, researchers, NGOs, local governments in developing countries) can do serious analysis without buying data or licences.</li>
+    <li><b>Complete toolchain:</b> download Sentinel imagery → process in QGIS / GRASS → store in PostGIS → publish with GeoServer, all free.</li>
+    <li><b>Up-to-date, global coverage:</b> frequent satellite revisits and live OSM edits allow monitoring of change (deforestation, urban growth, floods).</li>
+    <li><b>Interoperability and reproducibility:</b> open formats and code mean others can repeat and verify the analysis.</li>
+    <li><b>Customization and automation:</b> Python, R, GDAL scripts for large-scale analysis (e.g. land cover of all of Nepal).</li>
+    <li><b>Community and collaboration:</b> crowdsourcing (OSM mapping during disasters), shared plugins and tutorials.</li>
+    <li><b>Disaster response and planning:</b> rapid mapping by volunteers and free imagery feed decision making.</li>
+  </ol>
+  <p><b>Limitations:</b> variable quality and completeness (OSM in rural areas), limited metadata, resolution limits (30 m DEM), licence conditions (attribution, share-alike).</p>
+  <div class="exam"><span class="lbl">How to write it in the exam (5 marks, 2082 B)</span>
+    <ol><li>Define open data and open software with 3 examples each (2). 5–6 points on their role (2). One example workflow (Sentinel → QGIS → PostGIS → GeoServer) or the 2015 earthquake OSM mapping (1).</li></ol>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="topic t3" id="webgis">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Web-based GIS</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2082 A [4+3] ("Explain web based GIS system. What are its uses?") · 2081 B [3+2] ("Define web based GIS. Explain its benefits.") · old 2072 and 2076 ("Explain the web based GIS system with example")</span></div>
+  </header>
+  <p>Google Maps, the Nepal earthquake damage map, a municipality's online land-parcel viewer: you open a browser, zoom, click a feature and see its attributes. No GIS software is installed on your computer; all data and processing are on a server. That is <b>web GIS</b>.</p>
+  <div class="def"><b>Web-based GIS (web GIS)</b> is any GIS that <b>uses web technology to communicate between a server and a client</b>: spatial data, maps and analysis are stored and processed on a <b>GIS server</b> and delivered over the <b>internet / intranet</b> to users through a <b>web browser, desktop or mobile app</b>. <i>Eg:</i> Google Maps, OpenStreetMap, ArcGIS Online, Nepal's Survey Department geoportal, COVID-19 dashboards.</div>
+  <h3>Architecture (three-tier client-server)</h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 230" role="img" aria-label="Web GIS three-tier architecture. Clients (web browser, mobile app, desktop GIS) send HTTP requests over the internet to a web server, which passes them to the GIS / map server such as GeoServer or ArcGIS Server. The map server reads from the data tier (spatial database such as PostGIS, and files / imagery) and returns maps, features or results as images, GeoJSON or tiles back to the client.">
+      <defs><marker id="g7w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <text x="85" y="18" font-weight="700" class="tacc">Client tier</text>
+        <rect class="boxs" x="15" y="30" width="140" height="40" rx="6"/><text x="85" y="55">Web browser</text>
+        <rect class="boxs" x="15" y="85" width="140" height="40" rx="6"/><text x="85" y="110">Mobile app</text>
+        <rect class="boxs" x="15" y="140" width="140" height="40" rx="6"/><text x="85" y="165">Desktop GIS (QGIS)</text>
+        <ellipse class="box" cx="245" cy="105" rx="45" ry="30" fill="none"/><text x="245" y="109">Internet</text>
+        <text x="420" y="18" font-weight="700" class="tacc">Server (middle) tier</text>
+        <rect class="box" x="335" y="40" width="170" height="45" rx="6"/><text x="420" y="60" font-weight="700">Web server</text><text x="420" y="76" font-size="10.5">Apache / Nginx / IIS</text>
+        <rect class="hl" x="335" y="120" width="170" height="55" rx="6"/><text x="420" y="142" font-weight="700">GIS / map server</text><text x="420" y="160" font-size="10.5">GeoServer · ArcGIS Server</text>
+        <text x="595" y="18" font-weight="700" class="tacc">Data tier</text>
+        <path class="box" d="M545,45 v50 a50,12 0 0 0 100,0 v-50" fill="none"/><ellipse class="box" cx="595" cy="45" rx="50" ry="12" fill="none"/><text x="595" y="80">PostGIS DB</text>
+        <rect class="box" x="545" y="130" width="100" height="45" rx="6" fill="none"/><text x="595" y="150">Files, imagery</text><text x="595" y="166" font-size="10.5">tiles cache</text>
+        <g class="ln">
+          <line x1="155" y1="50" x2="205" y2="95"/><line x1="155" y1="105" x2="200" y2="105"/><line x1="155" y1="160" x2="205" y2="117"/>
+          <line x1="290" y1="98" x2="333" y2="68" marker-end="url(#g7w)"/>
+          <line x1="420" y1="85" x2="420" y2="118" marker-end="url(#g7w)" marker-start="url(#g7w)"/>
+          <line x1="505" y1="140" x2="543" y2="80" marker-end="url(#g7w)"/><line x1="505" y1="155" x2="543" y2="152" marker-end="url(#g7w)"/>
+        </g>
+        <text x="320" y="205" font-size="10.5">① request (HTTP: WMS / WFS / REST)  →  ② server queries data and renders  →  ③ response: map image, tiles, GeoJSON</text>
+      </g>
+    </svg></div>
+    <figcaption>The client only displays and interacts; the server side stores data and does the processing.</figcaption>
+  </figure>
+  <h3>Components</h3>
+  <ul>
+    <li><b>Client:</b> browser or app with a mapping library (Leaflet, OpenLayers, ArcGIS JS API) for display, zoom, pan, query.</li>
+    <li><b>Web server:</b> handles HTTP requests and responses.</li>
+    <li><b>GIS / map server:</b> processes spatial requests, renders maps, runs analysis, exposes standard services (WMS, WFS, WMTS, REST).</li>
+    <li><b>Data server:</b> spatial database and file storage.</li>
+    <li><b>Network:</b> internet or intranet that connects them.</li>
+  </ul>
+  <h3>How it works (steps)</h3>
+  <ol>
+    <li>User zooms or clicks on the map in the browser; the client sends an <b>HTTP request</b> (e.g. a WMS GetMap for a bounding box).</li>
+    <li>The web server passes it to the <b>map server</b>, which queries the spatial database.</li>
+    <li>The map server <b>renders</b> a map image / tiles or returns features (GeoJSON) or analysis results.</li>
+    <li>The response returns to the client, which <b>displays</b> it; further interaction repeats the cycle.</li>
+  </ol>
+  <h3>Types</h3>
+  <ul>
+    <li><b>Static web maps:</b> fixed map images on a web page (no interaction).</li>
+    <li><b>Interactive / dynamic web maps:</b> zoom, pan, layer switching, identify (Google Maps).</li>
+    <li><b>Analytical web GIS:</b> users run analysis online (buffer, routing, statistics).</li>
+    <li><b>Collaborative / participatory web GIS:</b> users add data (OpenStreetMap, citizen reporting).</li>
+    <li><b>Real-time web GIS:</b> live sensor or GPS feeds (vehicle tracking, weather, flood gauges).</li>
+    <li><b>Mobile web GIS</b> and <b>cloud GIS</b> (ArcGIS Online, Google Earth Engine); <b>dashboards</b> and <b>story maps</b>.</li>
+  </ul>
+  <h3>Benefits <small>(2081 B)</small></h3>
+  <ul>
+    <li><b>Global reach:</b> anyone with internet and a browser can access it, anytime, anywhere.</li>
+    <li><b>Large number of users</b> at the same time; no GIS software or training needed on the client.</li>
+    <li><b>Low cost for users:</b> free clients; one server installation instead of many desktop licences.</li>
+    <li><b>Centralized data:</b> one up-to-date copy; easy maintenance and updates.</li>
+    <li><b>Easy to use:</b> simple, familiar interfaces.</li>
+    <li><b>Real-time information</b> and integration with other web services and data sources (mash-ups).</li>
+    <li><b>Cross-platform:</b> PCs, phones, tablets.</li>
+    <li><b>Supports data sharing and collaboration</b> (SDI, public participation).</li>
+  </ul>
+  <p><b>Limitations:</b> depends on internet speed and availability; limited analysis compared with desktop GIS; security and privacy risks; server cost and load.</p>
+  <h3>Uses / applications <small>(2082 A)</small></h3>
+  <ul>
+    <li><b>Navigation and routing:</b> Google Maps, ride-sharing (Pathao), delivery apps.</li>
+    <li><b>Disaster management:</b> earthquake damage and relief maps (2015 Nepal), flood early-warning dashboards (DHM).</li>
+    <li><b>E-governance:</b> online land records / parcel viewers, municipal service maps, geoportals.</li>
+    <li><b>Public health:</b> COVID-19 case dashboards, disease surveillance.</li>
+    <li><b>Tourism:</b> trekking route and hotel maps.</li>
+    <li><b>Utilities and business:</b> network management, store locators, real-estate search.</li>
+    <li><b>Environment and agriculture:</b> forest-fire alerts, crop monitoring, air quality.</li>
+    <li><b>Citizen science:</b> OSM mapping, citizen reporting of potholes.</li>
+  </ul>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Web GIS = <b>restaurant</b>: the browser is the customer, the web server is the waiter, the map server is the chef, the database is the store room. The customer never enters the kitchen.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam</span>
+    <ol>
+      <li><b>2082 A (open concept 3 + web GIS 4 + uses 3):</b> open concept definition + 3 pillars (3); web GIS definition + architecture figure + steps (4); 6 uses (3).</li>
+      <li><b>2081 B (define 3 + benefits 2):</b> definition, example and a small figure (3); 4 benefits (2).</li>
+      <li><b>Old "explain with example":</b> definition, figure, components, working steps, an example such as Google Maps or the Nepal geoportal.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="cases">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>GIS application case studies</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Syllabus 7; application questions about Nepal are counted in Unit 1. Use these as examples in any answer.</span></div>
+  </header>
+  <div class="cols">
+    <div class="card"><h4>2015 Gorkha earthquake</h4><p>Within days, thousands of volunteers (Kathmandu Living Labs and the Humanitarian OpenStreetMap Team) mapped roads, buildings and settlements in OSM from satellite imagery. Rescue teams used the maps for routing and relief distribution; damage was assessed by overlaying imagery with building data; the QuakeMap platform collected citizen reports.</p></div>
+    <div class="card"><h4>Landslide susceptibility</h4><p>Weighted overlay of slope (from DEM), geology, land cover, distance to rivers / roads and rainfall produces susceptibility zones; used for road planning and settlement relocation in hilly districts.</p></div>
+    <div class="card"><h4>Urban growth of Kathmandu Valley</h4><p>Landsat images from different years are classified and overlaid to measure the loss of farmland to built-up areas; results guide land-use planning and infrastructure.</p></div>
+    <div class="card"><h4>Flood early warning</h4><p>Real-time river gauge and rainfall data are shown on a web GIS (DHM); flood hazard maps from DEM and hydrological models identify villages at risk, and SMS alerts are sent downstream.</p></div>
+    <div class="card"><h4>Forest and biodiversity</h4><p>Community forest boundaries mapped with GPS; deforestation and forest fires monitored with satellite data; habitat mapping for tigers and rhinos in protected areas.</p></div>
+    <div class="card"><h4>Health and services</h4><p>Health-post locations with network analysis to find under-served areas; COVID-19 case dashboards; vaccination campaign planning.</p></div>
+  </div>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Open concept:</b> open source software, open standards (OGC), open data; interoperability and no vendor lock-in.</li>
+      <li><b>OGC</b> (1994): WMS, WFS, WCS, WPS, CSW, GML, KML, GeoPackage, Simple Features.</li>
+      <li><b>FOSS4G software:</b> QGIS, GRASS, SAGA, PostGIS, GeoServer, MapServer, GDAL, Leaflet, OpenLayers. Pros: free, customizable, open standards, community. Cons: limited support, UI, documentation, some missing tools.</li>
+      <li><b>Open data:</b> OSM, Landsat, Sentinel, SRTM, HDX, Nepal geoportal. Role: low cost, full free toolchain, up-to-date, reproducible, community, disaster response.</li>
+      <li><b>Web GIS:</b> GIS over the web; client - web server - map server - database. Types: static, interactive, analytical, collaborative, real-time, mobile, cloud.</li>
+      <li><b>Benefits:</b> global reach, many users, low cost, centralized data, easy, real-time, cross-platform. <b>Uses:</b> navigation, disaster, e-governance, health, tourism, utilities, environment.</li>
+      <li><b>Case studies:</b> 2015 earthquake OSM mapping, landslide susceptibility, urban growth, flood warning.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>Which organization develops OpenGIS standards like WMS and WFS?</summary><div class="ans"><p>The <b>Open Geospatial Consortium (OGC)</b>.</p></div></details>
+    <details><summary>In web GIS, where is the map rendered when a WMS request is made?</summary><div class="ans"><p>On the <b>GIS / map server</b>; the client receives a ready-made image.</p></div></details>
+    <details><summary>Name an open-source spatial database and a map server.</summary><div class="ans"><p><b>PostGIS</b> (on PostgreSQL); <b>GeoServer</b> or MapServer.</p></div></details>
+    <details><summary>Give one disadvantage of open-source GIS software.</summary><div class="ans"><p>No formal vendor support (also: less polished interface, incomplete documentation, some advanced tools missing).</p></div></details>
+    <details><summary>How was open GIS used after the 2015 Nepal earthquake?</summary><div class="ans"><p>Volunteers mapped roads and buildings in <b>OpenStreetMap</b> from imagery; the maps guided rescue, routing and relief.</p></div></details>
+  </div>
+</section>

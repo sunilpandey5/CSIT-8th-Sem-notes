@@ -1,6 +1,6 @@
 # 8th Semester Study Notes — Build Plan
 
-> **Status:** Phase 0 + Phase 1 (Advanced Database) done 2026-10-04. Phase 2 (Cloud Computing) done 2026-10-05. GIS waits for the user's go.
+> **Status:** Phase 0 + Phase 1 (Advanced Database) done 2026-10-04. Phase 2 (Cloud Computing) done 2026-10-05. Phase 3 (GIS) done 2026-10-06. All subjects built.
 > **Subjects (in this order):** 1) Advanced Database → 2) Cloud Computing → 3) GIS
 > **Created:** 2026-10-04 · **Repo:** `D:\Pictures2\CSIT\eighth sem` (git, branch `main`)
 
@@ -327,8 +327,8 @@ old vs new course explanation, figure-page exceptions.
 ### Phase 2 — Cloud Computing  ✅ done 2026-10-05
 - [x] S1  - [x] S2 CC-Unit-1..6.md  - [x] S3 (A + B)  - [x] S4  - [x] S6 gate (approved)  - [x] S7 Units 2–6  - [x] S8  - [x] S9
 
-### Phase 3 — GIS  ⏳ *wait for user's go*
-- [ ] S1  - [ ] S3 (B + C)  - [ ] S4  - [ ] S6 gate  - [ ] S7 Units 2–7  - [ ] S8  - [ ] S9
+### Phase 3 — GIS  ✅ done 2026-10-06
+- [x] S1  - [x] S3 (B + C)  - [x] S4  - [x] S6 gate (skipped: user asked for all units at once)  - [x] S7 Units 1–7  - [x] S8  - [x] S9
 
 ---
 
@@ -350,4 +350,11 @@ old vs new course explanation, figure-page exceptions.
 | Cloud Unit 4 | https://claude.ai/artifact/WM1ggWcnzziyMVtDRzrf3k |
 | Cloud Unit 5 | https://claude.ai/artifact/49kXGzeZL8DinGxfsSZZoE |
 | Cloud Unit 6 | https://claude.ai/artifact/WQ2MEbh9z4FUVgxEoidBhj |
-| GIS hub / Unit 1–7 | (pending) |
+| GIS hub | https://claude.ai/artifact/NmqWYY9YmcPZesNAppK9t3 |
+| GIS Unit 1 | https://claude.ai/artifact/Ne2ePJqC9cPxyDF42bUvJj |
+| GIS Unit 2 | https://claude.ai/artifact/EZQ95RF6Td9megnRSugz4V |
+| GIS Unit 3 | https://claude.ai/artifact/3xVjMMym9WgGJJdY4E5XeV |
+| GIS Unit 4 | https://claude.ai/artifact/C8irvWgJdUFhFnfnhjXmr4 |
+| GIS Unit 5 | https://claude.ai/artifact/77WbHTLLRM2BETQyXH7M7U |
+| GIS Unit 6 | https://claude.ai/artifact/4wfb7CeR6NqGEZQXYCeZtD |
+| GIS Unit 7 | https://claude.ai/artifact/VNRn5Ne78M6YaVx5eusrDV |

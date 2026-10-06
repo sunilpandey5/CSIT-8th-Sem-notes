@@ -1,0 +1,95 @@
+<!-- title: GIS Notes -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">BSc CSIT · 8th semester · CSC482 (papers print CSC468)</span></div>
+  <h1>Geographical Information System: chapter notes</h1>
+  <p class="lead">Seven chapter pages written for exam preparation. Each one has the topics starred by how often they are asked, drawn diagrams, worked examples, memory hooks, exam answer outlines, a recap, a self-check, and every past question for that unit with repeats marked.</p>
+  <div class="meta">
+    <span class="chip">3 credits · 45 lecture hours</span>
+    <span class="chip">Final exam: 60 marks · 3 hrs</span>
+    <span class="chip hot">Papers covered: 2081–2082 (new course), and old-course (CSc.459) 2069–2076 + model question</span>
+  </div>
+  <p class="banner">No class notes are available for GIS. These pages are prepared from the TU syllabus, standard GIS textbooks (Chang; ITC <i>Principles of GIS</i>) and the past questions.</p>
+</header>
+
+<section class="topic" id="pattern">
+  <header><span class="eyebrow">Exam pattern</span><h2>How the paper is set</h2></header>
+  <div class="cols">
+    <div class="card"><h4>Section A: long questions</h4><p>Attempt <b>any 2 of 3</b> × 10 marks = <b>20 marks</b>. Usually two or three parts (e.g. 3 + 7, 2 + 2 + 6, 4 + 3 + 3).</p></div>
+    <div class="card"><h4>Section B: short questions</h4><p>Attempt <b>any 8 of 9</b> × 5 marks = <b>40 marks</b>. Often 3 + 2 or 2 + 3; Q12 is two short notes (2 × 2.5).</p></div>
+  </div>
+  <p class="muted">The old course (CSc.459) asked "attempt any six questions" × 10 marks, with one short-note question. Its syllabus was close to the current one, so old questions are still good practice.</p>
+  <div class="tbl"><table>
+    <caption>Marks offered per unit in each new-course paper (before the attempt choice)</caption>
+    <thead><tr><th>Paper</th><th>Unit 1</th><th>Unit 2</th><th>Unit 3</th><th>Unit 4</th><th>Unit 5</th><th>Unit 6</th><th>Unit 7</th></tr></thead>
+    <tbody>
+      <tr><th>2081</th><td>5</td><td>10</td><td>15</td><td>20</td><td>20</td><td>0</td><td>5</td></tr>
+      <tr><th>2082</th><td>5</td><td>5</td><td>5</td><td>15</td><td>20</td><td>10</td><td>15</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">A question touching two units is counted under its main unit. Unit 5 (spatial analysis) carried 20 marks in both papers, and Units 4 and 5 together are more than half of each paper.</p>
+</section>
+
+<section class="topic" id="units">
+  <header><span class="eyebrow">Chapters</span><h2>The seven units</h2></header>
+  <div class="cols">
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/Ne2ePJqC9cPxyDF42bUvJj" target="_blank" rel="noopener">Unit 1 · Introduction to GIS →</a></h4>
+      <p class="muted">5 hrs · the opening question of almost every old paper</p>
+      <p><span class="st">★★★</span> definition, concept, applications and benefits of GIS (Nepal examples)</p>
+      <p><span class="st">★★</span> functions of GIS · components · spatial vs attribute data and joining · <span class="st">★</span> history, DBMS vs GIS</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/EZQ95RF6Td9megnRSugz4V" target="_blank" rel="noopener">Unit 2 · Digital Mapping and Visualization →</a></h4>
+      <p class="muted">5 hrs · projection asked in both new papers</p>
+      <p><span class="st">★★★</span> map projection (types, distortion, UTM) · map elements and layout</p>
+      <p><span class="st">★★</span> coordinate systems and datum · map scale and resolution · thematic maps · <span class="st">★</span> map layers</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/3xVjMMym9WgGJJdY4E5XeV" target="_blank" rel="noopener">Unit 3 · Spatial Data Structures →</a></h4>
+      <p class="muted">6 hrs · raster vs vector 7 marks in 2081 A</p>
+      <p><span class="st">★★★</span> geographic phenomena and data modelling · raster vs vector (+ quadtree)</p>
+      <p><span class="st">★★</span> topology, spaghetti vs topological model · DTM / DSM · <span class="st">★</span> geodatabase design</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/C8irvWgJdUFhFnfnhjXmr4" target="_blank" rel="noopener">Unit 4 · Data Acquisition and Quality →</a></h4>
+      <p class="muted">9 hrs · a Section A question in both new papers</p>
+      <p><span class="st">★★★</span> GPS / GNSS (trilateration, segments, errors) · remote sensing, active vs passive · RS + GNSS integration</p>
+      <p><span class="st">★★</span> accuracy vs precision, data quality · data sources and capture · georeferencing vs digitization</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/77WbHTLLRM2BETQyXH7M7U" target="_blank" rel="noopener">Unit 5 · Spatial Analysis →</a></h4>
+      <p class="muted">10 hrs · 20 marks in both new papers</p>
+      <p><span class="st">★★★</span> overlay (point / line / polygon in polygon, raster operators) · raster local / focal / zonal operations · interpolation (IDW, kriging…)</p>
+      <p><span class="st">★★</span> buffering · Python script tools, ModelBuilder, PyQGIS · <span class="st">★</span> spatial analysis, geocoding</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/4wfb7CeR6NqGEZQXYCeZtD" target="_blank" rel="noopener">Unit 6 · Spatial Data Infrastructure →</a></h4>
+      <p class="muted">3 hrs · small unit, same questions repeat</p>
+      <p><span class="st">★★★</span> metadata (FGDC components) · clearinghouse and data-sharing problems</p>
+      <p><span class="st">★★</span> SDI concept and components · critical factors and trends</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/VNRn5Ne78M6YaVx5eusrDV" target="_blank" rel="noopener">Unit 7 · Open GIS →</a></h4>
+      <p class="muted">7 hrs · web GIS in both new papers</p>
+      <p><span class="st">★★★</span> web-based GIS (architecture, types, benefits, uses)</p>
+      <p><span class="st">★★</span> open concept and OGC · open-source software (pros / cons) · open data · <span class="st">★</span> case studies</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="order">
+  <header><span class="eyebrow">Study order</span><h2>Highest-yield list: study these first</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Raster operations</b> (local / focal / zonal / global) and <b>interpolation</b> (Unit 5): both asked in both new papers.</li>
+      <li><b>Overlay</b> with the three-panel figure (Unit 5): 10 marks in 2081 A and five old papers.</li>
+      <li><b>GPS / GNSS</b> and <b>remote sensing</b>, plus their integration (Unit 4): a Section A question each year.</li>
+      <li><b>Web GIS</b> and the <b>open concept</b> (Unit 7): 2082 A and 2081 B.</li>
+      <li><b>Map projection and UTM</b> (Unit 2) and <b>raster vs vector</b> (Unit 3).</li>
+      <li><b>Metadata</b> and <b>clearinghouse</b> (Unit 6): short, repeated, easy marks.</li>
+      <li><b>GIS definition, functions and applications</b> (Unit 1); <b>geographic phenomena and data modelling</b> (Unit 3).</li>
+      <li>Then the ★★ items: map elements, accuracy vs precision, georeferencing, topology, buffer, Python script tools, SDI components, open-source software and data.</li>
+    </ol>
+  </div>
+  <p class="muted">Star key: ★★★ must know (asked again and again) · ★★ important · ★ short-note level. Inside each chapter's past-question list, each ★ means "asked one more time".</p>
+</section>

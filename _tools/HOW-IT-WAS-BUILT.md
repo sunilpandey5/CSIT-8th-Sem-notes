@@ -130,6 +130,18 @@ Each PDF page is rendered and read visually (the handwriting has no text layer).
 - To check SVG figures without screenshotting the whole page, extract every `<figure>` into one page with the template's
   `<style>` and screenshot that (a scratch script did this for Cloud).
 
+### G10: GIS (no notes, no hamrocsit bank)
+- **No hamrocsit questions exist for GIS.** `_config.py` sets `NEW_TEXT` (same shape as `_hamrocsit.json`), built from text lists
+  typed from the Samriddhi scans of 2081 and 2082. `build_pq.py` uses `NEW_TEXT` when present, else reads `_hamrocsit.json`.
+  Question ids are `n<paper>-<num>`; old ones `o<year>-<num>`, the old model question `omodel-<num>`, short notes `8a..d`.
+- `NEW_SPAN` (default `2079–2082 + Model Set`) sets the "new papers" wording; `NOTES_SRC` sets the footer's source line
+  (default "the class notes and the TU syllabus"). ADB and Cloud output is unchanged.
+- **ictbyte.com** has some old GIS papers as text. Fetch the page with curl and a browser User-Agent, save to
+  `past-questions/_sources/ictbyte/`, and split the article by its "… Geographical Information System 20XX" headings.
+  Each old paper's `'file'` holds its full source line, and `SAMRIDDHI='{file}'` prints it as-is.
+- `UNIT_FILE` points at `GIS-Unit-{n}.md`, which does not exist, so the "append past questions to the unit md" step is skipped.
+- Every GIS page carries a `p.banner` saying there are no class notes. Old-only topics are **not** star-capped (old syllabus ≈ new).
+
 ---
 
 ## 3. Chapter artifacts

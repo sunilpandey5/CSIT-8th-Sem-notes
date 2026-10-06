@@ -1,0 +1,273 @@
+<!-- title: GIS Unit 6 · Spatial Data Infrastructure -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Geographical Information System · CSC482 · Unit 6 of 7</span></div>
+  <h1>Spatial Data Infrastructure (SDI)</h1>
+  <p class="lead">How spatial data is shared across organizations: the SDI concept, its components and critical factors, metadata and clearinghouses, the architecture and technologies behind SDI (interoperability, client-server, OGC web services), current trends and legal aspects.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 3 hrs (small unit, high return)</span>
+    <span class="chip hot">Clearinghouse: 3 old papers, same question</span>
+    <span class="chip hot">Metadata: 2082 short note + 3 old papers</span>
+    <span class="chip">SDI components: 2082 B [5]</span>
+  </div>
+  <p class="banner">No class notes are available for GIS. This page is prepared from the TU syllabus, standard GIS textbooks (Chang; ITC <i>Principles of GIS</i>) and the past questions.</p>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+    <span><span class="st s0">no star</span> background</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#sdi"><span>1. SDI concept and components</span><span class="st">★★</span></a></li>
+    <li><a href="#factors"><span>2. Critical factors and current trends of SDI</span><span class="st">★★</span></a></li>
+    <li><a href="#metadata"><span>3. Metadata</span><span class="st">★★★</span></a></li>
+    <li><a href="#clearing"><span>4. Clearinghouse and data-sharing problems</span><span class="st">★★★</span></a></li>
+    <li><a href="#arch"><span>5. SDI architecture, interoperability and technologies</span><span class="st s0">bg</span></a></li>
+    <li><a href="#legal"><span>6. Legal aspects of SDI</span><span class="st s0">bg</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic" id="sdi">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>SDI concept and components</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 B [5] ("Explain the major components of SDI") · old 2069 and 2074 (short note SDI), 2072 (critical factors)</span></div>
+  </header>
+  <p>The Survey Department makes topographic maps, the Department of Hydrology has rainfall data, municipalities have parcel maps, and the census office has population data. If each keeps its data in its own format and nobody knows what the others have, everyone re-digitizes the same roads again and again. An <b>SDI</b> is the national "road system" for spatial data: rules, catalogues and networks so that data made once can be <b>found, accessed and used</b> by everyone.</p>
+  <div class="def"><b>Spatial Data Infrastructure (SDI)</b> is the <b>collection of technologies, policies, standards, institutional arrangements and people</b> that make it possible to <b>discover, access, share and use spatial data</b> efficiently across organizations and levels of government (local, national, regional, global). <i>Eg:</i> NSDI (USA), INSPIRE (European Union), NSDI / NGIIP of Nepal.</div>
+  <p><b>Objectives:</b> avoid duplicate data collection (saves cost), make data easy to find and use, ensure quality and compatibility through standards, support decision making and e-governance, and promote data sharing between agencies.</p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 260" role="img" aria-label="SDI components. People (data users and producers) at the centre connect through the access network to the data. Around them are policies, standards, technology / access network, and data with metadata. Institutional arrangements surround them.">
+      <g font-size="12" text-anchor="middle">
+        <rect class="boxs" x="10" y="10" width="640" height="240" rx="14"/>
+        <text x="330" y="32" font-weight="700">Institutional framework · policies · legal arrangements</text>
+        <ellipse class="hl" cx="330" cy="140" rx="85" ry="45"/><text x="330" y="136" font-weight="700">PEOPLE</text><text x="330" y="153" font-size="10.5">users · producers · custodians</text>
+        <rect class="box" x="40" y="65" width="150" height="58" rx="8"/><text x="115" y="89" font-weight="700">Data</text><text x="115" y="107" font-size="10.5">framework + thematic</text>
+        <rect class="box" x="40" y="162" width="150" height="58" rx="8"/><text x="115" y="186" font-weight="700">Metadata</text><text x="115" y="204" font-size="10.5">data about data</text>
+        <rect class="box" x="470" y="65" width="150" height="58" rx="8"/><text x="545" y="89" font-weight="700">Access network</text><text x="545" y="107" font-size="10.5">clearinghouse, geoportal</text>
+        <rect class="box" x="470" y="162" width="150" height="58" rx="8"/><text x="545" y="186" font-weight="700">Standards</text><text x="545" y="204" font-size="10.5">ISO 191xx, OGC</text>
+        <g class="ln"><line x1="190" y1="100" x2="250" y2="125"/><line x1="190" y1="185" x2="250" y2="158"/><line x1="470" y1="100" x2="410" y2="125"/><line x1="470" y1="185" x2="410" y2="158"/></g>
+        <text x="330" y="238" font-size="10.5" class="muted">technology (hardware, software, internet) holds it all together</text>
+      </g>
+    </svg></div>
+    <figcaption>The SDI components (Rajabifard's model): people are linked to data through access networks, policies and standards. All are dynamic.</figcaption>
+  </figure>
+  <h3>Major components</h3>
+  <ol>
+    <li><b>Spatial data:</b> <b>framework (fundamental / reference) datasets</b> that almost everyone needs (geodetic control, elevation, administrative boundaries, transport, hydrography, cadastre, orthoimagery) and <b>thematic datasets</b> (land use, soil, geology, population).</li>
+    <li><b>Metadata:</b> descriptions of each dataset so users can find it and judge if it fits (Topic 3).</li>
+    <li><b>Access network / technology:</b> clearinghouse, geoportal, catalogue services, web map services, internet and hardware that let users search, view and download data (Topic 4, 5).</li>
+    <li><b>Standards:</b> common rules for data content, formats, quality, metadata, coordinate systems and services (ISO/TC 211 19100 series, OGC standards) so data from different sources work together.</li>
+    <li><b>Policies and institutional arrangements:</b> who produces which data, who is custodian, pricing, licensing, access rights, privacy, coordination body (e.g. a national SDI committee).</li>
+    <li><b>People:</b> data producers, value-adders and users, plus the skilled human resources who build and run the SDI.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Do My Annoying Staff Play Politics?"</b> → Data, Metadata, Access network, Standards, People, Policies.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (5 marks, 2082 B)</span>
+    <ol><li>Definition with example (1). Component figure (1). Six components with one or two lines each (3).</li></ol>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="factors">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Critical factors and current trends of SDI</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked in old papers: 2072 ("Explain the critical factors of SDI", with metadata)</span></div>
+  </header>
+  <h3>Critical factors for a successful SDI</h3>
+  <ul>
+    <li><b>Political support and leadership:</b> government commitment, a mandate and long-term funding.</li>
+    <li><b>Institutional coordination:</b> a lead agency and agreements between data-producing agencies; clear custodianship.</li>
+    <li><b>Policies and legal framework:</b> data-sharing, pricing, licensing, copyright, privacy and security rules.</li>
+    <li><b>Standards and interoperability:</b> common data models, metadata and service standards.</li>
+    <li><b>Availability and quality of framework data:</b> up-to-date, accurate, complete datasets with metadata.</li>
+    <li><b>Technology and access network:</b> reliable internet, servers, geoportals, open standards.</li>
+    <li><b>Human resources and capacity building:</b> trained people and awareness among users.</li>
+    <li><b>Funding and sustainability:</b> stable budget and a business model.</li>
+    <li><b>User needs and participation:</b> involving users so the SDI is actually used.</li>
+  </ul>
+  <h3>Current status and trends</h3>
+  <ul>
+    <li><b>Generations:</b> 1st-generation SDIs (1990s) were <b>product-based</b> and led by national mapping agencies; 2nd-generation SDIs are <b>process / user-based</b>, built around web services and geoportals.</li>
+    <li><b>Examples:</b> US NSDI (1994, FGDC; GeoPlatform), <b>INSPIRE</b> (EU directive, 2007), Canada's CGDI, Australia's ASDI; global: GSDI, UN-GGIM (Integrated Geospatial Information Framework).</li>
+    <li><b>Nepal:</b> the Survey Department leads the <b>National Geographic Information Infrastructure Programme (NGIIP)</b> and the national SDI; national geoportal for topographic and administrative data.</li>
+    <li><b>Trends:</b> open data policies, geoportals and web services, cloud hosting, volunteered geographic information (OpenStreetMap), real-time sensor data (IoT), mobile access, linked data, regional and global SDIs, SDI for disasters and the Sustainable Development Goals.</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="topic t3" id="metadata">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Metadata</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2082 B [2.5] (short note metadata) · old 2069 ("metadata and clearinghouse with example"), 2072 ("what do you mean by metadata?"), 2075 ("geospatial metadata, components of metadata")</span></div>
+  </header>
+  <p>A packet of biscuits has a label: maker, ingredients, weight, manufacture and expiry dates. You read the label before you buy. <b>Metadata is the label on a dataset.</b></p>
+  <div class="def"><b>Metadata</b> is <b>"data about data"</b>: information that describes a dataset's <b>content, quality, source, coordinate system, coverage, date, format, ownership and access conditions</b>, so that users can find it, judge whether it suits their purpose and use it correctly. <i>Eg:</i> a district road layer's metadata says: produced by the Department of Roads, 2023, scale 1:25,000, WGS 84 / UTM 45N, shapefile, positional accuracy ±5 m.</div>
+  <h3>Why metadata is needed (uses)</h3>
+  <ul>
+    <li><b>Discovery:</b> find which data exists (searched in catalogues / clearinghouses).</li>
+    <li><b>Evaluation (fitness for use):</b> decide if the scale, accuracy and date suit your purpose.</li>
+    <li><b>Access:</b> know how to get it (contact, format, price, licence).</li>
+    <li><b>Use and transfer:</b> correct coordinate system, attribute meanings, units.</li>
+    <li><b>Management:</b> protects the organization's investment when staff leave; avoids duplication.</li>
+  </ul>
+  <h3>Components of metadata (FGDC CSDGM, 7 main sections)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Section</th><th>What it tells</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><th>Identification information</th><td>Title, abstract, purpose, keywords, time period, spatial extent (bounding box), status, access and use constraints</td></tr>
+      <tr><td>2</td><th>Data quality information</th><td>Positional and attribute accuracy, logical consistency, completeness, lineage (sources and processing steps)</td></tr>
+      <tr><td>3</td><th>Spatial data organization</th><td>Vector or raster, number of objects / rows and columns</td></tr>
+      <tr><td>4</td><th>Spatial reference information</th><td>Coordinate system, projection, datum, resolution</td></tr>
+      <tr><td>5</td><th>Entity and attribute information</th><td>Feature types, attribute names, definitions, domains, units</td></tr>
+      <tr><td>6</td><th>Distribution information</th><td>Distributor, formats, online link, fees, ordering process</td></tr>
+      <tr><td>7</td><th>Metadata reference information</th><td>Date of the metadata, who wrote it, which standard used</td></tr>
+    </tbody>
+  </table></div>
+  <p>Supporting sections: citation, time period, contact information. The international standard is <b>ISO 19115</b> (with XML encoding ISO 19139); INSPIRE and most national SDIs use profiles of it. Levels: <b>discovery</b> metadata (minimum, for search), <b>exploration</b> (to judge fitness) and <b>exploitation</b> (detailed, for use).</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Metadata = <b>the biscuit label</b>. FGDC sections: <b>"I Don't Speak Spanish, Every Day More"</b> → Identification, Data quality, Spatial organization, Spatial reference, Entity &amp; attribute, Distribution, Metadata reference.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam</span>
+    <ol>
+      <li><b>Short note (2.5):</b> definition + example + 3–4 components in one line each.</li>
+      <li><b>Long (with components):</b> definition, need (4 uses), the 7-section table, ISO 19115 mention.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="topic t3" id="clearing">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Clearinghouse and spatial data-sharing problems</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked in old papers: 2071 [5+5], 2073 and Model Q. ("How does a clearinghouse work? What problems do you face during spatial data sharing?"), 2069 ("metadata and clearing house with example")</span></div>
+  </header>
+  <div class="def">A <b>(spatial data) clearinghouse</b> is a <b>distributed network of spatial data producers, managers and users, linked electronically</b>, where data providers publish <b>metadata</b> about their datasets on servers so users can <b>search, evaluate and access</b> the data through one gateway. <i>Eg:</i> the US NSDI Clearinghouse (now GeoPlatform.gov), INSPIRE Geoportal, Nepal's national geoportal. Modern clearinghouses are called <b>geoportals</b>.</div>
+  <h3>How a clearinghouse works</h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 250" role="img" aria-label="How a clearinghouse works. Data producers A, B and C each create metadata and publish it on their metadata server nodes. A clearinghouse gateway or geoportal with a catalogue service searches all the nodes. The user sends a query (theme, area, time), gets matching metadata records, evaluates them, then accesses the data by download, web service or order from the producer.">
+      <defs><marker id="g6c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <rect class="box" x="10" y="20" width="160" height="50" rx="8"/><text x="90" y="41" font-weight="700">Producer A</text><text x="90" y="58" font-size="10.5">Survey Dept · metadata node</text>
+        <rect class="box" x="10" y="100" width="160" height="50" rx="8"/><text x="90" y="121" font-weight="700">Producer B</text><text x="90" y="138" font-size="10.5">Hydrology · metadata node</text>
+        <rect class="box" x="10" y="180" width="160" height="50" rx="8"/><text x="90" y="201" font-weight="700">Producer C</text><text x="90" y="218" font-size="10.5">Municipality · metadata node</text>
+        <rect class="hl" x="260" y="80" width="160" height="90" rx="10"/><text x="340" y="110" font-weight="700">Clearinghouse</text><text x="340" y="127" font-weight="700">gateway / geoportal</text><text x="340" y="148" font-size="10.5">catalogue service (CSW)</text>
+        <rect class="boxs" x="510" y="95" width="150" height="60" rx="8"/><text x="585" y="120" font-weight="700">User</text><text x="585" y="138" font-size="10.5">web browser / GIS</text>
+        <g class="ln"><line x1="170" y1="45" x2="258" y2="100" marker-start="url(#g6c)"/><line x1="170" y1="125" x2="258" y2="125" marker-start="url(#g6c)"/><line x1="170" y1="205" x2="258" y2="150" marker-start="url(#g6c)"/></g>
+        <line class="ln" x1="508" y1="110" x2="422" y2="110" marker-end="url(#g6c)"/><text x="465" y="102" font-size="10.5">① query</text>
+        <line class="ln" x1="422" y1="140" x2="508" y2="140" marker-end="url(#g6c)"/><text x="465" y="158" font-size="10.5">② results</text>
+        <path class="acc dash" d="M585,155 C585,235 200,245 172,215" fill="none" marker-end="url(#g6c)"/><text x="430" y="203" font-size="10.5" class="tacc">③ access the data from the producer</text>
+        <text x="205" y="93" font-size="10" class="muted">search</text>
+      </g>
+    </svg></div>
+    <figcaption>Producers keep their own data and publish metadata; the gateway searches all nodes at once; the user then gets the data from its producer.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Producers create metadata</b> for each dataset using a common standard (FGDC / ISO 19115).</li>
+    <li><b>Metadata is published</b> on a networked server ("clearinghouse node") run by each producer, or uploaded to a central catalogue.</li>
+    <li>The <b>gateway / geoportal</b> provides one search interface; it sends the user's query to all registered nodes (distributed search, e.g. Z39.50 earlier, now OGC <b>Catalogue Service for the Web, CSW</b>).</li>
+    <li><b>User searches</b> by keyword, theme, place (bounding box on a map), time period or producer.</li>
+    <li>Matching <b>metadata records are returned</b>; the user reads them to <b>evaluate fitness for use</b> (scale, date, accuracy, cost).</li>
+    <li>The user <b>accesses the data</b>: direct download, view through web map services (WMS), or order from the producer under its licence.</li>
+  </ol>
+  <p><b>Key point:</b> the clearinghouse is a <b>"data referral service"</b>: it mostly holds <b>metadata, not the data itself</b>; data stays with its producer (custodian), who keeps it updated.</p>
+  <h3>Problems in spatial data sharing</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>Problems</th></tr></thead>
+    <tbody>
+      <tr><th>Technical</th><td>Different formats, data models, coordinate systems, scales and classifications (lack of interoperability); missing or poor metadata; inconsistent quality and accuracy; outdated data; large file sizes and poor internet bandwidth</td></tr>
+      <tr><th>Institutional / organizational</th><td>Agencies unwilling to share ("data is power"); no coordination or clear custodian; duplication of effort; lack of trained staff; no data-sharing agreements</td></tr>
+      <tr><th>Legal and policy</th><td>Copyright, licensing and liability unclear; privacy (personal data in cadastre or census); national security restrictions (sensitive maps near borders)</td></tr>
+      <tr><th>Economic</th><td>High cost of producing data; pricing / cost-recovery policies; lack of funding for maintenance</td></tr>
+      <tr><th>Social / cultural</th><td>Low awareness of available data; mistrust between organizations; language barriers</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Clearinghouse = <b>a library catalogue</b>: it tells you which shelf (producer) has the book (data). Sharing problems: <b>"TILES"</b> → Technical, Institutional, Legal, Economic, Social.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (5 + 5, old pattern)</span>
+    <ol>
+      <li><b>Part 1:</b> definition with example (1); the figure (2); 5–6 steps of how it works (2).</li>
+      <li><b>Part 2:</b> the TILES table with 2 problems each (5).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="arch">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>SDI architecture, interoperability and technologies</h2>
+    <div class="row"><span class="st s0">background</span><span class="asked never">Syllabus 6, not asked in the papers on file; use it to strengthen SDI answers</span></div>
+  </header>
+  <h3>Client-server architecture</h3>
+  <p>SDIs follow a <b>(multi-tier) client-server, service-oriented architecture</b>:</p>
+  <ul>
+    <li><b>Client tier:</b> web browser, desktop GIS (QGIS / ArcGIS) or mobile app that requests maps and data.</li>
+    <li><b>Service / middle tier:</b> web services that answer requests: discovery (catalogue), view (WMS), download (WFS / WCS), transformation and processing (WPS).</li>
+    <li><b>Data tier:</b> spatial databases and files of each producer (PostGIS, Oracle Spatial, file stores) with metadata catalogues.</li>
+  </ul>
+  <h3>Interoperability</h3>
+  <p><b>Interoperability</b> is the ability of different systems, software and organizations to <b>exchange data and use it without special effort</b>. Levels: <b>technical</b> (common protocols, formats), <b>syntactic</b> (common encoding such as GML, GeoJSON), <b>semantic</b> (same meaning of terms and classifications: "road" means the same in both datasets) and <b>organizational / legal</b> (agreements, licences).</p>
+  <h3>Key technologies and standards</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Standard</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><th>WMS (Web Map Service)</th><td>Returns <b>map images</b> (PNG / JPEG) of layers</td></tr>
+      <tr><th>WFS (Web Feature Service)</th><td>Returns <b>vector features</b> with attributes (GML / GeoJSON); WFS-T allows editing</td></tr>
+      <tr><th>WCS (Web Coverage Service)</th><td>Returns <b>raster / coverage</b> data (DEM, imagery)</td></tr>
+      <tr><th>WMTS / tile services</th><td>Pre-rendered map tiles for fast display</td></tr>
+      <tr><th>CSW (Catalogue Service for the Web)</th><td><b>Search metadata</b> (the clearinghouse engine)</td></tr>
+      <tr><th>WPS (Web Processing Service)</th><td>Run GIS processing on the server</td></tr>
+      <tr><th>GML, KML, GeoJSON</th><td>Exchange formats</td></tr>
+      <tr><th>ISO 19115 / 19139</th><td>Metadata content and XML encoding</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Software:</b> GeoServer, MapServer, GeoNetwork (catalogue), ArcGIS Server / Enterprise, PostGIS, CKAN for open-data portals.</p>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="legal">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Legal aspects of SDI</h2>
+    <div class="row"><span class="st s0">background</span><span class="asked never">Syllabus 6, not asked in the papers on file; feeds the "data-sharing problems" answer</span></div>
+  </header>
+  <ul>
+    <li><b>Intellectual property and copyright:</b> who owns the data and the database; rights to copy, modify and redistribute.</li>
+    <li><b>Licensing:</b> terms of use (open licences such as CC-BY or ODbL, or restricted / commercial licences).</li>
+    <li><b>Access and pricing policy:</b> free open access vs cost recovery; right-to-information laws.</li>
+    <li><b>Privacy and data protection:</b> personal data in cadastre, census or tracking data must be protected (anonymization, consent).</li>
+    <li><b>Liability:</b> who is responsible if wrong data causes harm (e.g. a wrong flood map); disclaimers and quality statements in metadata.</li>
+    <li><b>Security:</b> restrictions on sensitive data (military sites, border areas, critical infrastructure, large-scale maps).</li>
+    <li><b>Institutional mandates:</b> laws or directives that make agencies custodians and require them to share (e.g. the EU INSPIRE Directive).</li>
+  </ul>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>SDI</b> = technologies, policies, standards, institutions and people to discover, access, share and use spatial data (NSDI, INSPIRE, Nepal NGIIP).</li>
+      <li><b>Components:</b> data (framework + thematic), metadata, access network, standards, policies / institutions, people.</li>
+      <li><b>Critical factors:</b> political support, coordination, policy and legal framework, standards, quality framework data, technology, people, funding, user participation.</li>
+      <li><b>Metadata</b> = data about data. Uses: discovery, evaluation, access, use. FGDC 7 sections: identification, data quality, spatial organization, spatial reference, entity &amp; attribute, distribution, metadata reference. ISO 19115.</li>
+      <li><b>Clearinghouse</b> = distributed network of metadata servers + gateway; the user searches, evaluates, then accesses the data from the producer. Holds metadata, not data.</li>
+      <li><b>Sharing problems:</b> technical, institutional, legal, economic, social (TILES).</li>
+      <li><b>Architecture:</b> client - services - data; interoperability levels; OGC WMS / WFS / WCS / CSW / WPS.</li>
+      <li><b>Legal:</b> copyright, licensing, pricing, privacy, liability, security, mandates.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>Does a clearinghouse store all the data itself?</summary><div class="ans"><p>No. It mainly stores and searches <b>metadata</b>; the data stays with its producer, who keeps it updated.</p></div></details>
+    <details><summary>Which metadata section tells you the projection and datum?</summary><div class="ans"><p><b>Spatial reference information.</b></p></div></details>
+    <details><summary>Which OGC service is used to search metadata catalogues?</summary><div class="ans"><p><b>CSW</b> (Catalogue Service for the Web).</p></div></details>
+    <details><summary>Name three framework datasets.</summary><div class="ans"><p>Any three: geodetic control, elevation, administrative boundaries, transport, hydrography, cadastre, orthoimagery.</p></div></details>
+    <details><summary>Two "road" layers use different meanings of "road". Which interoperability level is broken?</summary><div class="ans"><p><b>Semantic</b> interoperability.</p></div></details>
+  </div>
+</section>

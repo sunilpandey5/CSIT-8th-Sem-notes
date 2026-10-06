@@ -1,0 +1,594 @@
+<title>GIS Unit 2 · Mapping &amp; Projection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~74ch) like a revision notebook; topic map up top, past-question bank at the end.
+   Shared by every 8th-sem chapter artifact (_tools/artifact_template.html). */
+:root{
+  --bg:#f5f6f8; --paper:#ffffff; --ink:#1c2230; --muted:#5d6676; --line:#dde1e8; --soft:#eef1f5;
+  --accent:#0f6e6a; --accent-soft:#e2f1ef;
+  --star:#b8650a; --star-soft:#fbefdf;
+  --hook:#6d4bb3; --hook-soft:#efe9fa;
+  --exam:#1d5fa8; --exam-soft:#e5eefa;
+  --warn:#a33a3a; --warn-soft:#f9e8e8;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --paper:#1a1f28; --ink:#e3e7ee; --muted:#9aa4b3; --line:#2c3340; --soft:#222834;
+  --accent:#5cc4bb; --accent-soft:#15302e; --star:#f0a64a; --star-soft:#33270f;
+  --hook:#b49cf0; --hook-soft:#272038; --exam:#7fb2ef; --exam-soft:#172638;
+  --warn:#ee8f8f; --warn-soft:#3a2023; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --paper:#1a1f28; --ink:#e3e7ee; --muted:#9aa4b3; --line:#2c3340; --soft:#222834;
+  --accent:#5cc4bb; --accent-soft:#15302e; --star:#f0a64a; --star-soft:#33270f;
+  --hook:#b49cf0; --hook-soft:#272038; --exam:#7fb2ef; --exam-soft:#172638;
+  --warn:#ee8f8f; --warn-soft:#3a2023; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;padding-inline:16px;padding-block:24px 80px}
+.wrap{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:600;margin-top:6px}
+h4{font-size:1rem;font-weight:600}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+code,.mono{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:.08em .35em;border-radius:4px}
+pre{margin:0;background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.55}
+pre code{background:none;padding:0}
+b,strong{font-weight:700}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+.top{display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.crumbs a{font-size:.85rem;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-mono);font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);white-space:nowrap}
+.chip.hot{border-color:var(--star);color:var(--star);background:var(--star-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted)}
+.banner{border:1px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:10px 14px;font-size:.92rem}
+
+/* stars + asked */
+.st{font-family:var(--f-body);color:var(--star);letter-spacing:1px;white-space:nowrap;font-weight:700}
+.st.s0{color:var(--muted);font-weight:400;letter-spacing:0;font-size:.8rem}
+.asked{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);background:var(--soft);border-radius:4px;padding:2px 7px}
+.asked.never{opacity:.75}
+
+/* topic map */
+.map{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.map ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+.map li a{display:flex;justify-content:space-between;gap:10px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.93rem}
+.map li a:hover{background:var(--soft)}
+.map li a .st{font-size:.85rem}
+@media (max-width:620px){.map ol{grid-template-columns:1fr}}
+
+/* topic section */
+.topic{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.topic>header{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:22px}
+.topic>header .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topic.t3>header h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--star);margin-right:10px;vertical-align:middle}
+.lead{font-size:1.05rem}
+.def{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+.def b:first-child{color:var(--accent)}
+
+/* callouts */
+.hook,.exam,.pdf,.gap{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.hook{background:var(--hook-soft);border:1px solid color-mix(in srgb,var(--hook) 35%,transparent)}
+.hook>.lbl{color:var(--hook)}
+.exam{background:var(--exam-soft);border:1px solid color-mix(in srgb,var(--exam) 35%,transparent)}
+.exam>.lbl{color:var(--exam)}
+.pdf{background:var(--soft);border:1px dashed var(--line);font-size:.9rem}
+.gap{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);font-size:.9rem}
+.gap>.lbl{color:var(--warn)}
+.lbl{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.exam ol{gap:2px}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--f-display);font-weight:600;font-size:.88rem;background:var(--soft)}
+tbody th{font-weight:700;background:color-mix(in srgb,var(--soft) 50%,transparent);white-space:nowrap}
+tr:last-child td,tr:last-child th{border-bottom:0}
+
+/* figures */
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;max-width:100%;color:var(--ink)}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.86rem;color:var(--muted)}
+svg text{font-family:var(--f-body);fill:currentColor}
+svg .acc{stroke:var(--accent);fill:none}
+svg .accf{fill:var(--accent)}
+svg .tacc{fill:var(--accent)}
+svg .box{fill:var(--paper);stroke:currentColor;stroke-width:1.4}
+svg .boxs{fill:var(--soft);stroke:currentColor;stroke-width:1.4}
+svg .ln{stroke:currentColor;stroke-width:1.4;fill:none}
+svg .dash{stroke-dasharray:5 4}
+svg .muted{fill:var(--muted)}
+svg .star{fill:var(--star)}
+svg .sstar{stroke:var(--star);fill:none;stroke-width:1.6}
+svg .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cols>*{min-width:0}
+@media (max-width:620px){.cols{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+
+/* recap + self check */
+.recap{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.recap ol{gap:6px}
+.quiz{display:flex;flex-direction:column;gap:8px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";font-family:var(--f-mono);color:var(--accent);width:1ch}
+details[open]>summary::before{content:"−"}
+details>.ans{padding:0 14px 12px 38px;display:flex;flex-direction:column;gap:6px}
+
+/* past questions */
+.pq{display:flex;flex-direction:column;gap:16px}
+.pq h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pq h3 small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.85rem}
+.pqlist{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.pqi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.pqi.rep{border-color:color-mix(in srgb,var(--star) 55%,var(--line))}
+.pqi .q{display:flex;gap:10px;align-items:baseline}
+.pqi .q .st{min-width:3.2em}
+.pqi .yrs{display:flex;flex-wrap:wrap;gap:5px;padding-left:calc(3.2em + 10px)}
+.yr{font-family:var(--f-mono);font-size:.7rem;padding:1px 7px;border-radius:4px;background:var(--soft);color:var(--ink)}
+.yr.old{color:var(--muted);background:transparent;border:1px dashed var(--line)}
+.pqi details{border:0;background:transparent;margin-left:calc(3.2em + 10px)}
+.pqi details>summary{padding:2px 0;font-weight:400;font-size:.82rem;color:var(--muted)}
+.pqi details>.ans{padding:4px 0 2px 18px;font-size:.88rem}
+.pqi details li{color:var(--ink)}
+@media (max-width:520px){.pqi .yrs,.pqi details{padding-left:0;margin-left:0}}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:4px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Geographical Information System · CSC482 · Unit 2 of 7</span></div>
+  <h1>Digital Mapping Concepts and Visualization</h1>
+  <p class="lead">How the world becomes a map: features and attributes, thematic maps, layers, scale and resolution, map elements and layout, and the hardest part, putting a round earth on a flat map with coordinate systems, datums and projections.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 5 hrs</span>
+    <span class="chip hot">Map projection: both new papers + 5 old papers</span>
+    <span class="chip hot">Map elements: 6 papers</span>
+  </div>
+  <p class="banner">No class notes are available for GIS. This page is prepared from the TU syllabus, standard GIS textbooks (Chang; ITC <i>Principles of GIS</i>) and the past questions.</p>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+    <span><span class="st s0">no star</span> background</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#features"><span>1. Geographic features, attributes and digital mapping</span><span class="st">★</span></a></li>
+    <li><a href="#thematic"><span>2. Thematic maps</span><span class="st">★★</span></a></li>
+    <li><a href="#layers"><span>3. Map layers</span><span class="st">★</span></a></li>
+    <li><a href="#scale"><span>4. Map scale, resolution and representation</span><span class="st">★★</span></a></li>
+    <li><a href="#elements"><span>5. Map elements, map design and layout</span><span class="st">★★★</span></a></li>
+    <li><a href="#coords"><span>6. Coordinate systems and datum</span><span class="st">★★</span></a></li>
+    <li><a href="#projection"><span>7. Map projection: types and distortion</span><span class="st">★★★</span></a></li>
+    <li><a href="#utm"><span>8. UTM and common projections in GIS</span><span class="st">★★★</span></a></li>
+    <li><a href="#conversion"><span>9. Conversion among coordinate systems</span><span class="st s0">bg</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic" id="features">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>Geographic features, attributes and digital mapping</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Asked: 2069 (old, "Why digital mapping is necessary in GIS?")</span></div>
+  </header>
+  <div class="def">A <b>geographic feature</b> is a real-world object or phenomenon that has a location: a well, a road, a lake, a district. In a map or GIS it is drawn as a <b>point</b> (well, school), <b>line</b> (road, river) or <b>polygon / area</b> (lake, district). An <b>attribute</b> is a descriptive property of the feature, stored in its table row (name, type, population).</div>
+  <p><b>Levels of attribute measurement:</b> <b>nominal</b> (names, land-use class), <b>ordinal</b> (rank: small / medium / large road), <b>interval</b> (temperature in °C), <b>ratio</b> (population, rainfall: has a true zero). The level decides how it may be mapped (colours for nominal, graduated sizes for ratio).</p>
+  <h3>Database and mapping concept</h3>
+  <p>In a GIS, the <b>map is a view of the database</b>. Features (geometry) and their attributes are stored once; any number of maps are drawn from them by choosing which layers, which attribute and which symbols to show. Change the data and every map updates.</p>
+  <h3>Why digital mapping is necessary in GIS <small>(2069 old)</small></h3>
+  <ul>
+    <li><b>Analysis:</b> digital maps can be queried, overlaid, buffered and measured; paper maps cannot.</li>
+    <li><b>Easy update:</b> edit one feature instead of redrawing the sheet.</li>
+    <li><b>Scale and symbol freedom:</b> zoom, re-symbolize and produce many thematic maps from one database.</li>
+    <li><b>Integration:</b> combine with GPS, satellite images and tables by coordinates.</li>
+    <li><b>Storage and sharing:</b> no paper decay; share over the web.</li>
+    <li><b>Example:</b> a municipality's digital road map gives the shortest garbage-truck route, lists houses within 50 m of a road to be widened, and prints ward maps for every ward from the same data.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="thematic">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Thematic maps</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 B (short note, 2.5 marks)</span></div>
+  </header>
+  <div class="def">A <b>thematic map</b> shows the <b>spatial distribution of one particular theme or attribute</b> (population density, rainfall, land use, literacy) over an area. It differs from a <b>general-reference / topographic map</b>, which shows many features (roads, rivers, settlements, relief) for location finding.</div>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 190" role="img" aria-label="Five small thematic map types: choropleth with areas shaded by value, dot density with dots, graduated or proportional symbols with circles of different sizes, isarithmic with contour lines, and chorochromatic with categories in different patterns.">
+      <g font-size="11" text-anchor="middle">
+        <g><rect class="box" x="10" y="20" width="120" height="120" rx="4"/>
+          <rect class="accf" x="10" y="20" width="60" height="60" opacity=".85"/><rect class="accf" x="70" y="20" width="60" height="60" opacity=".35"/><rect class="accf" x="10" y="80" width="60" height="60" opacity=".2"/><rect class="accf" x="70" y="80" width="60" height="60" opacity=".6"/>
+          <text x="70" y="160" font-weight="700">Choropleth</text><text x="70" y="174">areas shaded by value</text></g>
+        <g><rect class="box" x="145" y="20" width="120" height="120" rx="4"/>
+          <g class="accf"><circle cx="160" cy="35" r="2.5"/><circle cx="175" cy="50" r="2.5"/><circle cx="168" cy="65" r="2.5"/><circle cx="190" cy="40" r="2.5"/><circle cx="185" cy="62" r="2.5"/><circle cx="200" cy="55" r="2.5"/><circle cx="160" cy="90" r="2.5"/><circle cx="240" cy="120" r="2.5"/><circle cx="220" cy="100" r="2.5"/><circle cx="250" cy="40" r="2.5"/><circle cx="178" cy="78" r="2.5"/><circle cx="195" cy="75" r="2.5"/></g>
+          <text x="205" y="160" font-weight="700">Dot density</text><text x="205" y="174">1 dot = N units</text></g>
+        <g><rect class="box" x="280" y="20" width="120" height="120" rx="4"/>
+          <circle class="hl" cx="310" cy="55" r="18"/><circle class="hl" cx="365" cy="50" r="9"/><circle class="hl" cx="330" cy="110" r="5"/><circle class="hl" cx="375" cy="105" r="13"/>
+          <text x="340" y="160" font-weight="700">Graduated symbol</text><text x="340" y="174">size ∝ quantity</text></g>
+        <g><rect class="box" x="415" y="20" width="120" height="120" rx="4"/>
+          <ellipse class="ln" cx="475" cy="80" rx="50" ry="45" fill="none"/><ellipse class="ln" cx="478" cy="82" rx="33" ry="28" fill="none"/><ellipse class="ln" cx="481" cy="84" rx="15" ry="12" fill="none"/>
+          <text x="475" y="160" font-weight="700">Isarithmic</text><text x="475" y="174">contours / isolines</text></g>
+        <g><rect class="box" x="550" y="20" width="120" height="120" rx="4"/>
+          <path class="accf" d="M550,20 H630 L600,80 L550,95 Z" opacity=".55"/><path class="hl" d="M630,20 H670 V140 H620 L600,80 Z"/><path class="boxs" d="M550,95 L600,80 L620,140 H550 Z"/>
+          <text x="610" y="160" font-weight="700">Chorochromatic</text><text x="610" y="174">categories (land use)</text></g>
+      </g>
+    </svg></div>
+    <figcaption>Common thematic map types. Choose by the data: rates → choropleth, counts → dots or graduated symbols, continuous surfaces → isolines, categories → chorochromatic.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Choropleth:</b> areas (districts) shaded by a rate or ratio (population density, literacy %).</li>
+    <li><b>Dot density:</b> one dot represents a fixed count (1 dot = 1,000 people).</li>
+    <li><b>Graduated / proportional symbol:</b> symbol size proportional to quantity at a point (city population).</li>
+    <li><b>Isarithmic (isoline):</b> lines joining equal values of a continuous surface: contours (elevation), isohyets (rainfall), isotherms.</li>
+    <li><b>Chorochromatic (area-class):</b> colours or patterns for nominal categories: land use, geology, soil.</li>
+    <li><b>Flow map:</b> line widths showing movement (traffic, migration).</li>
+  </ul>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Thematic = <b>one theme, one story</b>. Types: <b>"Clever Dogs Grab Ice Cream Fast"</b> → Choropleth, Dot, Graduated, Isarithmic, Chorochromatic, Flow.</p></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="layers">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Map layers</h2>
+    <div class="row"><span class="st">★</span><span class="asked">Asked: 2071, 2072 (old short notes)</span></div>
+  </header>
+  <div class="def">A <b>map layer</b> (theme, coverage) is a set of geographic features of <b>one type and one theme</b> stored together with the same geometry type and attribute structure: e.g. a roads layer (lines), a schools layer (points), a land-use layer (polygons) or an elevation layer (raster).</div>
+  <ul>
+    <li>Layers are <b>stacked</b> in a common coordinate system, so they line up (see the layer figure in Unit 1).</li>
+    <li>Each layer can be <b>switched on or off, re-ordered and symbolized</b> separately; drawing order matters (points over lines over polygons over rasters).</li>
+    <li>Layers make <b>overlay analysis</b> possible: combine soil, slope and land-use layers to find suitable land.</li>
+    <li>They keep data <b>organised</b> and easy to update and share.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="scale">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Map scale, resolution and representation</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2081 B (short note "map scale and resolution") · 2074 (old, "map resolution")</span></div>
+  </header>
+  <div class="def"><b>Map scale</b> is the <b>ratio between a distance on the map and the corresponding distance on the ground</b>.</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Way of showing scale</th><th>Example</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><th>Representative fraction (RF)</th><td>1 : 25,000</td><td>1 cm on map = 25,000 cm (250 m) on ground; unit-free</td></tr>
+      <tr><th>Verbal / statement</th><td>"1 cm represents 250 m"</td><td>Easy to read</td></tr>
+      <tr><th>Graphic / bar scale</th><td>|—0—250—500 m—|</td><td>Stays correct when the map is enlarged or reduced; best for digital maps</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Large scale vs small scale:</b> a <b>large-scale</b> map (1 : 5,000) has a large fraction, covers a <b>small area in great detail</b> (a city plan). A <b>small-scale</b> map (1 : 1,000,000) covers a <b>large area with little detail</b> (map of Nepal). Remember: 1/5,000 is bigger than 1/1,000,000.</p>
+  <div class="def"><b>Resolution</b> is the <b>size of the smallest feature that can be represented or distinguished</b>. In <b>raster</b> data it is the <b>cell (pixel) size</b> on the ground (10 m Sentinel-2, 30 m Landsat). For a <b>vector</b> or paper map it depends on scale: a rule of thumb is that the smallest drawable line is about 0.5 mm, so resolution ≈ 0.5 mm × scale denominator (1 : 50,000 → 25 m).</div>
+  <p><b>Scale and resolution are linked:</b> larger scale → finer resolution → more detail and bigger data. Choose them by purpose: cadastral parcels need 1 : 500–1 : 2,500; national planning works with 1 : 250,000.</p>
+  <p><b>Representation</b> also changes with scale (<b>generalization</b>): a city is a polygon at 1 : 10,000 but a point at 1 : 1,000,000; a river is a polygon at large scale and a line at small scale. Generalization operations: selection, simplification, smoothing, aggregation, collapse, displacement, exaggeration.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Large scale = large detail = small area."</b> Resolution ≈ 0.5 mm × scale denominator.</p></div>
+</section>
+
+<!-- 5 -->
+<section class="topic t3" id="elements">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>Map elements, map design and layout</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2081 B (short note) · old 2069, 2073 (short notes), 2074 ("major map components"), 2076 ("why map in GIS + elements"), Model Q. (cartographic communication + attractive map output)</span></div>
+  </header>
+  <p>A map without a title, legend or scale is a picture, not a map. <b>Map elements</b> are the parts a finished map needs so that a reader can understand it on its own.</p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 380" role="img" aria-label="A map layout. Neatline border around the page. Title at the top. The large map body in the centre with a graticule. North arrow top right of the map body. Inset or locator map at top left. Legend at bottom right. Scale bar and representative fraction at bottom left. Source, projection, author and date text at the bottom.">
+      <g font-size="12" text-anchor="middle">
+        <rect class="box" x="8" y="8" width="624" height="364" rx="4"/><text x="600" y="24" font-size="10" class="muted">neatline</text>
+        <text x="320" y="36" font-weight="700" font-size="16">Title: Land Use of Lalitpur District, 2024</text>
+        <rect class="boxs" x="30" y="50" width="430" height="250" rx="2"/>
+        <g class="ln dash"><line x1="30" y1="133" x2="460" y2="133"/><line x1="30" y1="216" x2="460" y2="216"/><line x1="173" y1="50" x2="173" y2="300"/><line x1="316" y1="50" x2="316" y2="300"/></g>
+        <path class="hl" d="M110,120 C160,90 260,95 330,130 S420,220 360,260 S170,280 120,230 S70,150 110,120 Z"/>
+        <text x="245" y="190" font-weight="700">Map body</text><text x="245" y="207" font-size="10.5">(with graticule / grid)</text>
+        <rect class="box" x="40" y="58" width="80" height="58" rx="2"/><text x="80" y="84" font-size="10">Inset /</text><text x="80" y="97" font-size="10">locator map</text>
+        <g transform="translate(430,80)"><path class="accf" d="M0,-22 L8,6 L0,0 L-8,6 Z"/><text x="0" y="22" font-weight="700">N</text></g>
+        <rect class="boxs" x="480" y="50" width="140" height="160" rx="2"/><text x="550" y="70" font-weight="700">Legend</text>
+        <rect class="hl" x="495" y="84" width="22" height="14"/><text x="565" y="96" font-size="11">Settlement</text>
+        <rect class="accf" x="495" y="108" width="22" height="14" opacity=".55"/><text x="565" y="120" font-size="11">Agriculture</text>
+        <rect class="boxs" x="495" y="132" width="22" height="14"/><text x="565" y="144" font-size="11">Forest</text>
+        <line class="ln" x1="495" y1="166" x2="517" y2="166"/><text x="565" y="170" font-size="11">Road</text>
+        <g><rect class="accf" x="40" y="315" width="40" height="7"/><rect class="box" x="80" y="315" width="40" height="7"/><rect class="accf" x="120" y="315" width="40" height="7"/>
+          <text x="40" y="336" font-size="10">0</text><text x="120" y="336" font-size="10">2</text><text x="160" y="336" font-size="10">4 km</text><text x="230" y="321" font-size="10.5">1 : 100,000</text></g>
+        <text x="550" y="236" font-size="10.5" text-anchor="middle">Projection: UTM 45N</text><text x="550" y="252" font-size="10.5">Datum: WGS 84</text>
+        <text x="320" y="360" font-size="10.5" class="muted">Source: Survey Department, Nepal · Prepared by: ___ · Date: ___</text>
+      </g>
+    </svg></div>
+    <figcaption>A complete map layout with its elements. Draw a sketch like this in any "map elements" answer.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Element</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><th>Title</th><td>Says what, where and when (subject, area, date). Largest text.</td></tr>
+      <tr><th>Map body (frame)</th><td>The main mapped area: the most important element, occupying most of the space.</td></tr>
+      <tr><th>Legend (key)</th><td>Explains every symbol, colour and pattern used.</td></tr>
+      <tr><th>Scale</th><td>Bar scale and / or RF for measuring distance.</td></tr>
+      <tr><th>North arrow (orientation)</th><td>Shows direction.</td></tr>
+      <tr><th>Grid / graticule</th><td>Coordinate lines (latitude–longitude or easting–northing) for location reference.</td></tr>
+      <tr><th>Neatline / border</th><td>Frames the map and the page.</td></tr>
+      <tr><th>Inset / locator map</th><td>Shows where the map area lies in a bigger region, or enlarges a crowded part.</td></tr>
+      <tr><th>Map metadata / credits</th><td>Data source, projection and datum, author, date of preparation, notes.</td></tr>
+      <tr><th>Labels / text</th><td>Names of places, rivers, roads.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Map design and layout principles ("what makes a map output attractive")</h3>
+  <ul>
+    <li><b>Visual hierarchy:</b> the most important things (map body, title) are the most prominent; secondary elements are smaller.</li>
+    <li><b>Balance:</b> elements arranged evenly; no crowded corner or empty half.</li>
+    <li><b>Contrast and figure–ground:</b> the theme stands out from the background.</li>
+    <li><b>Legibility:</b> readable fonts and sizes, labels that don't overlap.</li>
+    <li><b>Appropriate symbols and colours:</b> light-to-dark for quantities, distinct hues for categories, conventional colours (blue water, green forest), colour-blind-safe palettes.</li>
+    <li><b>Simplicity and unity:</b> show only what serves the purpose; consistent style.</li>
+  </ul>
+  <h3>Cartographic communication process <small>(old Model Q.)</small></h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 130" role="img" aria-label="Cartographic communication: the real world is observed and selected by the cartographer, encoded as a map with symbols, the map user reads and decodes it, and forms a mental image of reality. Feedback flows back. Noise such as poor design can disturb each step.">
+      <defs><marker id="g2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <rect class="boxs" x="5" y="30" width="110" height="54" rx="8"/><text x="60" y="54" font-weight="700">Real world</text><text x="60" y="70" font-size="10">reality</text>
+        <rect class="boxs" x="145" y="30" width="110" height="54" rx="8"/><text x="200" y="54" font-weight="700">Cartographer</text><text x="200" y="70" font-size="10">selects, generalizes</text>
+        <rect class="hl" x="285" y="30" width="110" height="54" rx="8"/><text x="340" y="54" font-weight="700">Map</text><text x="340" y="70" font-size="10">encoded symbols</text>
+        <rect class="boxs" x="425" y="30" width="110" height="54" rx="8"/><text x="480" y="54" font-weight="700">Map user</text><text x="480" y="70" font-size="10">reads, decodes</text>
+        <rect class="boxs" x="565" y="30" width="110" height="54" rx="8"/><text x="620" y="54" font-weight="700">User's image</text><text x="620" y="70" font-size="10">of reality</text>
+        <line class="ln" x1="115" y1="57" x2="143" y2="57" marker-end="url(#g2c)"/><line class="ln" x1="255" y1="57" x2="283" y2="57" marker-end="url(#g2c)"/><line class="ln" x1="395" y1="57" x2="423" y2="57" marker-end="url(#g2c)"/><line class="ln" x1="535" y1="57" x2="563" y2="57" marker-end="url(#g2c)"/>
+        <path class="ln dash" d="M620,86 V112 H200 V88" marker-end="url(#g2c)"/><text x="410" y="108" font-size="10.5" class="muted">feedback (does the user's image match reality?)</text>
+      </g>
+    </svg></div>
+    <figcaption>The map is a message: the cartographer encodes reality in symbols; the reader decodes it. Good design reduces "noise" so the message arrives correctly.</figcaption>
+  </figure>
+  <p><b>Why we need maps in GIS</b> (2076): maps are the main way GIS <b>displays</b> results, <b>communicates</b> patterns to decision makers, lets users <b>explore and query</b> data visually, and serve as a <b>base for data capture</b> (digitizing) and checking.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Map elements: <b>"TLS-NG-NIC"</b> → <b>T</b>itle, <b>L</b>egend, <b>S</b>cale, <b>N</b>orth arrow, <b>G</b>rid, <b>N</b>eatline, <b>I</b>nset, <b>C</b>redits (+ the map body itself).</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (2.5-mark short note, or 10 marks old style)</span>
+    <ol><li>Short note: one-line definition + list the elements with a phrase each. Long answer: draw the layout figure, explain each element, then the design principles and (if asked) the communication process.</li></ol>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="coords">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Coordinate systems and datum</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked in old papers: 2071 [2+8] (coordinate systems), 2074 (datum, Nepal in UTM 45N), 2075 (coordinate vs projection system), 2076 (datum vs projection), 2072 / Model Q. (ITRS/ITRF)</span></div>
+  </header>
+  <p>To store "where", every point needs numbers. The earth is roughly a slightly flattened ball, so we first need a mathematical model of its shape (ellipsoid + datum), then a way to give coordinates on it (geographic), and usually a way to flatten it (projected).</p>
+  <div class="cols">
+    <div class="card"><h4>Geographic coordinate system (GCS)</h4>
+      <p>Locations on the 3-D earth as <b>latitude</b> (φ, angle north or south of the equator, 0–90°) and <b>longitude</b> (λ, angle east or west of the Greenwich prime meridian, 0–180°), in degrees. Lines of latitude are <b>parallels</b>; lines of longitude are <b>meridians</b>. <i>Eg:</i> Kathmandu ≈ 27.7° N, 85.3° E. Units are angles, so distances and areas cannot be measured directly.</p></div>
+    <div class="card"><h4>Projected coordinate system (PCS)</h4>
+      <p>A GCS <b>flattened by a map projection</b> onto a plane, giving <b>x (easting) and y (northing) in metres</b> from an origin. Distances and areas can be measured. <i>Eg:</i> UTM zone 45N, Nepal's Modified UTM (MUTM). Every PCS is based on a GCS.</p></div>
+  </div>
+  <p>Other systems: <b>Cartesian 3-D (ECEF, X Y Z)</b> from the earth's centre, used by GNSS; <b>local / plane survey</b> coordinates for small sites.</p>
+  <h3>Geoid, ellipsoid and datum</h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 620 170" role="img" aria-label="Three surfaces: the irregular real topography, the geoid as the equipotential mean-sea-level surface which is wavy, and the smooth mathematical reference ellipsoid. A local datum fits the ellipsoid to one region; a global datum fits the whole earth with its centre at the earth's mass centre.">
+      <g font-size="11.5">
+        <path class="ln" d="M20,70 L60,40 L90,65 L130,30 L170,72 L220,50 L260,80 L300,45 L350,70 L400,35 L450,68 L500,55" fill="none"/><text x="505" y="52" text-anchor="end" font-size="11">topography</text>
+        <path class="acc" d="M20,120 C80,105 140,135 200,118 S320,100 380,122 S460,130 500,115" fill="none" stroke-width="2"/><text x="505" y="105" text-anchor="end" class="tacc" font-size="11">geoid (mean sea level)</text>
+        <path class="ln dash" d="M20,140 Q260,105 500,140" fill="none"/><text x="505" y="158" text-anchor="end" font-size="11">reference ellipsoid</text>
+      </g>
+    </svg></div>
+    <figcaption>The geoid is the true "sea-level" shape (lumpy); the ellipsoid is a smooth mathematical approximation used for coordinates. Height above the geoid = orthometric height (what maps show); height above the ellipsoid = ellipsoidal height (raw GPS).</figcaption>
+  </figure>
+  <ul>
+    <li><b>Ellipsoid (spheroid):</b> a smooth mathematical surface defined by its semi-major axis <i>a</i> and flattening <i>f</i> (e.g. WGS 84, GRS 80, Everest 1830).</li>
+    <li><b>Geoid:</b> the equipotential surface of the earth's gravity that best matches mean sea level; irregular. Heights are measured above it.</li>
+    <li><b>Datum:</b> a reference that <b>fixes an ellipsoid to the earth</b> (its position and orientation) so coordinates can be computed. <b>Horizontal datum</b> for latitude/longitude; <b>vertical datum</b> for heights.
+      <ul><li><b>Local datum:</b> ellipsoid fitted to one region (Nepal's old maps: <b>Everest 1830</b> ellipsoid, Nagarkot origin).</li><li><b>Global (geocentric) datum:</b> centred on the earth's mass centre: <b>WGS 84</b> (used by GPS), ITRF.</li></ul></li>
+    <li>The same place has <b>different coordinates in different datums</b> (shifts of tens to hundreds of metres), so data must be in the same datum before overlay.</li>
+  </ul>
+  <h3>ITRS / ITRF <small>(old short notes)</small></h3>
+  <p>The <b>International Terrestrial Reference System (ITRS)</b> is the ideal global geocentric reference system (origin at the earth's centre of mass, rotating with the earth). The <b>International Terrestrial Reference Frame (ITRF)</b> is its practical realization: precise coordinates and velocities of a worldwide network of stations (GNSS, VLBI, SLR), updated in versions (ITRF2014, ITRF2020) because plates move. WGS 84 is kept aligned with ITRF. It is used for precise georeferencing, GNSS and geodetic surveys.</p>
+  <h3>Datum vs projection / coordinate system vs projection system <small>(2075, 2076 old)</small></h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Datum (and GCS)</th><th>Projection (and PCS)</th></tr></thead>
+    <tbody>
+      <tr><td>Defines the <b>shape and position</b> of the earth model (ellipsoid + origin)</td><td>Defines <b>how to flatten</b> that model onto a plane</td></tr>
+      <tr><td>Gives angular coordinates (lat, long)</td><td>Gives linear coordinates (x, y in metres)</td></tr>
+      <tr><td>3-D, curved surface</td><td>2-D, flat surface</td></tr>
+      <tr><td>No projection distortion</td><td>Always some distortion</td></tr>
+      <tr><td><i>Eg:</i> WGS 84, Everest 1830</td><td><i>Eg:</i> UTM, Lambert conformal conic, MUTM</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Datum = which globe; GCS = address on the globe; projection = how to peel it flat; PCS = address on the flat map.</b></p></div>
+</section>
+
+<!-- 7 -->
+<section class="topic t3" id="projection">
+  <header>
+    <span class="eyebrow">Topic 7</span>
+    <h2>Map projection: types and distortion</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2081 B [3] (types of projection methods) · 2082 B [2+3] ("what is map projection, how it works in GIS") · old 2072, 2073 (distortion + types with freehand drawing), 2075 (×2: projection vs map, scale factor; types of distortion), 2076 (scale factor, distortion)</span></div>
+  </header>
+  <p>Try to flatten an orange peel: it tears or stretches. The earth's curved surface cannot be laid flat without <b>distortion</b>. A map projection is a chosen, controlled way of doing it.</p>
+  <div class="def">A <b>map projection</b> is a <b>systematic mathematical transformation of latitude and longitude on the curved earth (ellipsoid) into x, y coordinates on a flat plane</b>: x = f(φ, λ), y = g(φ, λ). Every projection distorts at least one of <b>shape, area, distance or direction</b>.</div>
+  <p><b>Projection vs map</b> (2075): the projection is the <i>method</i> (the mathematical rule); the map is the <i>product</i>: a scaled, symbolized picture drawn on that projection.</p>
+  <h3>Classification by developable surface</h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 240" role="img" aria-label="Three projection families. Cylindrical: a cylinder wraps the globe touching along the equator, unrolls into a rectangle with straight parallel meridians. Conic: a cone sits on the globe touching along a standard parallel, unrolls into a fan. Azimuthal or planar: a plane touches the globe at one point such as the pole, giving circles of latitude around a centre.">
+      <g font-size="12" text-anchor="middle">
+        <g><circle class="boxs" cx="110" cy="105" r="55"/><ellipse class="ln dash" cx="110" cy="105" rx="55" ry="12" fill="none"/>
+          <rect class="ln" x="55" y="35" width="110" height="140" fill="none"/><line class="acc" x1="55" y1="105" x2="165" y2="105" stroke-width="2.2"/>
+          <text x="110" y="200" font-weight="700">Cylindrical</text><text x="110" y="215" font-size="10.5">touches along the equator</text><text x="110" y="229" font-size="10.5">Mercator, UTM (transverse)</text></g>
+        <g><circle class="boxs" cx="330" cy="120" r="55"/><path class="ln" d="M330,30 L262,175 M330,30 L398,175" fill="none"/><ellipse class="acc" cx="330" cy="92" rx="42" ry="9" fill="none" stroke-width="2.2"/>
+          <text x="330" y="200" font-weight="700">Conic</text><text x="330" y="215" font-size="10.5">touches along a standard parallel</text><text x="330" y="229" font-size="10.5">Lambert conformal, Albers</text></g>
+        <g><circle class="boxs" cx="550" cy="125" r="55"/><line class="ln" x1="480" y1="70" x2="620" y2="70"/><circle class="acc" cx="550" cy="70" r="4" fill="currentColor"/>
+          <text x="550" y="200" font-weight="700">Azimuthal (planar)</text><text x="550" y="215" font-size="10.5">touches at one point (pole)</text><text x="550" y="229" font-size="10.5">polar stereographic</text></g>
+      </g>
+    </svg></div>
+    <figcaption>The three families. The coloured line or point is where the surface touches the globe: there the scale is true (scale factor 1) and distortion is zero; distortion grows away from it.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Family</th><th>How</th><th>Best for</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><th>Cylindrical</th><td>Globe projected onto a cylinder, then unrolled; meridians and parallels are straight lines at right angles</td><td>Equatorial regions, world maps, navigation; transverse form for north–south strips</td><td>Mercator, Transverse Mercator (UTM), Plate Carrée, Web Mercator</td></tr>
+      <tr><th>Conic</th><td>Onto a cone touching (or cutting) at standard parallel(s); meridians are straight lines meeting at a point, parallels are arcs</td><td>Mid-latitude regions wide east–west (USA, China, Nepal-region maps)</td><td>Lambert Conformal Conic, Albers Equal-Area, Equidistant Conic</td></tr>
+      <tr><th>Azimuthal (planar)</th><td>Onto a plane touching at one point; directions from the centre are true</td><td>Polar areas, radio / air routes from a centre</td><td>Polar Stereographic, Gnomonic, Azimuthal Equidistant</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Other classifications</h3>
+  <ul>
+    <li><b>By property preserved:</b> <b>conformal</b> (true local shapes / angles: Mercator, Lambert CC, UTM), <b>equal-area / equivalent</b> (true areas: Albers), <b>equidistant</b> (true distances from one point or along some lines), <b>azimuthal / true direction</b> (true directions from the centre). No projection is both conformal and equal-area.</li>
+    <li><b>By aspect:</b> <b>normal</b> (surface axis = earth's axis), <b>transverse</b> (turned 90°: touches along a meridian), <b>oblique</b> (any other angle).</li>
+    <li><b>By contact:</b> <b>tangent</b> (touches along one line / point) or <b>secant</b> (cuts through the globe along two lines, giving two lines of true scale and less overall distortion).</li>
+  </ul>
+  <h3>Distortion and scale factor</h3>
+  <ul>
+    <li><b>Distortion</b> is the change in <b>shape, area, distance or direction</b> caused by flattening. Types: <b>shape (angular) distortion, area distortion, distance (scale) distortion, direction distortion</b>. Mercator, for example, keeps shapes but hugely enlarges areas near the poles (Greenland looks as big as Africa).</li>
+    <li><b>Tissot's indicatrix</b> visualises distortion: small circles on the globe become ellipses of varying size and shape on the map.</li>
+    <li><b>Scale factor (k)</b> = <b>local scale ÷ principal (nominal) scale</b> at a point. k = 1 along standard lines (no distortion); k &lt; 1 means shrunk; k &gt; 1 means stretched. UTM uses k = <b>0.9996</b> on its central meridian (a secant design) so the error stays within about 1 part in 2,500 across the zone.</li>
+  </ul>
+  <h3>How map projection works in GIS <small>(2082 B, 3 marks)</small></h3>
+  <ol>
+    <li>Every dataset carries a <b>coordinate reference system (CRS)</b> definition (datum + projection parameters), e.g. a <code>.prj</code> file or an EPSG code (EPSG:4326 = WGS 84 geographic; EPSG:32645 = UTM 45N).</li>
+    <li>The GIS uses projection equations to convert (φ, λ) ↔ (x, y); libraries such as <b>PROJ</b> do this.</li>
+    <li><b>On-the-fly reprojection:</b> layers in different CRSs are projected to the map's CRS for display, so they line up.</li>
+    <li>For analysis (area, distance, buffer), data are permanently <b>reprojected</b> into a suitable projected CRS; a <b>datum transformation</b> is added if datums differ.</li>
+    <li>The user chooses a projection by <b>purpose</b> (preserve area for land statistics, shape for navigation) and by the <b>size, shape and location</b> of the area.</li>
+  </ol>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Families: <b>"Can Cats Assist?"</b> → Cylindrical, Conic, Azimuthal. Properties: <b>"Shape-Area-Distance-Direction"</b> → Conformal, Equal-area, Equidistant, Azimuthal. "Orange peel can't lie flat."</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (5 marks)</span>
+    <ol>
+      <li>Definition + "why needed" (curved → flat) (1–2 marks).</li>
+      <li>Draw the three families (free-hand drawing was asked in 2073) and give an example each.</li>
+      <li>Add properties (conformal, equal-area…), distortion types and scale factor as asked; for 2082, the "how it works in GIS" steps.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="topic t3" id="utm">
+  <header>
+    <span class="eyebrow">Topic 8</span>
+    <h2>UTM and common projections in GIS</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2081 B [2] ("explain UTM projection system") · 2073 (old, short note UTM) · 2074 (old, "Nepal lies in UTM zone 45N")</span></div>
+  </header>
+  <div class="def"><b>Universal Transverse Mercator (UTM)</b> is a global system of <b>60 transverse-Mercator (cylindrical, conformal, secant) projections</b>, each for a north–south <b>zone 6° of longitude wide</b>, covering 80° S to 84° N. Coordinates are <b>easting and northing in metres</b>.</div>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 230" role="img" aria-label="UTM zones: the world is divided into 60 zones of 6 degrees, numbered eastward from 180 degrees west. Zone 44 spans 78 to 84 degrees east and zone 45 spans 84 to 90 degrees east with central meridian 87 degrees east. Nepal, from about 80 to 88 degrees east, falls mostly in zone 45 with its western part in zone 44. In each zone the central meridian has a false easting of 500,000 metres and scale factor 0.9996.">
+      <g font-size="11.5" text-anchor="middle">
+        <rect class="box" x="60" y="20" width="540" height="150" rx="4"/>
+        <g class="ln"><line x1="150" y1="20" x2="150" y2="170"/><line x1="240" y1="20" x2="240" y2="170"/><line x1="330" y1="20" x2="330" y2="170"/><line x1="420" y1="20" x2="420" y2="170"/><line x1="510" y1="20" x2="510" y2="170"/></g>
+        <text x="105" y="40">Zone 42</text><text x="195" y="40">Zone 43</text><text x="285" y="40" font-weight="700">Zone 44</text><text x="375" y="40" font-weight="700" class="tacc">Zone 45</text><text x="465" y="40">Zone 46</text><text x="555" y="40">Zone 47</text>
+        <text x="240" y="186" font-size="10.5">78° E</text><text x="330" y="186" font-size="10.5">84° E</text><text x="420" y="186" font-size="10.5">90° E</text>
+        <line class="acc" x1="375" y1="50" x2="375" y2="170" stroke-width="1.6" stroke-dasharray="4 3"/><text x="375" y="200" font-size="10.5" class="tacc">CM 87° E</text>
+        <path class="hl" d="M270,100 L295,93 L330,99 L360,110 L390,116 L390,130 L360,128 L330,122 L295,116 L272,112 Z"/>
+        <text x="324" y="84" font-weight="700" text-anchor="end" font-size="11">Nepal ≈ 80°–88° E</text>
+        <text x="330" y="222" font-size="10.5" class="muted">each zone: central meridian (CM) easting 500,000 m, scale factor 0.9996; northing 0 at equator (N), 10,000,000 m (S)</text>
+      </g>
+    </svg></div>
+    <figcaption>Nepal lies mostly in UTM zone 45N (84°–90° E); its far west (west of 84° E) is in zone 44N.</figcaption>
+  </figure>
+  <h3>Key facts of UTM</h3>
+  <ul>
+    <li><b>60 zones</b>, each 6° wide, numbered 1–60 eastward starting at 180° W. Zone number = ⌊(longitude + 180) / 6⌋ + 1. Latitude bands (C–X, 8° each) further label zones (e.g. 45R).</li>
+    <li>Each zone has its own <b>central meridian (CM)</b>, with scale factor <b>0.9996</b> (secant: two lines of true scale about 180 km either side).</li>
+    <li><b>False easting</b> = 500,000 m at the CM (so no negative eastings). <b>False northing</b> = 0 m at the equator for the northern hemisphere; 10,000,000 m for the southern.</li>
+    <li>Conformal: shapes and angles are true locally; distortion grows towards zone edges, so a dataset should stay within one zone.</li>
+    <li><b>Advantages:</b> metric units, small distortion, worldwide standard, used by GPS receivers and topographic maps.</li>
+  </ul>
+  <h3>"Nepal lies in UTM zone 45N": what it means <small>(2074 old)</small></h3>
+  <p>Zone 45 covers longitudes <b>84° E to 90° E</b> with central meridian <b>87° E</b>; "N" means the northern hemisphere (northing measured from the equator). Most of Nepal (central and eastern, including Kathmandu at 85.3° E) is in this zone, so its coordinates are given as eastings and northings in metres relative to the 87° E meridian (500,000 m false easting). Western Nepal (80°–84° E) falls in <b>zone 44N</b> (CM 81° E). Nepal's Survey Department also uses <b>Modified UTM (MUTM)</b>: 3°-wide zones with central meridians <b>81°, 84° and 87° E</b> and scale factor 0.9999, on the Everest 1830 datum, for its topographic maps.</p>
+  <h3>Common projections in GIS</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Projection</th><th>Type / property</th><th>Typical use</th></tr></thead>
+    <tbody>
+      <tr><th>Mercator</th><td>Cylindrical, conformal</td><td>Navigation (rhumb lines straight); hugely enlarges high latitudes</td></tr>
+      <tr><th>Web Mercator (EPSG:3857)</th><td>Cylindrical, spherical Mercator</td><td>Google Maps, OSM, most web maps</td></tr>
+      <tr><th>Transverse Mercator / UTM</th><td>Cylindrical (transverse, secant), conformal</td><td>Topographic mapping, GPS, large-scale national maps (Nepal MUTM)</td></tr>
+      <tr><th>Lambert Conformal Conic</th><td>Conic, conformal, two standard parallels</td><td>Mid-latitude countries wide east–west, aeronautical charts</td></tr>
+      <tr><th>Albers Equal-Area Conic</th><td>Conic, equal-area</td><td>Land-cover and area statistics of large countries</td></tr>
+      <tr><th>Polar Stereographic</th><td>Azimuthal, conformal</td><td>Polar regions (UPS beyond UTM's limits)</td></tr>
+      <tr><th>Plate Carrée (geographic, EPSG:4326 display)</th><td>Cylindrical equidistant</td><td>Simple world display of lat/long data</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>UTM: <b>"60 × 6°, 500 km east, 0.9996 in the middle."</b> Nepal: <b>"45 for Kathmandu, 44 for the far west; CM 87°."</b></p></div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="conversion">
+  <header>
+    <span class="eyebrow">Topic 9</span>
+    <h2>Conversion among coordinate systems</h2>
+    <div class="row"><span class="st s0">background</span><span class="asked never">Syllabus topic, not asked alone; useful inside projection answers</span></div>
+  </header>
+  <ul>
+    <li><b>Projection / unprojection:</b> geographic (φ, λ) → projected (x, y) using the forward projection equations, and back with the inverse equations (e.g. lat/long ↔ UTM).</li>
+    <li><b>Reprojection:</b> projected CRS A → geographic → projected CRS B (e.g. MUTM → UTM 45N).</li>
+    <li><b>Datum transformation:</b> converting between datums (Everest 1830 → WGS 84) with a <b>3-parameter</b> (shifts ΔX, ΔY, ΔZ) or <b>7-parameter Helmert</b> transformation (3 shifts, 3 rotations, 1 scale), via 3-D Cartesian (ECEF) coordinates.</li>
+    <li><b>Geometric transformation / georeferencing</b> (for scanned maps without a CRS): affine or polynomial transformation using ground control points (Unit 4).</li>
+    <li>In GIS software: "Project" / "Reproject layer" tools, or GDAL <code>ogr2ogr -t_srs EPSG:32645</code>.</li>
+  </ul>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Features</b> are points, lines, polygons; <b>attributes</b> describe them (nominal, ordinal, interval, ratio). The map is a view of the database.</li>
+      <li><b>Thematic map</b> = one theme: choropleth, dot density, graduated symbol, isarithmic, chorochromatic, flow.</li>
+      <li><b>Layers</b> = one theme / geometry each, stacked on a common CRS.</li>
+      <li><b>Scale</b> = map : ground (RF, verbal, bar). Large scale = small area, more detail. <b>Resolution</b> = smallest feature / cell size.</li>
+      <li><b>Map elements:</b> title, map body, legend, scale, north arrow, grid, neatline, inset, credits. Design: hierarchy, balance, contrast, legibility.</li>
+      <li><b>GCS</b> = lat/long on an ellipsoid; <b>PCS</b> = x/y in metres; <b>datum</b> fixes the ellipsoid (WGS 84, Everest 1830); ITRS/ITRF = global frame.</li>
+      <li><b>Projection</b> = math from curved to flat; always distorts shape, area, distance or direction. Families: cylindrical, conic, azimuthal; properties: conformal, equal-area, equidistant, azimuthal.</li>
+      <li><b>Scale factor</b> = local scale / principal scale; 1 on standard lines.</li>
+      <li><b>UTM:</b> 60 zones × 6°, CM k = 0.9996, false easting 500,000 m. Nepal: zone 45N (and 44N in the west); MUTM 81°/84°/87°.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>Which is the larger scale: 1 : 10,000 or 1 : 250,000?</summary><div class="ans"><p><b>1 : 10,000</b> (larger fraction, more detail, smaller area).</p></div></details>
+    <details><summary>Which UTM zone contains longitude 85.3° E?</summary><div class="ans"><p>⌊(85.3 + 180) / 6⌋ + 1 = ⌊44.2⌋ + 1 = <b>45</b>.</p></div></details>
+    <details><summary>You need correct areas of land-use classes for all of Asia. Conformal or equal-area projection?</summary><div class="ans"><p><b>Equal-area</b> (e.g. Albers).</p></div></details>
+    <details><summary>What is the difference between a datum and a projection?</summary><div class="ans"><p>A datum fixes the earth model (ellipsoid + its position); a projection flattens that model to x, y.</p></div></details>
+    <details><summary>Literacy rate by district: which thematic map type?</summary><div class="ans"><p>A <b>choropleth</b> map (rates over areas).</p></div></details>
+    <details><summary>What does a scale factor of 0.9996 on the UTM central meridian mean?</summary><div class="ans"><p>Distances there are shrunk by 4 parts in 10,000; true scale (k = 1) occurs on two lines either side (secant).</p></div></details>
+  </div>
+</section>
+
+
+<section class="topic pq" id="past-questions">
+  <header>
+    <span class="eyebrow">Past exam questions</span>
+    <h2>Questions asked from this unit</h2>
+    <p class="muted">3 questions from 2 new-course papers (2081–2082) and 20 on-syllabus questions from old-course papers. Repeated questions appear once; each ★ means it was asked one more time. Dashed year chips are old-course papers.</p>
+  </header>
+<h3>Short questions <small>asked in Group/Section B (5 marks) of a new-course paper</small></h3><ul class="pqlist"><li class="pqi rep"><div class="q"><span class="st" title="asked 6 times">★×5</span><span>What is map projection? Types of projection, distortion, scale factor, UTM.</span></div><div class="yrs"><span class="yr">2081 B · 3+2</span><span class="yr">2082 B · 2+3</span><span class="yr old">2072 (old)</span><span class="yr old">2073 (old)</span><span class="yr old">2073 (old)</span><span class="yr old">2075 (old)</span><span class="yr old">2075 (old)</span><span class="yr old">2076 (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2081 B</span> Mention different types of map projection methods. Explain UTM projection system.</li><li><span class="mono">2082 B</span> What is map projection? Explain how it works in GIS.</li><li><span class="mono">2072 (old)</span> Explain the map projection with example.</li><li><span class="mono">2073 (old)</span> What is distortion? Describe various types of map projection along with free hand drawing.</li><li><span class="mono">2073 (old)</span> Write short notes on (any two): UTM</li><li><span class="mono">2075 (old)</span> What is projection? How is it different from a map? Explain scale factor.</li><li><span class="mono">2075 (old)</span> What is distortion in projection? What are different types of distortion in projections?</li><li><span class="mono">2076 (old)</span> What is scale factor? What are different types of distortion in projections?</li></ul></div></details></li><li class="pqi rep"><div class="q"><span class="st" title="asked 6 times">★×5</span><span>Explain map elements / map components (why maps are needed, map design and layout, cartographic communication).</span></div><div class="yrs"><span class="yr">2081 B · 2×2.5</span><span class="yr old">2069 (old)</span><span class="yr old">2073 (old)</span><span class="yr old">2074 (old)</span><span class="yr old">2076 (old)</span><span class="yr old">Model Q. (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2081 B</span> Write short notes on: (a) Map elements (b) Map scale and resolution</li><li><span class="mono">2069 (old)</span> Write short notes on (any two): Map elements</li><li><span class="mono">2073 (old)</span> Write short notes on (any two): Map elements</li><li><span class="mono">2074 (old)</span> List and describe the major map components.</li><li><span class="mono">2076 (old)</span> Why do we need map in GIS? Explain the elements of map in brief.</li><li><span class="mono">Model Q. (old)</span> Explain cartographic communication process with its diagram. What are the components that make a map output attractive?</li></ul></div></details></li></ul>
+<h3>Old-course only <small>asked only in the old CSc.459 GIS papers (2069–2076 + old model question); topic still in your syllabus</small></h3><ul class="pqlist"><li class="pqi rep"><div class="q"><span class="st" title="asked 5 times">★★★★</span><span>Coordinate systems, datum and reference systems (ITRS/ITRF); datum vs projection; Nepal in UTM zone 45N.</span></div><div class="yrs"><span class="yr old">2071 (old) · 2+8</span><span class="yr old">2074 (old)</span><span class="yr old">2076 (old)</span><span class="yr old">2072 (old)</span><span class="yr old">Model Q. (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2071 (old)</span> What are various coordinate systems used in GIS applications? Describe them in brief.</li><li><span class="mono">2074 (old)</span> Define datum. What does it mean that Nepal lies in UTM Zone 45N? Explain.</li><li><span class="mono">2076 (old)</span> Write short notes on (any two): Datum vs projection</li><li><span class="mono">2072 (old)</span> Write short notes on (any two): ITRS</li><li><span class="mono">Model Q. (old)</span> Write notes on (any two): ITRS/ITRF for geo-referencing</li></ul></div></details></li><li class="pqi rep"><div class="q"><span class="st" title="asked 2 times">★</span><span>Write a short note on map layers.</span></div><div class="yrs"><span class="yr old">2071 (old)</span><span class="yr old">2072 (old)</span></div><details><summary>Exact wording in each paper</summary><div class="ans"><ul><li><span class="mono">2071 (old)</span> Write short notes on (any two): Layer</li><li><span class="mono">2072 (old)</span> Write short notes on (any two): Map layers</li></ul></div></details></li><li class="pqi"><div class="q"><span class="st s0">once</span><span>Write short notes on: Map resolution</span></div><div class="yrs"><span class="yr old">2074 (old)</span></div></li><li class="pqi"><div class="q"><span class="st s0">once</span><span>Why digital mapping is necessary in GIS? Explain with practical example.</span></div><div class="yrs"><span class="yr old">2069 (old)</span></div></li></ul>
+<h3>Also related <small>main topic is in another unit, but part of it comes from here</small></h3><ul class="pqlist"><li class="pqi"><div class="q"><span class="st s0">once</span><span>Write short notes on: (a) Metadata (b) Thematic map</span></div><div class="yrs"><span class="yr">2082 B · 2×2.5</span></div></li><li class="pqi"><div class="q"><span class="st s0">once</span><span>What do you understand by spatial data model? Differentiate between coordinate system and projection system.</span></div><div class="yrs"><span class="yr old">2075 (old)</span></div></li><li class="pqi"><div class="q"><span class="st s0">once</span><span>What do you mean by spatial reference? Explain the quality aspects of spatial data.</span></div><div class="yrs"><span class="yr old">2069 (old)</span></div></li></ul>
+</section>
+
+<footer>
+  <span>Geographical Information System · Unit 2: Digital Mapping Concepts and Visualization · BSc CSIT 8th semester (TU). Written in plain language from the TU syllabus, standard GIS textbooks (Chang; ITC Principles of GIS) and the past questions.</span>
+  <span>Stars on topics = importance (see legend at the top). Stars on past questions = one ★ per extra time it was asked.</span>
+</footer>
+</div>

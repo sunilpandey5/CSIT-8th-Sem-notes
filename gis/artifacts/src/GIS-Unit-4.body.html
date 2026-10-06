@@ -1,0 +1,410 @@
+<!-- title: GIS Unit 4 · Data Acquisition -->
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">Geographical Information System · CSC482 · Unit 4 of 7</span></div>
+  <h1>Data Acquisition, Data Quality and Management</h1>
+  <p class="lead">Where GIS data comes from and how good it is: data sources and capture methods, georeferencing and digitizing, data preparation, accuracy and precision, how GPS / GNSS works, the basics of remote sensing, and how RS and GNSS data are brought together in a GIS.</p>
+  <div class="meta">
+    <span class="chip">Syllabus: 9 hrs</span>
+    <span class="chip hot">GPS / RS: a Group A question in both 2081 and 2082</span>
+    <span class="chip">Data capture: 4 old papers</span>
+  </div>
+  <p class="banner">No class notes are available for GIS. This page is prepared from the TU syllabus, standard GIS textbooks (Chang; ITC <i>Principles of GIS</i>) and the past questions.</p>
+  <div class="legend">
+    <span><span class="st">★★★</span> must know, asked again and again</span>
+    <span><span class="st">★★</span> important, likely</span>
+    <span><span class="st">★</span> short-note level</span>
+    <span><span class="st s0">no star</span> background</span>
+  </div>
+</header>
+
+<nav class="map" aria-label="Topics in this unit">
+  <span class="eyebrow">Topic map: study the ★★★ ones first</span>
+  <ol>
+    <li><a href="#capture"><span>1. Sources of GIS data and methods of data capture</span><span class="st">★★</span></a></li>
+    <li><a href="#georef"><span>2. Georeferencing and digitization</span><span class="st">★★</span></a></li>
+    <li><a href="#prep"><span>3. Data preparation, conversion and integration</span><span class="st s0">bg</span></a></li>
+    <li><a href="#quality"><span>4. Spatial data quality: accuracy vs precision</span><span class="st">★★</span></a></li>
+    <li><a href="#gnss"><span>5. GNSS / GPS: how it works, errors</span><span class="st">★★★</span></a></li>
+    <li><a href="#rs"><span>6. Remote sensing basics; active vs passive sensors</span><span class="st">★★★</span></a></li>
+    <li><a href="#integration"><span>7. Integrating RS and GNSS data into GIS</span><span class="st">★★★</span></a></li>
+    <li><a href="#recap"><span>Recap · self-check · past questions</span><span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="topic" id="capture">
+  <header>
+    <span class="eyebrow">Topic 1</span>
+    <h2>Sources of GIS data and methods of data capture</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked in old papers: 2071 [2+8], 2073, 2074 ("list sources, explain any three"), Model Q. ("how do you capture data for GIS?")</span></div>
+  </header>
+  <p>Data is the most expensive part of a GIS: often 60–80% of a project's cost goes into collecting it. Data either comes <b>straight from the ground or sky</b> (primary) or is <b>converted from something that already exists</b> (secondary).</p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 210" role="img" aria-label="Data capture methods. Primary capture (direct measurement): ground surveying with total station, GNSS survey, remote sensing imagery, aerial photogrammetry and drones, LiDAR. Secondary capture (from existing sources): digitizing paper maps, scanning and vectorizing, importing existing digital data, keying in tables and census data, geocoding addresses. Both feed the GIS database.">
+      <defs><marker id="g4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <rect class="boxs" x="10" y="10" width="250" height="190" rx="10"/><text x="135" y="32" font-weight="700">Primary (direct measurement)</text>
+        <text x="135" y="60">Ground survey (total station)</text><text x="135" y="85">GNSS / GPS survey</text><text x="135" y="110">Remote sensing (satellite images)</text><text x="135" y="135">Aerial photogrammetry, drones</text><text x="135" y="160">LiDAR, field data collection</text>
+        <rect class="boxs" x="400" y="10" width="250" height="190" rx="10"/><text x="525" y="32" font-weight="700">Secondary (from existing sources)</text>
+        <text x="525" y="60">Digitizing paper maps</text><text x="525" y="85">Scanning + vectorizing</text><text x="525" y="110">Importing existing digital data</text><text x="525" y="135">Keying tables / census data</text><text x="525" y="160">Geocoding addresses</text>
+        <rect class="hl" x="285" y="80" width="90" height="50" rx="8"/><text x="330" y="102" font-weight="700">GIS</text><text x="330" y="118" font-size="10.5">database</text>
+        <line class="ln" x1="260" y1="105" x2="283" y2="105" marker-end="url(#g4c)"/><line class="ln" x1="400" y1="105" x2="377" y2="105" marker-end="url(#g4c)"/>
+      </g>
+    </svg></div>
+    <figcaption>Primary methods measure the world directly; secondary methods convert existing maps, tables and files.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Source / method</th><th>How it works</th><th>Gives</th></tr></thead>
+    <tbody>
+      <tr><th>Ground surveying</th><td>Total station / theodolite measures angles and distances from known control points</td><td>Very accurate points (cadastre, engineering)</td></tr>
+      <tr><th>GNSS survey</th><td>Receiver computes position from satellites (Topic 5); DGPS / RTK for cm accuracy</td><td>Points, tracks, field attributes</td></tr>
+      <tr><th>Remote sensing</th><td>Satellite or airborne sensors record reflected / emitted energy (Topic 6)</td><td>Raster images: land cover, change, DEMs</td></tr>
+      <tr><th>Aerial photogrammetry / drones (UAV)</th><td>Overlapping photos measured stereoscopically</td><td>Orthophotos, DSMs, building outlines</td></tr>
+      <tr><th>LiDAR</th><td>Laser pulses measure distance to ground and objects</td><td>Dense 3-D point clouds, DTM / DSM</td></tr>
+      <tr><th>Digitizing</th><td>Tracing features from paper or scanned maps (Topic 2)</td><td>Vector layers</td></tr>
+      <tr><th>Scanning + vectorization</th><td>Maps scanned to raster, then converted to vector automatically or semi-automatically</td><td>Raster and vector</td></tr>
+      <tr><th>Existing digital data / transfer</th><td>Download or import from agencies and open portals (OSM, Survey Department, USGS)</td><td>Any layer; check quality and metadata</td></tr>
+      <tr><th>Attribute entry, census and tables</th><td>Keyboard entry or importing spreadsheets, then joining to features</td><td>Attribute data</td></tr>
+      <tr><th>Geocoding</th><td>Converting addresses or place names into coordinates</td><td>Points from address lists</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Primary: <b>"Some Good Rangers Photograph Lakes"</b> → Survey, GNSS, Remote sensing, Photogrammetry, LiDAR. Secondary: <b>"Dogs Shake In Ketchup Gravy"</b> → Digitize, Scan, Import, Key-in, Geocode.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="georef">
+  <header>
+    <span class="eyebrow">Topic 2</span>
+    <h2>Georeferencing and digitization</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2082 B [3+2] ("How is geo-referencing carried out? How is it different from digitization?")</span></div>
+  </header>
+  <div class="def"><b>Georeferencing</b> is the process of <b>assigning real-world coordinates to a raster image or map that has none</b> (a scanned map, an aerial photo), so it lines up with other data in a known coordinate system.</div>
+  <h3>How georeferencing is carried out</h3>
+  <ol>
+    <li><b>Load</b> the scanned map / image and reference data (already georeferenced layer, GPS points or known coordinates).</li>
+    <li><b>Select ground control points (GCPs):</b> well-defined points visible on both (road junctions, grid intersections, building corners), spread evenly over the image. At least 3 for affine, more for higher order.</li>
+    <li><b>Enter their true coordinates</b> (from the reference layer, map grid or GPS).</li>
+    <li><b>Choose a transformation:</b> affine / 1st-order polynomial (shift, rotate, scale, skew), 2nd/3rd-order polynomial for warped maps, or rubber-sheeting / spline.</li>
+    <li><b>Check the RMS error</b> (root-mean-square residual of GCPs); remove or fix bad points until the error is acceptable (e.g. less than half a cell or within map accuracy).</li>
+    <li><b>Resample and save</b> the image into the target CRS (nearest neighbour for classes, bilinear / cubic for continuous images), writing a GeoTIFF or world file.</li>
+  </ol>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="Georeferencing: a scanned map with pixel coordinates has four ground control points matched to known real-world coordinates; a transformation maps the image into the real coordinate system.">
+      <defs><marker id="g4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11" text-anchor="middle">
+        <g transform="rotate(-6 120 85)"><rect class="boxs" x="40" y="25" width="160" height="120" rx="3"/><path class="ln" d="M50,120 C90,90 130,110 190,60" fill="none"/>
+          <g class="accf"><circle cx="55" cy="40" r="5"/><circle cx="185" cy="40" r="5"/><circle cx="55" cy="130" r="5"/><circle cx="185" cy="130" r="5"/></g></g>
+        <text x="120" y="165">scanned map (pixel row, col)</text>
+        <line class="ln" x1="225" y1="85" x2="400" y2="85" marker-end="url(#g4g)"/><text x="312" y="74">GCPs + affine / polynomial</text><text x="312" y="102">check RMS error, resample</text>
+        <rect class="hl" x="430" y="25" width="170" height="120" rx="3"/><path class="ln" d="M440,120 C480,90 520,110 590,60" fill="none"/>
+        <g class="accf"><circle cx="440" cy="35" r="5"/><circle cx="590" cy="35" r="5"/><circle cx="440" cy="135" r="5"/><circle cx="590" cy="135" r="5"/></g>
+        <text x="515" y="165">georeferenced (E, N in UTM 45N)</text>
+      </g>
+    </svg></div>
+    <figcaption>Matched control points define the transformation from image coordinates to real-world coordinates.</figcaption>
+  </figure>
+  <div class="def"><b>Digitization (digitizing)</b> is the process of <b>converting features on a paper or scanned map (or image) into digital vector data</b> (points, lines, polygons) with coordinates.</div>
+  <ul>
+    <li><b>Manual digitizing on a digitizing tablet</b> (puck and board): the map is fixed on the tablet and features are traced point by point (older method).</li>
+    <li><b>On-screen ("heads-up") digitizing:</b> tracing features over a georeferenced scanned map or image on the screen (most common today).</li>
+    <li><b>Automatic / semi-automatic vectorization:</b> software traces lines on a scanned raster.</li>
+    <li><b>Modes:</b> point mode (click each vertex) and stream mode (vertices added automatically at intervals).</li>
+    <li><b>Digitizing errors:</b> <b>overshoots</b> (line extends past a junction), <b>undershoots</b> (line stops short), <b>dangles</b>, <b>slivers</b> (thin gaps / overlaps between polygons), duplicate lines, unclosed polygons. Fixed with snapping tolerance and topology cleaning.</li>
+  </ul>
+  <h3>Georeferencing vs digitization</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>Georeferencing</th><th>Digitization</th></tr></thead>
+    <tbody>
+      <tr><th>Purpose</th><td>Give a raster real-world coordinates (put it in the right place)</td><td>Extract features as vector data</td></tr>
+      <tr><th>Input → output</th><td>Raster without CRS → raster with CRS</td><td>Map / image → points, lines, polygons</td></tr>
+      <tr><th>Key work</th><td>Control points, transformation, RMS error, resampling</td><td>Tracing vertices, snapping, attribute entry</td></tr>
+      <tr><th>Order</th><td>Done <b>first</b></td><td>Done <b>after</b> georeferencing (so the vectors get correct coordinates)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>Georeference = pin the map to the earth. Digitize = trace what's on it.</b></p></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="prep">
+  <header>
+    <span class="eyebrow">Topic 3</span>
+    <h2>Data preparation, conversion and integration</h2>
+    <div class="row"><span class="st s0">background</span><span class="asked never">Syllabus topic, not asked alone</span></div>
+  </header>
+  <ul>
+    <li><b>Data editing and cleaning:</b> fixing digitizing errors, building topology, removing duplicates, checking attribute values.</li>
+    <li><b>Conversion:</b> format (DXF → shapefile), model (raster ↔ vector), coordinate system / datum (Unit 2), units.</li>
+    <li><b>Edge matching:</b> aligning features across adjoining map sheets so roads and rivers continue smoothly.</li>
+    <li><b>Rubber sheeting:</b> stretching one layer to fit another using control points.</li>
+    <li><b>Generalization and resampling:</b> making data match the target scale or cell size.</li>
+    <li><b>Integration:</b> combining data from different sources, scales, dates and formats into one consistent database: common CRS, common scale, matched attribute definitions, documented metadata. Problems: different accuracies, datums, classifications and dates.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="quality">
+  <header>
+    <span class="eyebrow">Topic 4</span>
+    <h2>Spatial data quality: accuracy vs precision</h2>
+    <div class="row"><span class="st">★★</span><span class="asked">Asked: 2081 B [5] ("accuracy vs precision with diagrams") · old 2069 ("quality aspects of spatial data"), 2075 (short note precision vs accuracy), Model Q. (short note spatial data quality)</span></div>
+  </header>
+  <div class="cols">
+    <div class="card"><h4>Accuracy</h4><p>How <b>close a measured value is to the true value</b>. A GPS reading that is 1 m from the true position is more accurate than one 10 m away. Low accuracy = <b>bias / systematic error</b>.</p></div>
+    <div class="card"><h4>Precision</h4><p>How <b>close repeated measurements are to each other</b> (repeatability), or the level of detail recorded (number of decimal places). Precise but inaccurate readings cluster tightly in the wrong place. Low precision = <b>random error</b>.</p></div>
+  </div>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 680 190" role="img" aria-label="Four targets. Accurate and precise: shots clustered at the centre. Precise but not accurate: tight cluster away from the centre. Accurate but not precise: shots scattered around the centre. Neither: scattered away from the centre.">
+      <g font-size="11.5" text-anchor="middle">
+        <g transform="translate(85,80)"><circle class="box" r="55" fill="none"/><circle class="box" r="35" fill="none"/><circle class="hl" r="14"/><g class="accf"><circle cx="2" cy="-3" r="3.5"/><circle cx="-4" cy="2" r="3.5"/><circle cx="4" cy="4" r="3.5"/><circle cx="-1" cy="-6" r="3.5"/></g></g>
+        <text x="85" y="160" font-weight="700">Accurate + precise</text>
+        <g transform="translate(255,80)"><circle class="box" r="55" fill="none"/><circle class="box" r="35" fill="none"/><circle class="hl" r="14"/><g class="accf"><circle cx="28" cy="-30" r="3.5"/><circle cx="33" cy="-26" r="3.5"/><circle cx="30" cy="-22" r="3.5"/><circle cx="25" cy="-27" r="3.5"/></g></g>
+        <text x="255" y="160" font-weight="700">Precise, not accurate</text>
+        <g transform="translate(425,80)"><circle class="box" r="55" fill="none"/><circle class="box" r="35" fill="none"/><circle class="hl" r="14"/><g class="accf"><circle cx="-25" cy="-10" r="3.5"/><circle cx="22" cy="18" r="3.5"/><circle cx="12" cy="-28" r="3.5"/><circle cx="-15" cy="25" r="3.5"/></g></g>
+        <text x="425" y="160" font-weight="700">Accurate, not precise</text>
+        <g transform="translate(595,80)"><circle class="box" r="55" fill="none"/><circle class="box" r="35" fill="none"/><circle class="hl" r="14"/><g class="accf"><circle cx="35" cy="-15" r="3.5"/><circle cx="-40" cy="-25" r="3.5"/><circle cx="20" cy="40" r="3.5"/><circle cx="45" cy="15" r="3.5"/></g></g>
+        <text x="595" y="160" font-weight="700">Neither</text>
+        <text x="340" y="182" font-size="10.5" class="muted">centre = true value; dots = repeated measurements</text>
+      </g>
+    </svg></div>
+    <figcaption>The target diagram: accuracy is about the centre, precision is about the spread.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>Accuracy</th><th>Precision</th></tr></thead>
+    <tbody>
+      <tr><th>Meaning</th><td>Closeness to the true value</td><td>Closeness of repeated values to each other / level of detail</td></tr>
+      <tr><th>Error type</th><td>Systematic error (bias)</td><td>Random error</td></tr>
+      <tr><th>Measured by</th><td>Comparison with a more accurate reference; RMSE</td><td>Standard deviation of repeated readings; decimal places</td></tr>
+      <tr><th>Example</th><td>GPS position 0.5 m from the surveyed benchmark</td><td>Coordinates recorded to 0.001 m (may still be wrong)</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Root mean square error:</b> RMSE = √( Σ (measured − true)² / n ). Used to report positional accuracy and in georeferencing.</p>
+  <h3>Components (aspects) of spatial data quality</h3>
+  <ol>
+    <li><b>Positional accuracy:</b> how close coordinates are to true positions (horizontal and vertical).</li>
+    <li><b>Attribute (thematic) accuracy:</b> correctness of attribute values and classes (e.g. land-cover class correct?), checked with an error / confusion matrix.</li>
+    <li><b>Temporal accuracy:</b> currency of the data; when it was valid.</li>
+    <li><b>Logical consistency:</b> no contradictions: topology correct, polygons closed, values in valid ranges.</li>
+    <li><b>Completeness:</b> no missing features or attributes (omission) and no extra ones (commission).</li>
+    <li><b>Lineage:</b> history of the data: sources, processing steps, who made it (documented in metadata).</li>
+  </ol>
+  <p><b>Sources of error:</b> original measurement errors, digitizing errors, scale and generalization, classification errors, projection / datum mistakes, out-of-date data, and errors propagated through analysis (overlay multiplies errors).</p>
+  <p><b>Spatial reference</b> (2069 old) means the coordinate system and datum that tie data to positions on the earth (Unit 2). Wrong spatial reference is a common quality problem.</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Quality components: <b>"PAT LCL"</b> → Positional, Attribute, Temporal, Logical consistency, Completeness, Lineage.</p></div>
+</section>
+
+<!-- 5 -->
+<section class="topic t3" id="gnss">
+  <header>
+    <span class="eyebrow">Topic 5</span>
+    <h2>GNSS / GPS: how it works and its errors</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2081 A [2+6+2] ("GPS vs remote sensing; how GPS works with illustrations; errors") · old 2071 [2+4+4], 2072, 2074 (location-based services, role of GPS), 2075 (GPS vs GIS), Model Q.</span></div>
+  </header>
+  <div class="def"><b>GNSS (Global Navigation Satellite System)</b> is the general term for satellite systems that let a receiver anywhere on earth <b>determine its position, velocity and time</b> from radio signals of orbiting satellites. <b>GPS (Global Positioning System)</b>, run by the USA, is the best-known GNSS. Others: <b>GLONASS</b> (Russia), <b>Galileo</b> (EU), <b>BeiDou</b> (China), and regional <b>NavIC</b> (India) and <b>QZSS</b> (Japan).</div>
+  <h3>Segments of GPS</h3>
+  <ul>
+    <li><b>Space segment:</b> about 31 operational satellites (24 needed) in 6 orbital planes at ~20,200 km, each orbit ~12 hours, so at least 4 are visible anywhere at any time. They broadcast signals with time and orbit data (ephemeris).</li>
+    <li><b>Control segment:</b> master control station and monitoring stations on the ground track the satellites, correct their clocks and orbits, and upload updates.</li>
+    <li><b>User segment:</b> GPS receivers (phones, surveying instruments, vehicles) that receive signals and compute position.</li>
+  </ul>
+  <h3>How GPS works: trilateration</h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 640 275" role="img" aria-label="Trilateration in two dimensions. Three satellites each define a circle whose radius is the measured distance; the receiver is at the single point where all three circles meet. A fourth satellite corrects the receiver clock error. Distance equals signal travel time times the speed of light.">
+      <g font-size="11.5" text-anchor="middle">
+        <circle class="ln dash" cx="170" cy="70" r="177.6" fill="none"/>
+        <circle class="ln dash" cx="480" cy="60" r="191.4" fill="none"/>
+        <circle class="ln dash" cx="600" cy="215" r="284.4" fill="none"/>
+        <line class="ln" x1="170" y1="70" x2="320" y2="165"/>
+        <rect class="hl" x="155" y="55" width="30" height="30" rx="4"/><text x="170" y="49" font-weight="700">Sat 1</text>
+        <text x="253.0" y="111.5" font-size="10.5" text-anchor="start">d₁ = c × t</text>
+        <line class="ln" x1="480" y1="60" x2="320" y2="165"/>
+        <rect class="hl" x="465" y="45" width="30" height="30" rx="4"/><text x="480" y="39" font-weight="700">Sat 2</text>
+        <text x="408.0" y="106.5" font-size="10.5" text-anchor="start">d₂ = c × t</text>
+        <line class="ln" x1="600" y1="215" x2="320" y2="165"/>
+        <rect class="hl" x="585" y="200" width="30" height="30" rx="4"/><text x="600" y="194" font-weight="700">Sat 3</text>
+        <text x="468.0" y="184.0" font-size="10.5" text-anchor="start">d₃ = c × t</text>
+        <circle class="accf" cx="320" cy="165" r="7"/><text x="308" y="189" font-weight="700" class="tacc" text-anchor="end">Receiver</text>
+        <rect class="boxs" x="20" y="240" width="20" height="20" rx="3"/><text x="48" y="255" text-anchor="start" font-size="10.5">+ Sat 4 (not drawn) fixes the receiver clock error</text>
+      </g>
+    </svg></div>
+    <figcaption>Each satellite's distance puts the receiver on a sphere around it. Three spheres meet at one point (x, y, z); a fourth satellite is needed to solve the receiver's clock error (t).</figcaption>
+  </figure>
+  <ol>
+    <li>Each satellite continuously broadcasts a signal containing its <b>precise time</b> (atomic clock) and <b>orbital position</b> (ephemeris).</li>
+    <li>The receiver notes when each signal arrives and computes the <b>travel time</b>. <b>Distance (pseudorange) = speed of light × travel time.</b></li>
+    <li>One distance puts the receiver somewhere on a sphere around that satellite. <b>Two</b> spheres intersect in a circle; <b>three</b> narrow it to two points, one of which is impossible (in space). This is <b>trilateration</b>.</li>
+    <li>The receiver's cheap clock is not exact, so a <b>fourth satellite</b> is used to solve for four unknowns: <b>x, y, z and clock error</b>. More satellites improve accuracy.</li>
+    <li>The result is converted to latitude, longitude and height on the WGS 84 datum. Standard accuracy is about 3–5 m; <b>DGPS</b> (differential, using a base station) gives sub-metre, and <b>RTK</b> gives centimetres.</li>
+  </ol>
+  <h3>Errors in GPS</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Error</th><th>Cause</th></tr></thead>
+    <tbody>
+      <tr><th>Satellite clock error</th><td>Small drift in the satellite's atomic clock</td></tr>
+      <tr><th>Orbital (ephemeris) error</th><td>Satellite's actual position differs from its broadcast position</td></tr>
+      <tr><th>Ionospheric delay</th><td>Signal slowed by charged particles in the ionosphere (largest natural error)</td></tr>
+      <tr><th>Tropospheric delay</th><td>Signal slowed by water vapour and air in the lower atmosphere</td></tr>
+      <tr><th>Multipath error</th><td>Signal reflects off buildings, cliffs or water before reaching the receiver (big problem in Kathmandu's narrow streets and Himalayan valleys)</td></tr>
+      <tr><th>Receiver clock and noise</th><td>Inexpensive receiver clock; electronic noise; antenna quality</td></tr>
+      <tr><th>Satellite geometry (DOP)</th><td>Satellites bunched in one part of the sky give poor geometry: high dilution of precision (GDOP / PDOP)</td></tr>
+      <tr><th>Signal obstruction</th><td>Trees, buildings, mountains block signals</td></tr>
+      <tr><th>Selective availability</th><td>Deliberate degradation of civilian signals by the US military; turned off in May 2000</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Reducing errors:</b> DGPS / RTK corrections, dual-frequency receivers (remove ionospheric delay), SBAS (WAAS, GAGAN), averaging, open-sky locations, choosing times with low DOP.</p>
+  <h3>GPS vs remote sensing vs GIS <small>(2081 A [2], 2075 old)</small></h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>GPS / GNSS</th><th>Remote sensing</th><th>GIS</th></tr></thead>
+    <tbody>
+      <tr><th>Main job</th><td>Measures the <b>position</b> of a receiver</td><td><b>Observes and images</b> the earth's surface from a distance</td><td><b>Stores, analyses and displays</b> spatial data</td></tr>
+      <tr><th>Output</th><td>Coordinates (points, tracks), time</td><td>Raster images (multispectral, radar)</td><td>Maps, analysis results, reports</td></tr>
+      <tr><th>Data covers</th><td>Single locations where the receiver is</td><td>Large continuous areas</td><td>Whatever data is put in</td></tr>
+      <tr><th>Needs presence on ground?</th><td>Yes (the receiver must be there)</td><td>No</td><td>No</td></tr>
+      <tr><th>Role together</th><td>Data source / ground control</td><td>Data source</td><td>The system that integrates them</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Role of GPS in the modern world and location-based services <small>(2074 old)</small></h3>
+  <p>Navigation (Google Maps), ride-hailing and delivery apps (Pathao, inDrive, Foodmandu), fleet and ambulance tracking, surveying and mapping, precision agriculture, disaster rescue, time synchronization for banking, mobile networks and power grids, fitness tracking, geotagged photos, aviation and shipping. A <b>location-based service (LBS)</b> is any app that uses the user's current position to give information or services ("nearest ATM", weather here, traffic alerts).</p>
+  <div class="hook"><span class="lbl">Memory hook</span><p><b>"Distance = speed of light × time; 3 for position, 4 for the clock."</b> Errors: <b>"Some Old Iguanas Take My Red Dumplings"</b> → Satellite clock, Orbit, Ionosphere, Troposphere, Multipath, Receiver, DOP.</p></div>
+  <div class="exam"><span class="lbl">How to write it in the exam (10 marks, 2081 A: 2 + 6 + 2)</span>
+    <ol>
+      <li>GPS vs remote sensing: 3–4 rows of the table (2 marks).</li>
+      <li>How GPS works: define GNSS, three segments, draw the trilateration figure, steps 1–5 (6 marks).</li>
+      <li>Errors: list 5–6 with one line each (2 marks).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="topic t3" id="rs">
+  <header>
+    <span class="eyebrow">Topic 6</span>
+    <h2>Remote sensing basics; active vs passive sensors</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2082 A [4] ("Describe RS and GNSS") · 2081 B [5] ("active vs passive sensor") · old 2076 ("components of remote sensing with diagram"), 2071 (short note RS data), 2072</span></div>
+  </header>
+  <div class="def"><b>Remote sensing (RS)</b> is the science of <b>acquiring information about objects or areas on the earth's surface without physical contact</b>, by <b>recording reflected or emitted electromagnetic energy</b> with sensors on satellites, aircraft or drones, and then processing and interpreting it.</div>
+  <h3>Components / process of remote sensing</h3>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 -5 660 265" role="img" aria-label="Remote sensing process. A: energy source (sun). B: radiation passes through the atmosphere. C: interaction with the target on the ground. D: the sensor on a satellite records reflected energy. E: data are transmitted to a ground receiving station and processed. F: analysis and interpretation. G: application in GIS.">
+      <defs><marker id="g4r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <circle class="hl" cx="60" cy="45" r="28"/><text x="60" y="50" font-weight="700">A</text><text x="60" y="92" font-size="10.5">Sun (energy</text><text x="60" y="105" font-size="10.5">source)</text>
+        <rect class="boxs" x="360" y="20" width="70" height="30" rx="4"/><line class="ln" x1="330" y1="35" x2="360" y2="35"/><line class="ln" x1="430" y1="35" x2="460" y2="35"/><text x="395" y="40" font-weight="700">D</text><text x="395" y="12" font-size="10.5">sensor on satellite</text>
+        <path class="ln dash" d="M10,135 Q330,105 650,135" fill="none"/><text x="612" y="152" font-size="10.5" class="muted">B: atmosphere</text>
+        <rect class="box" x="10" y="200" width="420" height="20"/><path class="hl" d="M180,200 L210,170 L240,200 Z"/><text x="215" y="240" font-size="10.5">C: target on the ground (interaction)</text>
+        <line class="ln" x1="82" y1="62" x2="205" y2="185" marker-end="url(#g4r)"/><text x="125" y="150" font-size="10">incident</text>
+        <line class="ln" x1="220" y1="182" x2="380" y2="55" marker-end="url(#g4r)"/><text x="302" y="152" font-size="10">reflected</text>
+        <rect class="boxs" x="500" y="175" width="70" height="45" rx="4"/><text x="535" y="195" font-weight="700">E</text><text x="535" y="210" font-size="9.5">ground station</text>
+        <line class="ln dash" x1="425" y1="50" x2="525" y2="173" marker-end="url(#g4r)"/><text x="512" y="98" font-size="10" text-anchor="start">downlink</text>
+        <rect class="boxs" x="585" y="175" width="70" height="45" rx="4"/><text x="620" y="195" font-weight="700">F, G</text><text x="620" y="210" font-size="9.5">analysis, GIS</text>
+        <line class="ln" x1="570" y1="197" x2="583" y2="197" marker-end="url(#g4r)"/>
+      </g>
+    </svg></div>
+    <figcaption>The seven elements of remote sensing (passive case). For an active sensor, the sensor itself is the energy source.</figcaption>
+  </figure>
+  <ol>
+    <li><b>A · Energy source / illumination:</b> provides electromagnetic energy (the sun, or the sensor itself for active systems).</li>
+    <li><b>B · Radiation and the atmosphere:</b> energy travels through the atmosphere and is partly scattered and absorbed (so sensors use "atmospheric windows").</li>
+    <li><b>C · Interaction with the target:</b> each surface (water, vegetation, soil, concrete) reflects, absorbs and emits energy differently: its <b>spectral signature</b>. Healthy vegetation reflects strongly in near-infrared.</li>
+    <li><b>D · Recording by the sensor:</b> the sensor on a satellite, aircraft or drone records the energy coming back.</li>
+    <li><b>E · Transmission, reception and processing:</b> data are sent to a ground station and processed into images (radiometric and geometric correction).</li>
+    <li><b>F · Interpretation and analysis:</b> visual or digital image processing (classification, change detection, indices such as NDVI).</li>
+    <li><b>G · Application:</b> results are used in GIS for decisions (land cover, crops, floods).</li>
+  </ol>
+  <h3>Resolution of remote-sensing data</h3>
+  <ul>
+    <li><b>Spatial:</b> ground size of one pixel (Sentinel-2: 10 m; Landsat: 30 m; WorldView: 0.3 m).</li>
+    <li><b>Spectral:</b> number and width of wavelength bands (panchromatic, multispectral, hyperspectral).</li>
+    <li><b>Radiometric:</b> number of brightness levels (8-bit = 256, 12-bit = 4,096).</li>
+    <li><b>Temporal:</b> how often the same place is revisited (Sentinel-2: 5 days; Landsat: 16 days).</li>
+  </ul>
+  <h3>Active vs passive sensors <small>(2081 B)</small></h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>Passive sensor</th><th>Active sensor</th></tr></thead>
+    <tbody>
+      <tr><th>Energy source</th><td>Natural: <b>sunlight</b> reflected, or heat emitted by the earth</td><td><b>Its own</b> energy pulse, sent and the echo measured</td></tr>
+      <tr><th>Day / night</th><td>Mostly daytime only (except thermal)</td><td>Day and night</td></tr>
+      <tr><th>Clouds</th><td>Blocked by clouds (optical)</td><td>Radar (microwave) sees through clouds and rain</td></tr>
+      <tr><th>Wavelengths</th><td>Visible, near-infrared, thermal infrared</td><td>Microwave (radar), laser (LiDAR)</td></tr>
+      <tr><th>Power / cost</th><td>Low power, simpler</td><td>High power, more complex</td></tr>
+      <tr><th>Examples</th><td>Landsat OLI, Sentinel-2 MSI, MODIS, cameras, thermal scanners</td><td>Sentinel-1 SAR, RADARSAT, LiDAR, radar altimeter, sonar</td></tr>
+      <tr><th>Typical use</th><td>Land cover, vegetation health (NDVI), water bodies</td><td>Flood mapping under clouds (monsoon Nepal), DEMs, deformation after earthquakes, forest height</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hook"><span class="lbl">Memory hook</span><p>Passive = <b>a camera without flash</b> (needs sunlight). Active = <b>a camera with flash</b> (brings its own light, works at night). Process: <b>"A Bright Coloured Duck Eats Fresh Grapes"</b> → A–G.</p></div>
+</section>
+
+<!-- 7 -->
+<section class="topic t3" id="integration">
+  <header>
+    <span class="eyebrow">Topic 7</span>
+    <h2>Integrating RS and GNSS data into GIS</h2>
+    <div class="row"><span class="st">★★★</span><span class="asked">Asked: 2082 A [3+3] ("How can RS and GNSS data be integrated in GIS? What are its practical implications?")</span></div>
+  </header>
+  <p>The three technologies complete each other: <b>RS</b> shows <i>what is there over a large area</i>, <b>GNSS</b> tells <i>exactly where</i> points on the ground are, and <b>GIS</b> <i>combines and analyses</i> both with other data.</p>
+  <figure>
+    <div class="scroll"><svg class="wide" viewBox="0 0 660 230" role="img" aria-label="Integration workflow. Remote sensing images are preprocessed and georeferenced using GNSS ground control points, then classified into land-cover rasters using GNSS-collected training samples, then checked for accuracy with GNSS field points. GNSS field data also become vector layers. Both go into the GIS, where they are overlaid with other layers for analysis and maps.">
+      <defs><marker id="g4i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <rect class="boxs" x="10" y="20" width="150" height="56" rx="8"/><text x="85" y="44" font-weight="700">Remote sensing</text><text x="85" y="61" font-size="10.5">satellite / drone images</text>
+        <rect class="boxs" x="10" y="150" width="150" height="56" rx="8"/><text x="85" y="174" font-weight="700">GNSS field survey</text><text x="85" y="191" font-size="10.5">GCPs, samples, tracks</text>
+        <rect class="box" x="210" y="20" width="200" height="56" rx="8"/><text x="310" y="40" font-weight="700">Correct + georeference</text><text x="310" y="56" font-size="10.5">using GNSS control points;</text><text x="310" y="69" font-size="10.5">classify with GNSS training data</text>
+        <rect class="box" x="210" y="150" width="200" height="56" rx="8"/><text x="310" y="172" font-weight="700">GNSS points → vector layers</text><text x="310" y="189" font-size="10.5">+ accuracy check of the map</text>
+        <rect class="hl" x="460" y="80" width="190" height="70" rx="10"/><text x="555" y="105" font-weight="700">GIS</text><text x="555" y="122" font-size="10.5">overlay with roads, soil, DEM…</text><text x="555" y="137" font-size="10.5">→ analysis, maps, decisions</text>
+        <line class="ln" x1="160" y1="48" x2="208" y2="48" marker-end="url(#g4i)"/><line class="ln" x1="160" y1="178" x2="208" y2="178" marker-end="url(#g4i)"/>
+        <line class="ln dash" x1="85" y1="150" x2="250" y2="78" marker-end="url(#g4i)"/>
+        <line class="ln" x1="410" y1="48" x2="470" y2="85" marker-end="url(#g4i)"/><line class="ln" x1="410" y1="178" x2="470" y2="145" marker-end="url(#g4i)"/>
+      </g>
+    </svg></div>
+    <figcaption>GNSS supplies ground truth and control; RS supplies wall-to-wall images; GIS integrates and analyses them.</figcaption>
+  </figure>
+  <h3>How they are integrated</h3>
+  <ol>
+    <li><b>Georeferencing / orthorectification:</b> GNSS-surveyed <b>ground control points</b> are used to correct and georeference satellite or drone images.</li>
+    <li><b>Training and validation data:</b> GNSS-located field samples ("this point is paddy, this is forest") train image classification and later check its accuracy (confusion matrix).</li>
+    <li><b>Classified RS products</b> (land cover, NDVI, flood extent, DEM) are imported as <b>raster layers</b>; GNSS points, tracks and field attributes become <b>vector layers</b>.</li>
+    <li>All are brought into one <b>coordinate system (WGS 84 / UTM)</b> and <b>overlaid</b> with other GIS layers (roads, administrative boundaries, population).</li>
+    <li><b>Analysis and updating:</b> change detection, modelling and map updating; mobile GIS lets field staff update data in real time with GNSS.</li>
+  </ol>
+  <h3>Practical implications (applications)</h3>
+  <ul>
+    <li><b>Disaster management:</b> map flood or landslide extent from images (radar through monsoon clouds), locate damaged sites and guide rescue teams by GNSS (2015 earthquake).</li>
+    <li><b>Agriculture:</b> crop-type and crop-health mapping from images, field boundaries by GNSS, precision farming.</li>
+    <li><b>Forestry:</b> forest-cover change, community-forest boundaries surveyed with GNSS, illegal-logging detection.</li>
+    <li><b>Urban planning:</b> map urban growth of Kathmandu Valley from time-series images; update roads and buildings.</li>
+    <li><b>Infrastructure and environment:</b> road and hydropower planning, glacier and glacial-lake monitoring.</li>
+    <li><b>Benefits:</b> faster, cheaper, more accurate and up-to-date mapping over large and inaccessible areas. <b>Challenges:</b> cost of high-resolution images, cloud cover, need for skilled staff, and accuracy differences between data sources.</li>
+  </ul>
+  <div class="exam"><span class="lbl">How to write it in the exam (2082 A: 4 + 3 + 3)</span>
+    <ol>
+      <li>Describe RS (definition + process in short) and GNSS (definition + trilateration in short) (4 marks).</li>
+      <li>Integration: the workflow figure and 4–5 steps (3 marks).</li>
+      <li>Practical implications: 5–6 applications with Nepal examples (3 marks).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- recap -->
+<section class="topic" id="recap">
+  <header><span class="eyebrow">Wrap-up</span><h2>1-minute recap</h2></header>
+  <div class="recap">
+    <ol>
+      <li><b>Data sources:</b> primary (survey, GNSS, RS, photogrammetry, LiDAR) and secondary (digitizing, scanning, existing data, tables, geocoding).</li>
+      <li><b>Georeferencing:</b> GCPs → transformation → RMS error → resample. <b>Digitizing:</b> tracing features into vector; errors: overshoot, undershoot, sliver, dangle.</li>
+      <li><b>Preparation:</b> cleaning, conversion, edge matching, rubber sheeting, integration into one CRS.</li>
+      <li><b>Accuracy</b> = closeness to truth (bias); <b>precision</b> = closeness of repeats (random). Quality: positional, attribute, temporal, logical consistency, completeness, lineage.</li>
+      <li><b>GNSS:</b> GPS, GLONASS, Galileo, BeiDou. Segments: space, control, user. Trilateration; 4 satellites for x, y, z, t. Errors: clocks, orbit, ionosphere, troposphere, multipath, DOP.</li>
+      <li><b>RS:</b> energy source → atmosphere → target → sensor → transmission → analysis → application. Resolutions: spatial, spectral, radiometric, temporal.</li>
+      <li><b>Passive</b> uses sunlight (Landsat, Sentinel-2); <b>active</b> sends its own energy (radar, LiDAR), works at night and through clouds.</li>
+      <li><b>Integration:</b> GNSS for control and ground truth, RS for coverage, GIS to overlay and analyse.</li>
+    </ol>
+  </div>
+  <h3>Quick self-check</h3>
+  <div class="quiz">
+    <details><summary>Why does a GPS receiver need a fourth satellite?</summary><div class="ans"><p>To solve the receiver clock error: four unknowns (x, y, z, time) need four distances.</p></div></details>
+    <details><summary>A flood map is needed during monsoon clouds. Which sensor type?</summary><div class="ans"><p>An <b>active</b> radar (SAR) sensor such as Sentinel-1.</p></div></details>
+    <details><summary>Repeated GPS readings cluster within 10 cm of each other but 5 m from the true point. Accurate or precise?</summary><div class="ans"><p><b>Precise but not accurate</b> (systematic bias).</p></div></details>
+    <details><summary>Which comes first: georeferencing or digitizing?</summary><div class="ans"><p><b>Georeferencing</b>, so that the digitized vectors get real-world coordinates.</p></div></details>
+    <details><summary>What is multipath error?</summary><div class="ans"><p>The GNSS signal bounces off buildings or terrain before reaching the receiver, so the measured distance is too long.</p></div></details>
+    <details><summary>Name the six components of spatial data quality.</summary><div class="ans"><p>Positional accuracy, attribute accuracy, temporal accuracy, logical consistency, completeness, lineage.</p></div></details>
+  </div>
+</section>
