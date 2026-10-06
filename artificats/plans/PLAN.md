@@ -337,6 +337,7 @@ old vs new course explanation, figure-page exceptions.
 | Artifact | URL |
 |---|---|
 | This plan | https://claude.ai/artifact/XHvcSWNrpp2wdjq4KMD5KG (source: `artificats/plans/plan.html`) |
+| Main hub (all subjects) | https://claude.ai/artifact/Qiy53fGkLC1GrUCSwht4Nw (source: `hub/main-hub.body.html`) |
 | ADB hub | https://claude.ai/artifact/66GhixVhMsnQJRGsgMZYdt |
 | ADB Unit 1 | https://claude.ai/artifact/TRxHy9wCT3Q4uGv1woRSDh |
 | ADB Unit 2 | https://claude.ai/artifact/9NJqL2GsMLUgLChASxQygD |

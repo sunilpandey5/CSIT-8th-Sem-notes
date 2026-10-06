@@ -1,0 +1,217 @@
+<title>CSIT 8th Sem Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~74ch) like a revision notebook; topic map up top, past-question bank at the end.
+   Shared by every 8th-sem chapter artifact (_tools/artifact_template.html). */
+:root{
+  --bg:#f5f6f8; --paper:#ffffff; --ink:#1c2230; --muted:#5d6676; --line:#dde1e8; --soft:#eef1f5;
+  --accent:#0f6e6a; --accent-soft:#e2f1ef;
+  --star:#b8650a; --star-soft:#fbefdf;
+  --hook:#6d4bb3; --hook-soft:#efe9fa;
+  --exam:#1d5fa8; --exam-soft:#e5eefa;
+  --warn:#a33a3a; --warn-soft:#f9e8e8;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --paper:#1a1f28; --ink:#e3e7ee; --muted:#9aa4b3; --line:#2c3340; --soft:#222834;
+  --accent:#5cc4bb; --accent-soft:#15302e; --star:#f0a64a; --star-soft:#33270f;
+  --hook:#b49cf0; --hook-soft:#272038; --exam:#7fb2ef; --exam-soft:#172638;
+  --warn:#ee8f8f; --warn-soft:#3a2023; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --paper:#1a1f28; --ink:#e3e7ee; --muted:#9aa4b3; --line:#2c3340; --soft:#222834;
+  --accent:#5cc4bb; --accent-soft:#15302e; --star:#f0a64a; --star-soft:#33270f;
+  --hook:#b49cf0; --hook-soft:#272038; --exam:#7fb2ef; --exam-soft:#172638;
+  --warn:#ee8f8f; --warn-soft:#3a2023; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;padding-inline:16px;padding-block:24px 80px}
+.wrap{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:600;margin-top:6px}
+h4{font-size:1rem;font-weight:600}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:4px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+code,.mono{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:.08em .35em;border-radius:4px}
+pre{margin:0;background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.55}
+pre code{background:none;padding:0}
+b,strong{font-weight:700}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+.top{display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.crumbs a{font-size:.85rem;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-mono);font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);white-space:nowrap}
+.chip.hot{border-color:var(--star);color:var(--star);background:var(--star-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted)}
+.banner{border:1px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:10px 14px;font-size:.92rem}
+
+/* stars + asked */
+.st{font-family:var(--f-body);color:var(--star);letter-spacing:1px;white-space:nowrap;font-weight:700}
+.st.s0{color:var(--muted);font-weight:400;letter-spacing:0;font-size:.8rem}
+.asked{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);background:var(--soft);border-radius:4px;padding:2px 7px}
+.asked.never{opacity:.75}
+
+/* topic map */
+.map{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.map ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+.map li a{display:flex;justify-content:space-between;gap:10px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.93rem}
+.map li a:hover{background:var(--soft)}
+.map li a .st{font-size:.85rem}
+@media (max-width:620px){.map ol{grid-template-columns:1fr}}
+
+/* topic section */
+.topic{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.topic>header{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:22px}
+.topic>header .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topic.t3>header h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--star);margin-right:10px;vertical-align:middle}
+.lead{font-size:1.05rem}
+.def{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+.def b:first-child{color:var(--accent)}
+
+/* callouts */
+.hook,.exam,.pdf,.gap{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.hook{background:var(--hook-soft);border:1px solid color-mix(in srgb,var(--hook) 35%,transparent)}
+.hook>.lbl{color:var(--hook)}
+.exam{background:var(--exam-soft);border:1px solid color-mix(in srgb,var(--exam) 35%,transparent)}
+.exam>.lbl{color:var(--exam)}
+.pdf{background:var(--soft);border:1px dashed var(--line);font-size:.9rem}
+.gap{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);font-size:.9rem}
+.gap>.lbl{color:var(--warn)}
+.lbl{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.exam ol{gap:2px}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--f-display);font-weight:600;font-size:.88rem;background:var(--soft)}
+tbody th{font-weight:700;background:color-mix(in srgb,var(--soft) 50%,transparent);white-space:nowrap}
+tr:last-child td,tr:last-child th{border-bottom:0}
+
+/* figures */
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;max-width:100%;color:var(--ink)}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.86rem;color:var(--muted)}
+svg text{font-family:var(--f-body);fill:currentColor}
+svg .acc{stroke:var(--accent);fill:none}
+svg .accf{fill:var(--accent)}
+svg .tacc{fill:var(--accent)}
+svg .box{fill:var(--paper);stroke:currentColor;stroke-width:1.4}
+svg .boxs{fill:var(--soft);stroke:currentColor;stroke-width:1.4}
+svg .ln{stroke:currentColor;stroke-width:1.4;fill:none}
+svg .dash{stroke-dasharray:5 4}
+svg .muted{fill:var(--muted)}
+svg .star{fill:var(--star)}
+svg .sstar{stroke:var(--star);fill:none;stroke-width:1.6}
+svg .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cols>*{min-width:0}
+@media (max-width:620px){.cols{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+
+/* recap + self check */
+.recap{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.recap ol{gap:6px}
+.quiz{display:flex;flex-direction:column;gap:8px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";font-family:var(--f-mono);color:var(--accent);width:1ch}
+details[open]>summary::before{content:"−"}
+details>.ans{padding:0 14px 12px 38px;display:flex;flex-direction:column;gap:6px}
+
+/* past questions */
+.pq{display:flex;flex-direction:column;gap:16px}
+.pq h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pq h3 small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.85rem}
+.pqlist{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.pqi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.pqi.rep{border-color:color-mix(in srgb,var(--star) 55%,var(--line))}
+.pqi .q{display:flex;gap:10px;align-items:baseline}
+.pqi .q .st{min-width:3.2em}
+.pqi .yrs{display:flex;flex-wrap:wrap;gap:5px;padding-left:calc(3.2em + 10px)}
+.yr{font-family:var(--f-mono);font-size:.7rem;padding:1px 7px;border-radius:4px;background:var(--soft);color:var(--ink)}
+.yr.old{color:var(--muted);background:transparent;border:1px dashed var(--line)}
+.pqi details{border:0;background:transparent;margin-left:calc(3.2em + 10px)}
+.pqi details>summary{padding:2px 0;font-weight:400;font-size:.82rem;color:var(--muted)}
+.pqi details>.ans{padding:4px 0 2px 18px;font-size:.88rem}
+.pqi details li{color:var(--ink)}
+@media (max-width:520px){.pqi .yrs,.pqi details{padding-left:0;margin-left:0}}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:4px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="crumbs"><span class="eyebrow">BSc CSIT · 8th semester · TU</span></div>
+  <h1>8th-semester chapter notes</h1>
+  <p class="lead">Readable, exam-focused notes for all three subjects: starred topics, diagrams, memory hooks, answer outlines and every past question.</p>
+  <div class="meta">
+    <span class="chip">Every paper: 60 marks · Section A any 2 of 3 × 10 · Section B any 8 of 9 × 5</span>
+  </div>
+</header>
+
+<section class="topic" id="subjects">
+  <header><span class="eyebrow">Subjects</span><h2>Pick a subject</h2></header>
+  <div class="cols">
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/66GhixVhMsnQJRGsgMZYdt" target="_blank" rel="noopener">Advanced Database · CSC475 →</a></h4>
+      <p>
+        <a href="https://claude.ai/artifact/TRxHy9wCT3Q4uGv1woRSDh" target="_blank" rel="noopener">1 EER &amp; relational</a> ·
+        <a href="https://claude.ai/artifact/9NJqL2GsMLUgLChASxQygD" target="_blank" rel="noopener">2 Object DBs</a> ·
+        <a href="https://claude.ai/artifact/NpiP8KBpkE1qbsubxvyKKX" target="_blank" rel="noopener">3 Query optimization</a> ·
+        <a href="https://claude.ai/artifact/9WhZQLiLr6USp1uU9tMT5M" target="_blank" rel="noopener">4 Distributed, NoSQL</a> ·
+        <a href="https://claude.ai/artifact/4VWFSoEPWPS61HNbKvcQwo" target="_blank" rel="noopener">5 Advanced models</a>
+      </p>
+      <p class="muted"><span class="st">★★★</span> EER → relational, query optimization, fragmentation, NoSQL and CAP, triggers</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/Uj5ggXABXoyykS8ppJYvjT" target="_blank" rel="noopener">Cloud Computing · CSC481 →</a></h4>
+      <p>
+        <a href="https://claude.ai/artifact/Tusxp1x5SLWhYU4g1Bjdmn" target="_blank" rel="noopener">1 Introduction</a> ·
+        <a href="https://claude.ai/artifact/AiuohPrebBgxhHVErmCG98" target="_blank" rel="noopener">2 Architecture</a> ·
+        <a href="https://claude.ai/artifact/HbuBEsEtH3KXabB6FEJHt9" target="_blank" rel="noopener">3 Virtualization</a> ·
+        <a href="https://claude.ai/artifact/WM1ggWcnzziyMVtDRzrf3k" target="_blank" rel="noopener">4 Programming models</a> ·
+        <a href="https://claude.ai/artifact/49kXGzeZL8DinGxfsSZZoE" target="_blank" rel="noopener">5 Security</a> ·
+        <a href="https://claude.ai/artifact/WQ2MEbh9z4FUVgxEoidBhj" target="_blank" rel="noopener">6 Platforms</a>
+      </p>
+      <p class="muted"><span class="st">★★★</span> MapReduce, SOA, IaaS / PaaS / SaaS, virtualization levels, Aneka and Azure</p>
+    </div>
+    <div class="card">
+      <h4><a href="https://claude.ai/artifact/NmqWYY9YmcPZesNAppK9t3" target="_blank" rel="noopener">GIS · CSC482 →</a></h4>
+      <p>
+        <a href="https://claude.ai/artifact/Ne2ePJqC9cPxyDF42bUvJj" target="_blank" rel="noopener">1 Introduction</a> ·
+        <a href="https://claude.ai/artifact/EZQ95RF6Td9megnRSugz4V" target="_blank" rel="noopener">2 Mapping</a> ·
+        <a href="https://claude.ai/artifact/3xVjMMym9WgGJJdY4E5XeV" target="_blank" rel="noopener">3 Data structures</a> ·
+        <a href="https://claude.ai/artifact/C8irvWgJdUFhFnfnhjXmr4" target="_blank" rel="noopener">4 Data acquisition</a> ·
+        <a href="https://claude.ai/artifact/77WbHTLLRM2BETQyXH7M7U" target="_blank" rel="noopener">5 Spatial analysis</a> ·
+        <a href="https://claude.ai/artifact/4wfb7CeR6NqGEZQXYCeZtD" target="_blank" rel="noopener">6 SDI</a> ·
+        <a href="https://claude.ai/artifact/VNRn5Ne78M6YaVx5eusrDV" target="_blank" rel="noopener">7 Open GIS</a>
+      </p>
+      <p class="muted"><span class="st">★★★</span> raster operations, overlay, interpolation, GPS and remote sensing, web GIS</p>
+    </div>
+  </div>
+  <p class="muted">Star key: ★★★ must know · ★★ important · ★ short-note level. Each subject hub has the marks per unit and a study order.</p>
+</section>
+
+
+
+<footer>
+  <span>BSc CSIT 8th semester (TU) · Advanced Database, Cloud Computing, GIS · notes index.</span>
+  <span>Stars on topics = importance (see legend at the top). Stars on past questions = one ★ per extra time it was asked.</span>
+</footer>
+</div>
